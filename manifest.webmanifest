@@ -1,7 +1,7 @@
 {
   "name": "QHLN · Que Hablen los Números",
   "short_name": "QHLN",
-  "description": "Estadísticas descriptivas de las quinielas dominicanas. Sin predicciones. Solo para mayores de 18 años.",
+  "description": "Estadísticas descriptivas de 29 sorteos de quinielas (dominicanas, Anguila y Americanas). Sin predicciones. Solo para mayores de 18 años.",
   "lang": "es-DO",
   "start_url": "./index.html",
   "scope": "./",

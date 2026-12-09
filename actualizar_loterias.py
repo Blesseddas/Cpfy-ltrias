@@ -147,6 +147,7 @@ def seguimiento(q, sorteos):
     if nuevas:
         reg = pd.concat([reg, pd.DataFrame(nuevas, columns=SCOLS)], ignore_index=True)
         reg.sort_values(["Fecha", "Sorteo"]).to_csv(SUG, index=False, encoding="utf-8-sig")
+    reg = reg[reg.Sorteo.isin(SORTEOS)]   # lo viejo de LoteDom y Real Noche queda en el archivo, pero no entra en la página
     res = {(r.Fecha, r.Sorteo): (r.Primero, r.Segundo, r.Tercero) for r in q.itertuples()}
     filas, tot = [], {}
     for r in reg.itertuples():
@@ -173,12 +174,13 @@ def seguimiento(q, sorteos):
     domingo = manana - dt.timedelta(days=(manana.weekday() + 1) % 7)
     sem = json.load(open(SEM, encoding="utf-8")) if os.path.exists(SEM) else {}
     mismo = bool(sem) and sem.get("inicio") == domingo.isoformat()
-    if not sem or not mismo or len(sem.get("numeros", [])) != 10:
+    # sem["nq"] = con cuántos sorteos se fijó. Si se fijó con otro conjunto (antes eran 13), se vuelve a fijar con los 29.
+    if not sem or not mismo or len(sem.get("numeros", [])) != 10 or sem.get("nq") != len(sorteos):
         fijado = sem["fijado"] if mismo else (domingo - dt.timedelta(days=1)).isoformat()
         qq = q[q.Fecha <= fijado]
         pt = pd.concat([A.puntuar(qq[qq.Sorteo == s_][["Primero", "Segundo", "Tercero"]].values)["puntaje"] for s_ in sorteos], axis=1)
         sem = {"inicio": domingo.isoformat(), "fijado": fijado,
-               "numeros": list(pt.mean(axis=1).sort_values(ascending=False).head(10).index)}
+               "numeros": list(pt.mean(axis=1).sort_values(ascending=False).head(10).index), "nq": len(sorteos)}
         json.dump(sem, open(SEM, "w", encoding="utf-8"))
     fin = (dt.date.fromisoformat(sem["inicio"]) + dt.timedelta(days=6)).isoformat()
     w = q[(q.Fecha > sem["fijado"]) & (q.Fecha <= fin) & (q.Sorteo.isin(SORTEOS))]   # la semana se sigue en los 29 sorteos
@@ -192,8 +194,9 @@ def historial_semanas(q, sem):
     registradas (t="R"); las de antes se reconstruyen con los datos hasta el sábado previo (t="X", retrospectivo).
     Empiezan cuando alguna quiniela llega a A.MIN_HIST sorteos: antes no hay datos suficientes para fijar los 10."""
     regs = json.load(open(SEMS, encoding="utf-8")) if os.path.exists(SEMS) else []
+    regs = [x for x in regs if x.get("nq") == sem.get("nq")]   # las fijadas con las 13 de antes se rehacen con los 29
     if not any(r["inicio"] == sem["inicio"] for r in regs):
-        regs.append({k: sem[k] for k in ("inicio", "fijado", "numeros")})
+        regs.append({k: sem[k] for k in ("inicio", "fijado", "numeros", "nq")})
         json.dump(regs, open(SEMS, "w", encoding="utf-8"))
     regs = {r["inicio"]: r for r in regs}
     qn = sorted(SORTEOS)
