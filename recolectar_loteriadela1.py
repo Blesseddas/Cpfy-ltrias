@@ -73,30 +73,71 @@ def guardar(df):
     print(f"{df.fecha.nunique()} fechas, {len(df)} sorteos")
 
 
+def desde_json(dias):
+    """Plan B si el CSV no baja: el mismo JSON que lee el navegador en vivo.js (datos abiertos de loteriadela1.com)."""
+    import json
+    f = (dt.date.today() - dt.timedelta(days=dias)).isoformat()
+    req = urllib.request.Request("https://loteriadela1.com/datos/sorteos.json?desde=" + f, headers={"User-Agent": "Mozilla/5.0 (CapafyBot)"})
+    j = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace"))
+    filas = []
+    for s_ in j.get("sorteos", []):
+        n = (s_.get("numeros") or []) + [None] * 3
+        filas.append(dict(fecha=s_.get("fecha"), loteria_key=(s_.get("loteria") or {}).get("key"),
+                          juego_nombre=(s_.get("juego") or {}).get("nombre"), sesion=s_.get("sesion"),
+                          posicion_1=n[0], posicion_2=n[1], posicion_3=n[2]))
+    return pd.DataFrame(filas, dtype=str)
+
+
+def diagnostico(lineas):
+    try:   # visible en GitHub (datos/estado_fuente.txt): qué pasó con la fuente en esta corrida
+        os.makedirs("datos", exist_ok=True)
+        open("datos/estado_fuente.txt", "w", encoding="utf-8").write("\n".join([dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")] + lineas) + "\n")
+    except Exception as e:
+        print("Aviso diagnóstico:", e)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     dias = int(a[a.index("--dias") + 1]) if "--dias" in a else 7
-    try:
-        if "--archivo" in a:
-            raw = open(a[a.index("--archivo") + 1], encoding="utf-8").read()
-        else:
-            url = os.environ["L1_CSV_URL"]
+    todo, fuente, errores = None, "", []
+    if "--archivo" in a:
+        todo = pd.read_csv(a[a.index("--archivo") + 1], dtype=str); fuente = "archivo"
+    else:
+        try:
+            url = os.environ.get("L1_CSV_URL", "")
+            if not url:
+                raise RuntimeError("falta la variable L1_CSV_URL")
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (CapafyBot)"})
-            raw = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
-        todo = pd.read_csv(io.StringIO(raw), dtype=str)
-        res = procesar(todo, dias)
-        try:   # diagnóstico visible en GitHub: qué trae la fuente (sirve para saber si Anguila y Americanas vienen completas)
-            os.makedirs("datos", exist_ok=True)
-            ks = todo.loteria_key.value_counts().to_dict() if "loteria_key" in todo else {}
-            nn = res[res.loteria_key.isin(["anguila", "americanas"])]
-            open("datos/estado_fuente.txt", "w", encoding="utf-8").write("\n".join([
-                dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), f"filas: {len(todo)}",
-                f"fechas: {todo.fecha.min()} a {todo.fecha.max()}", f"loterias: {ks}",
-                f"Anguila y Americanas a escribir: {len(nn)}"]) + "\n")
+            todo = pd.read_csv(io.StringIO(urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")), dtype=str); fuente = "CSV"
         except Exception as e:
-            print("Aviso diagnóstico:", e)
+            errores.append(f"CSV: {e!r}")
+        if todo is None or "loteria_key" not in todo:
+            try:
+                todo = desde_json(200); fuente = "JSON"
+            except Exception as e:
+                errores.append(f"JSON: {e!r}"); todo = None
+    # CSV bajados a mano de loteriadela1.com/datos-abiertos y subidos a la carpeta fuente_manual de GitHub: se leen siempre
+    import glob
+    for ruta in sorted(glob.glob("fuente_manual/*.csv")):
+        try:
+            m = pd.read_csv(ruta, dtype=str)
+            if "loteria_key" in m:
+                todo = m if todo is None else pd.concat([todo, m], ignore_index=True)
+                fuente = (fuente + " + " if fuente else "") + "manual " + os.path.basename(ruta)
+        except Exception as e:
+            errores.append(f"manual {ruta}: {e!r}")
+    if todo is not None and len(todo):
+        todo = todo.drop_duplicates(["fecha", "loteria_key", "juego_nombre", "sesion"], keep="last")
+    if todo is None or not len(todo):
+        diagnostico(["fuente: NINGUNA"] + errores)
+        print("No se pudo leer Lotería de la 1:", errores); sys.exit(1)
+    try:
+        res = procesar(todo, dias)
+        ks = todo.loteria_key.value_counts().to_dict() if "loteria_key" in todo else {}
+        nn = res[res.loteria_key.isin(["anguila", "americanas"])]
+        diagnostico([f"fuente: {fuente}"] + errores + [f"filas: {len(todo)}", f"fechas: {todo.fecha.min()} a {todo.fecha.max()}",
+                    f"loterias: {ks}", f"Anguila y Americanas a escribir: {len(nn)}"])
         guardar(res)
-    except KeyError:
-        print("Falta la variable L1_CSV_URL (ver instrucciones al inicio del archivo)."); sys.exit(1)
     except Exception as e:
+        diagnostico([f"fuente: {fuente}", f"ERROR al procesar: {e!r}"] + errores)
         print("ERROR:", e); sys.exit(1)

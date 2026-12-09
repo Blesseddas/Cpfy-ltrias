@@ -19,14 +19,14 @@ p,li{max-width:70ch;text-wrap:pretty}.mu{color:var(--mu)}ul.l{padding-left:22px}
 <header class="nav"><a class="logo" href="index.html" aria-label="QHLN, inicio">QHLN</a><nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="app.html">Herramientas</a></li><li><a href="dashboard.html">Mi dashboard</a></li></ul></nav></header>
 <main id="main">
 <h1>Privacidad</h1>
-<p class="mu">Última actualización: 30 de octubre de 2026</p>
+<p class="mu">Última actualización: 2 de diciembre de 2026</p>
 <p>En corto: QHLN no te pide registro ni datos personales, y lo que anotas se queda en tu teléfono o computadora.</p>
 
 <h2>1. No hay registro ni cuentas</h2>
 <p>Para usar QHLN no tienes que crear una cuenta ni dar tu nombre, correo o teléfono.</p>
 
 <h2>2. Tus jugadas se guardan solo en tu navegador</h2>
-<p>Lo que anotas en las herramientas y en tu dashboard (jugadas, montos, resultados, topes, horarios y preferencias) se guarda en el almacenamiento local de tu navegador, en tu dispositivo. No se envía a ningún servidor y QHLN no puede verlo.</p>
+<p>Lo que anotas en las herramientas y en tu dashboard (jugadas, montos, resultados, topes, horarios y preferencias) se guarda en el almacenamiento local de tu navegador, en tu dispositivo. No se envía a ningún servidor y QHLN no puede verlo. La única excepción son los avisos en el teléfono, si tú los activas: mira la <a href="#avisos">sección 5</a>.</p>
 <ul class="l"><li>Si borras los datos del navegador o cambias de teléfono, se pierden. Para no perderlos, usa “Guardar respaldo” en tu dashboard y guarda ese archivo en un lugar seguro.</li><li>Puedes borrarlos cuando quieras con “Borrar mis datos” en tu dashboard.</li><li>Los PDF y respaldos que descargas quedan en tu dispositivo. Tú decides con quién compartirlos.</li></ul>
 
 <h2>3. Cookies</h2>
@@ -34,16 +34,24 @@ p,li{max-width:70ch;text-wrap:pretty}.mu{color:var(--mu)}ul.l{padding-left:22px}
 
 <h2>4. Servicios de terceros que se cargan</h2>
 <p>Para funcionar, la página carga archivos de estos servicios. Al hacerlo, tu navegador les envía datos técnicos normales de internet, como la dirección IP y el tipo de navegador:</p>
-<ul class="l"><li><b>GitHub Pages</b>, donde está alojada la página.</li><li><b>Google Fonts</b>, para el tipo de letra.</li><li><b>cdnjs</b> y <b>jsDelivr</b>, para las librerías que generan los PDF y el efecto 3D de la portada.</li><li><b>loteriadela1.com</b>, para leer los resultados del día pocos minutos después de cada sorteo (datos abiertos con licencia CC BY 4.0). Solo se piden los resultados; no se envía nada de lo que anotas.</li></ul>
+<ul class="l"><li><b>GitHub Pages</b>, donde está alojada la página.</li><li><b>Google Fonts</b>, para el tipo de letra.</li><li><b>cdnjs</b> y <b>jsDelivr</b>, para las librerías que generan los PDF y el efecto 3D de la portada.</li><li><b>Cloudflare</b>, solo si activas los avisos en tu teléfono (mira la <a href="#avisos">sección 5</a>).</li></ul>
 <p>Cada servicio tiene su propia política de privacidad.</p>
 
-<h2>5. Compartir por WhatsApp</h2>
+<h2 id="avisos">5. Avisos en tu teléfono (opcional)</h2>
+<p>Los avisos están apagados hasta que tú los activas en tu dashboard, en “Avisos en tu teléfono”. Si los activas:</p>
+<ul class="l"><li>Se guarda en <b>Cloudflare</b>, el servicio que envía los avisos, la dirección de avisos de tu navegador y qué avisos pediste: resultados, tus jugadas, antes del cierre (con las quinielas, los minutos y las horas de sorteo que elegiste) y la lista del día (con su hora). La dirección de avisos la crea tu navegador solo para recibir avisos; no lleva tu nombre, tu número ni tu correo.</li>
+<li><b>Tus jugadas y tus montos no salen del teléfono.</b> El aviso llega vacío: solo despierta a QHLN en tu teléfono, que lee tus jugadas guardadas ahí, busca los resultados del día y arma el texto. El servidor no sabe qué jugaste ni cuánto.</li>
+<li>El aviso pasa por el servicio de avisos de tu navegador (Google, Apple, Mozilla o Microsoft, según el navegador), que tampoco recibe ningún contenido.</li>
+<li>Para armar el texto, tu teléfono pide los resultados del día al servicio de avisos en Cloudflare y a esta página. Como en cualquier visita, esos servicios ven datos técnicos como la dirección IP.</li></ul>
+<p><b>Cómo desactivarlos:</b> en tu dashboard, en “Avisos en tu teléfono”, toca “Desactivar avisos”. Con eso se borran del servidor la dirección de avisos de tu navegador y lo que pediste. También puedes quitar el permiso de notificaciones de esta página en los ajustes del navegador: los avisos dejan de llegar y el servidor borra la dirección cuando el servicio de avisos le indica que ya no existe.</p>
+
+<h2>6. Compartir por WhatsApp</h2>
 <p>Si usas “Compartir por WhatsApp”, tú eliges qué mandas y a quién. A partir de ahí aplica la política de WhatsApp.</p>
 
-<h2>6. Menores de edad</h2>
+<h2>7. Menores de edad</h2>
 <p>QHLN es solo para mayores de 18 años y no está dirigida a menores.</p>
 
-<h2>7. Cambios</h2>
+<h2>8. Cambios</h2>
 <p>Si cambia la forma en que QHLN trata los datos, se actualizará esta página. La fecha de arriba indica la última versión.</p>
 </main>
 <nav class="pie" aria-label="Pie de página"><a href="index.html">Inicio</a><a href="terminos.html">Términos de uso</a><a href="index.html#t-faq">Preguntas frecuentes</a></nav>

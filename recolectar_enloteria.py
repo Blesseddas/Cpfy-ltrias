@@ -14,7 +14,7 @@ Uso:
 Si el sitio bloquea la descarga o cambia el formato, NO escribe nada y
 termina con error (código 1) para que se note; nunca rellena con supuestos.
 """
-import sys, re, json, csv, os, datetime as dt, urllib.request, urllib.error
+import sys, re, json, csv, os, time, datetime as dt, urllib.request, urllib.error
 
 MAPA = {  # nombre en EnLotería -> sorteo canónico
     "La Primera": "La Primera Día", "La Primera Noche": "La Primera Noche",
@@ -23,7 +23,16 @@ MAPA = {  # nombre en EnLotería -> sorteo canónico
     "Loteka Tarde": "Loteka Día", "Loteka": "Loteka Noche",
     "Leidsa": "Leidsa Quiniela",
     "Nacional Gana Más": "Nacional Gana Más", "Nacional Noche": "Nacional Noche",
+    # Anguila (15) y Americanas (4): EnLotería las trae en la misma página; "Anguilla 10AM" es la Mañanera
+    "Anguilla 10AM": "Anguila 10 AM Mañanero",
+    "Florida Tarde": "Americanas Florida Tarde", "Florida Noche": "Americanas Florida Noche",
+    "New York Tarde": "Americanas New York Tarde", "New York Noche": "Americanas New York Noche",
 }
+for _h in [8, 9, 11]:
+    MAPA[f"Anguilla {_h}AM"] = f"Anguila {_h} AM"
+MAPA["Anguilla 12PM"] = "Anguila 12 PM"
+for _h in range(1, 11):
+    MAPA[f"Anguilla {_h}PM"] = f"Anguila {_h} PM"
 URL = "https://enloteria.com/resultados-loterias-{}"
 
 
@@ -81,10 +90,22 @@ if __name__ == "__main__":
         else:
             hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-4))).date()
             fechas = a or [(hoy - dt.timedelta(days=1)).isoformat(), hoy.isoformat()]
+            if not a:
+                # Autorreparación: días de los últimos 60 en que la base no tiene nada de Anguila/Americanas (máx. 45 por corrida)
+                tengo = set()
+                if os.path.exists("datos/quinielas.csv"):
+                    for ln in open("datos/quinielas.csv", encoding="utf-8-sig"):
+                        c = ln.split(",")
+                        if len(c) > 2 and c[1].startswith(("Anguila", "Americanas")) and c[2]:
+                            tengo.add(c[0])
+                falta = [(hoy - dt.timedelta(days=i)).isoformat() for i in range(2, 61)]
+                falta = [f for f in reversed(falta) if f not in tengo and f >= "2026-07-09"][:45]
+                fechas = falta + fechas
             ok = 0
             for fecha in fechas:
                 try:
                     guardar(parsear(descargar(fecha)), fecha); ok += 1
+                    time.sleep(1)
                 except (urllib.error.URLError, RuntimeError, OSError) as e:
                     print(f"AVISO {fecha}: {e}")
             if not ok:

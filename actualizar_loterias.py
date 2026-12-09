@@ -175,12 +175,12 @@ def seguimiento(q, sorteos):
     sem = json.load(open(SEM, encoding="utf-8")) if os.path.exists(SEM) else {}
     mismo = bool(sem) and sem.get("inicio") == domingo.isoformat()
     # sem["nq"] = con cuántos sorteos se fijó. Si se fijó con otro conjunto (antes eran 13), se vuelve a fijar con los 29.
-    if not sem or not mismo or len(sem.get("numeros", [])) != 10 or sem.get("nq") != len(sorteos):
+    if not sem or not mismo or len(sem.get("numeros", [])) != 10 or sem.get("nq") != f"{len(sorteos)}-hist":
         fijado = sem["fijado"] if mismo else (domingo - dt.timedelta(days=1)).isoformat()
         qq = q[q.Fecha <= fijado]
         pt = pd.concat([A.puntuar(qq[qq.Sorteo == s_][["Primero", "Segundo", "Tercero"]].values)["puntaje"] for s_ in sorteos], axis=1)
         sem = {"inicio": domingo.isoformat(), "fijado": fijado,
-               "numeros": list(pt.mean(axis=1).sort_values(ascending=False).head(10).index), "nq": len(sorteos)}
+               "numeros": list(pt.mean(axis=1).sort_values(ascending=False).head(10).index), "nq": f"{len(sorteos)}-hist"}
         json.dump(sem, open(SEM, "w", encoding="utf-8"))
     fin = (dt.date.fromisoformat(sem["inicio"]) + dt.timedelta(days=6)).isoformat()
     w = q[(q.Fecha > sem["fijado"]) & (q.Fecha <= fin) & (q.Sorteo.isin(SORTEOS))]   # la semana se sigue en los 29 sorteos
