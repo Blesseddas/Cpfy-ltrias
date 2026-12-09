@@ -91,15 +91,27 @@ if __name__ == "__main__":
             hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-4))).date()
             fechas = a or [(hoy - dt.timedelta(days=1)).isoformat(), hoy.isoformat()]
             if not a:
-                # Autorreparación: días de los últimos 60 en que la base no tiene nada de Anguila/Americanas (máx. 45 por corrida)
-                tengo = set()
+                # Autorreparación: días de los últimos 120 con menos de 29 sorteos en la base (máx. 45 por corrida).
+                # Cada día se reintenta 3 veces como máximo (datos/reintentos.txt), por si algún sorteo de verdad no se jugó ese día.
+                cuenta = {}
                 if os.path.exists("datos/quinielas.csv"):
+                    vistos = set()
                     for ln in open("datos/quinielas.csv", encoding="utf-8-sig"):
                         c = ln.split(",")
-                        if len(c) > 2 and c[1].startswith(("Anguila", "Americanas")) and c[2]:
-                            tengo.add(c[0])
-                falta = [(hoy - dt.timedelta(days=i)).isoformat() for i in range(2, 61)]
-                falta = [f for f in reversed(falta) if f not in tengo and f >= "2026-07-09"][:45]
+                        if len(c) > 4 and c[1] in set(MAPA.values()) and c[2] and (c[0], c[1]) not in vistos:
+                            vistos.add((c[0], c[1])); cuenta[c[0]] = cuenta.get(c[0], 0) + 1
+                intentos = {}
+                if os.path.exists("datos/reintentos.txt"):
+                    for ln in open("datos/reintentos.txt", encoding="utf-8"):
+                        d, _, n = ln.strip().partition(" ")
+                        if n.isdigit(): intentos[d] = int(n)
+                total = len(set(MAPA.values()))
+                posibles = [(hoy - dt.timedelta(days=i)).isoformat() for i in range(2, 121)]
+                falta = [f for f in reversed(posibles) if f >= "2024-10-31" and cuenta.get(f, 0) < total and intentos.get(f, 0) < 3][:45]
+                for f in falta: intentos[f] = intentos.get(f, 0) + 1
+                if falta:
+                    os.makedirs("datos", exist_ok=True)
+                    open("datos/reintentos.txt", "w", encoding="utf-8").write("".join(f"{d} {n}\n" for d, n in sorted(intentos.items())))
                 fechas = falta + fechas
             ok = 0
             for fecha in fechas:

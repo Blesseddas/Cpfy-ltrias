@@ -1,0 +1,13 @@
+/* Fuentes de QHLN, todas libres (licencia SIL Open Font License) y alojadas aquí mismo, sin pedirle nada a Google:
+   Outfit (texto y botones), Josefin Sans (títulos), Anton (números y bolas). Subconjunto latino en woff2 (~85 KB en total). */
+@font-face{font-family:"Outfit";font-weight:400;font-style:normal;font-display:swap;src:url(fuentes/outfit-400.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-weight:600;font-style:normal;font-display:swap;src:url(fuentes/outfit-600.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-weight:800;font-style:normal;font-display:swap;src:url(fuentes/outfit-800.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-weight:900;font-style:normal;font-display:swap;src:url(fuentes/outfit-900.woff2) format("woff2")}
+@font-face{font-family:"Josefin Sans";font-weight:700;font-style:normal;font-display:swap;src:url(fuentes/josefin-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Anton";font-weight:400;font-style:normal;font-display:swap;src:url(fuentes/anton-400.woff2) format("woff2")}
+:root{--f-texto:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-titulo:"Josefin Sans","Outfit",system-ui,sans-serif;--f-num:"Anton","Arial Narrow","Outfit",Impact,sans-serif;--font:var(--f-texto)}
+body,button,input,select,textarea{font-family:var(--f-texto)}
+h1,h2,.sf .hd2,.hero h1{font-family:var(--f-titulo);font-weight:700;letter-spacing:.005em}
+.ball,.bola,.hres .bs span,.bs span,.card .stat,.kpi .v,.kpi input,#k-act,.stat{font-family:var(--f-num);font-weight:400;letter-spacing:.02em}
+.ball,.bola,.bs span{font-size:1.1em}
