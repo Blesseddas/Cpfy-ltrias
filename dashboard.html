@@ -271,6 +271,7 @@ html,body{overflow-x:clip}
 <main id="main">
 <h1>Mi dashboard</h1>
 <p class="sub">Se llena solo con lo que registras en las herramientas: las jugadas que marcas como “Jugué”, los resultados y los montos. Es tu cuaderno de cuentas, no una predicción.</p>
+<div class="banner" id="emptyBar" hidden><span><b>VACÍO</b>Tus datos fueron borrados. Aquí todo está en cero hasta que registres una jugada.</span><button class="btn" type="button" id="verEj">Ver datos de ejemplo</button></div>
 <div class="banner" id="demoBar" hidden><span><b>EJEMPLO</b>Aún no hay jugadas registradas. Estás viendo datos inventados para que veas cómo se verá.</span><a class="btn" href="app.html#lista">Registrar mi primera jugada</a></div>
 <div class="ctl"><div class="dtabs" id="dtabs" role="tablist" aria-label="Secciones de mi dashboard"><a role="tab" id="tbR" href="#resumen" aria-controls="vDash" aria-selected="true">Resumen</a><a role="tab" id="tbH" href="#historial" aria-controls="vHist" aria-selected="false" tabindex="-1">Historial</a></div>
 <div class="rp" id="rp"><button class="rpb" id="rpb" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rpp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Período: </span><span id="rpl">Últimos 30 días</span></span><svg class="ch2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -365,6 +366,7 @@ function fC(d,y){var a=d.split("-");return +a[2]+" "+MES[+a[1]-1]+(y?" "+a[0]:""
 function fRange(f,t){return f===t?fC(f,1):fC(f,f.slice(0,4)!==t.slice(0,4))+" – "+fC(t,1)}
 function fDia(d){return DIA[new Date(d+"T12:00:00Z").getUTCDay()]+" "+FD(d)}
 function hasData(o){return Object.keys(o.led).some(function(d){var x=o.led[d];return Object.keys(x.q||{}).length||x.p||x.t})}
+function noDemo(){try{return localStorage.getItem("qhln:nodemo")==="1"}catch(e){return false}}
 function demo(){var s=7,rnd=function(){s=(s*9301+49297)%233280;return s/233280},led={},t=new Date();t.setHours(12);
 for(var i=17;i>=0;i--){var d=new Date(t);d.setDate(d.getDate()-i);var k=d.toISOString().slice(0,10),q={},n=3+Math.floor(rnd()*4);
 for(var j=0;j<n;j++){var name=ORD[(j*3+i)%ORD.length],mo=[5,5,10,15][Math.floor(rnd()*4)]*3,hit=rnd()<.08,pos=Math.floor(rnd()*3),pay=[60,8,4][pos]*mo/3,h=[0,0,0];if(hit)h[pos]=1;var nums=[],pool=["14","42","35","79","00","99","10","21","65","41"];for(var z=0;z<3;z++)nums.push(pool[(z*3+i+j)%10]);
@@ -480,7 +482,7 @@ qkeys(x).forEach(function(key){var e=x.q[key];out.push({d:d,t:"q",k:qn(key,e),sr
 function nbs(a,hit){a=(a||[]).filter(function(x){return x!==""});return a.length?a.map(function(n){var h=hit&&hit.indexOf(n)>=0;return '<span class="nb'+(h?" hit":"")+'">'+n+'</span>'+(h?'<span class="sr">, coincidió</span>':'')}).join(""):"—"}
 function fdate(d){var a=d.split("-");return a[2]+"/"+a[1]+"/"+a[0]}
 var HL=40;
-function histRender(){var real=load(),o=hasData(real)?real:demo(),rg=getRange(real,o),rows=hrows(o),ft=$("fT").value,fq=$("fQ").value,fe=$("fE").value;
+function histRender(){var real=load(),o=(hasData(real)||noDemo())?real:demo(),rg=getRange(real,o),rows=hrows(o),ft=$("fT").value,fq=$("fQ").value,fe=$("fE").value;
 rows=rows.filter(function(r){return r.d>=rg.f&&r.d<=rg.t&&(!ft||r.t===ft)&&(!fq||r.k===fq)&&(!fe||r.e===fe)});
 var c=0,p=0,ac=0;rows.forEach(function(r){if(r.e!=="pend"){c+=r.c;p+=r.p}if(r.e==="ac")ac++});
 $("hSum").innerHTML='<div class="kpi"><span class="l">Jugadas</span><span class="v">'+rows.length+'</span></div><div class="kpi"><span class="l">Gastado</span><span class="v">'+R(c)+'</span></div><div class="kpi"><span class="l">Premios</span><span class="v">'+R(p)+'</span></div><div class="kpi"><span class="l">Neto</span><span class="v '+(p-c>=0?"pos":"neg")+'">'+R(p-c)+'</span></div><div class="kpi"><span class="l">Con acierto</span><span class="v">'+ac+'</span></div>';
@@ -532,7 +534,7 @@ if(!r||r.length<3||!r.every(function(x){return /^\d{2}$/.test(x)}))return;
 var h=r.map(function(x){return e.n.indexOf(x)>=0?1:0}),pr=0;h.forEach(function(v,i){if(v)pr+=e.m*PGD[i]});e.h=h;e.p=pr;e.e=pr>0?"ac":"sin";e.r=r.slice(0,3);ch++});
 if(ch){save(o);RESMSG=ch+" resultado"+(ch>1?"s":"")+" cargado"+(ch>1?"s":"")+" automáticamente"+(H&&H.actualizado?" ("+(H.fuente||"hoy.json")+", "+H.actualizado+")":"");render();if(!$("vHist").hidden)histRender()}
 var m=$("rmsg");if(m)m.textContent=RESMSG||(sinN?sinN+" jugada"+(sinN>1?"s":"")+" pendiente"+(sinN>1?"s":"")+" sin números guardados: abre la herramienta para cargar su resultado.":"")})}
-function render(){var real=load(),isDemo=!hasData(real),o=isDemo?demo():real;$("demoBar").hidden=!isDemo;
+function render(){var real=load(),isDemo=!hasData(real)&&!noDemo(),o=isDemo?demo():real;$("demoBar").hidden=!isDemo;$("emptyBar").hidden=!(!hasData(real)&&noDemo());
 var rg=getRange(real,o),c=compute(o,rg.f,rg.t),pv=rg.n?compute(o,dAdd(rg.f,-rg.n),dAdd(rg.f,-1)):null,all=compute(o,"0000-01-01","9999-12-31"),ini=isDemo?o.inicial:real.inicial;
 if(document.activeElement!==$("ini"))$("ini").value=ini;
 $("rpl").textContent=rg.lab;
@@ -595,7 +597,8 @@ lib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js
 .then(function(){b.disabled=false;b.textContent=old;if(hist){HL=40;histRender()}})});
 $("clr").addEventListener("click",function(){$("clrq").hidden=false;$("clr").hidden=true});
 $("clrn").addEventListener("click",function(){$("clrq").hidden=true;$("clr").hidden=false});
-$("clry").addEventListener("click",function(){try{localStorage.removeItem(KEY)}catch(e){}espejo();$("clrq").hidden=true;$("clr").hidden=false;$("msg").textContent="Datos borrados.";render()});
+$("clry").addEventListener("click",function(){try{localStorage.removeItem(KEY);localStorage.setItem("qhln:nodemo","1")}catch(e){}espejo();$("clrq").hidden=true;$("clr").hidden=false;$("msg").textContent="Datos borrados. El dashboard quedó en cero.";render();hrsUI();tick();if(!$("vHist").hidden)histRender();window.scrollTo(0,0)});
+$("verEj").addEventListener("click",function(){try{localStorage.removeItem("qhln:nodemo")}catch(e){}render();if(!$("vHist").hidden)histRender()});
 var RZ=0,RW=innerWidth;addEventListener("resize",function(){if(innerWidth===RW)return;RW=innerWidth;clearTimeout(RZ);RZ=setTimeout(function(){render();if(!$("rpp").hidden)rpBuild()},150)});
 histInit();render();hrsUI();tick();route();resolvePend();setInterval(resolvePend,120000);window.addEventListener("hashchange",route);setInterval(tick,1000);window.addEventListener("storage",function(){render();hrsUI();tick()});
 })();
