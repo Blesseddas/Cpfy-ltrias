@@ -160,7 +160,8 @@ td[data-l=Resultado]>span{white-space:nowrap}
 .cq{font:inherit;text-align:left;color:var(--ink);cursor:pointer;border:3px solid var(--ink);padding:10px;background:var(--bg);display:flex;flex-direction:column;gap:3px;min-width:0}
 .cq:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--sh)}
 .cq .n{font-weight:800;line-height:18px;font-size:15px}.cq .sn{display:none}.cq .h{font-size:12px;line-height:16px;color:var(--mu)}
-.cq .t{font-size:clamp(17px,2.1vw,24px);line-height:28px;font-weight:800;font-variant-numeric:tabular-nums}.cq .tc{display:none}
+.cq .t{font-size:clamp(17px,2.1vw,24px);line-height:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.cq{container-type:inline-size}.cq .t,.cq .tc{font-family:var(--f-num);font-weight:400;letter-spacing:.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip;font-variant-numeric:tabular-nums}.cq .t{font-size:clamp(14px,17cqi,26px)}.cq .tc{font-size:clamp(11px,17cqi,15px)}.cq .tc{display:none}
 .cq .m{height:8px;border:2px solid var(--ink);background:var(--sf)}.cq .m i{display:block;height:100%;background:var(--blue)}
 .cq.last{background:var(--red);color:var(--on-red)}.cq.last .h{color:var(--on-red)}.cq.last .m{background:var(--on-red)}.cq.last .m i{background:var(--ink)}
 .cq.done{opacity:.55}
@@ -168,6 +169,7 @@ td[data-l=Resultado]>span{white-space:nowrap}
 @keyframes pl{50%{box-shadow:0 0 0 6px rgba(215,38,30,.35)}}.cq.last{animation:pl 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.cq.last{animation:none}}
 @media (max-width:700px){.cd{gap:6px}.cq{padding:6px 4px;text-align:center;align-items:center;border-width:2px}.cq .n,.cq .h,.cq .m,.cq .tag2{display:none}.cq .sn{display:block;font-weight:800;font-size:10px;line-height:12px;min-height:24px;overflow-wrap:normal;letter-spacing:-.2px}.cq .t{display:none}.cq .tc{display:block;font-weight:800;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}}
+@media (max-width:400px){.cd{grid-template-columns:repeat(4,minmax(0,1fr))}.cq .sn{font-size:clamp(7.5px,13.5cqi,10px);letter-spacing:-.4px;overflow:hidden;max-width:100%}.cq .tc{font-size:clamp(10px,17cqi,13px)}}
 .pop{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .pop .box{background:var(--sf);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--red);padding:20px;width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:8px}
 .pop .box.last{background:var(--red);color:var(--on-red)}.pop h3{font-size:22px}.pop .pt{font-size:clamp(40px,14vw,56px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
@@ -267,7 +269,9 @@ html,body{overflow-x:clip}
 /* ===== fin pie v2 ===== */
 </style><link rel="preload" href="fuentes/geomini-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fuentes.css">
-</head><body><div class="wrap">
+</head><body>
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="wrap">
 <header class="nav"><a class="logo" href="index.html" aria-label="QHLN, inicio">QHLN</a><nav class="gn" aria-label="Principal"><button class="gn-b" type="button" aria-expanded="false" aria-controls="gn-l" aria-label="Abrir menú"><i></i><i></i><i></i></button><ul id="gn-l"><li><a href="index.html">Inicio</a></li><li><a href="app.html">Herramientas</a></li><li><a href="dashboard.html" aria-current="page">Mi dashboard</a></li></ul></nav></header>
 <main id="main">
 <h1>Mi dashboard</h1>
