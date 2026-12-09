@@ -19,19 +19,26 @@ MAPA = {  # (loteria_key, juego_nombre, sesion) -> sorteo canónico
     ("la-primera", "Quiniela", "dia"): "La Primera Día", ("la-primera", "Quiniela", "noche"): "La Primera Noche",
     ("la-suerte", "Quiniela", "dia"): "La Suerte Día", ("la-suerte", "Quiniela", "noche"): "La Suerte Tarde",  # provisional
     ("leidsa", "Quiniela", "noche"): "Leidsa Quiniela", ("leidsa", "Quiniela", "dia"): "Leidsa Quiniela",
-    ("lotedom", "Quiniela", "dia"): "LoteDom Día",
     ("loteka", "Quiniela", "dia"): "Loteka Día", ("loteka", "Quiniela", "noche"): "Loteka Noche",
     ("nacional", "Gana Más", "dia"): "Nacional Gana Más", ("nacional", "Quiniela", "noche"): "Nacional Noche",
-    ("real", "Quiniela", "dia"): "Real Día", ("real", "Quiniela", "noche"): "Real Noche",
+    ("real", "Quiniela", "dia"): "Real Día",
 }
 
 
 def procesar(df, dias=7):
     df = df.dropna(subset=["posicion_1", "posicion_2", "posicion_3"]).copy()
-    df["sorteo"] = [MAPA.get(k) for k in zip(df.loteria_key, df.juego_nombre, df.sesion)]
+    df["sorteo"] = [MAPA.get(k) or nombre_extra(*k) for k in zip(df.loteria_key, df.juego_nombre, df.sesion)]
     df = df[df.sorteo.notna()]
     desde = (dt.date.today() - dt.timedelta(days=dias)).isoformat()
-    df = df[df.fecha >= desde]
+    # Anguila y Americanas (sorteos nuevos en la base): además de los últimos días, se rellena cualquier hueco de los últimos 200 días
+    # (así, si el robot falla unos días, no quedan sorteos sin resultado). Lo ya guardado en la base no se vuelve a escribir.
+    tengo = set()
+    if os.path.exists("datos/quinielas.csv"):
+        b = pd.read_csv("datos/quinielas.csv", dtype=str, encoding="utf-8-sig").fillna("")
+        tengo = set(zip(b.Fecha[b.Primero != ""], b.Sorteo[b.Primero != ""]))
+    lejos = (dt.date.today() - dt.timedelta(days=200)).isoformat()
+    nuevo = df.loteria_key.isin(["anguila", "americanas"]) & (df.fecha >= lejos) & ~pd.Series([(f, s) in tengo for f, s in zip(df.fecha, df.sorteo)], index=df.index)
+    df = df[(df.fecha >= desde) | nuevo]
     # Leidsa: los domingos el sorteo es el de las 3:55 pm ('dia'); el 'noche' del domingo es ambiguo
     dom = pd.to_datetime(df.fecha).dt.dayofweek == 6
     quitar = (df.loteria_key == "leidsa") & ((dom & (df.sesion == "noche")) | (~dom & (df.sesion == "dia")))
@@ -41,12 +48,9 @@ def procesar(df, dias=7):
     return df
 
 
-# Las 19 de Anguila (15 quinielas, de 8 AM a 10 PM) y Americanas (4). Se guardan aparte en datos/extra.csv (solo resultados, para el
-# calendario y los informes): no entran en las estadísticas ni en el Top 10 de las 13 dominicanas. Se toma TODO el historial del CSV
-# y se une por fecha y sorteo, así no quedan huecos aunque el robot falle unos días.
+# Anguila (15 quinielas, de 8 AM a 10 PM) y Americanas (4): entran como sorteos normales, igual que las dominicanas.
 EXTRA_AM = {("Florida Día", "dia"): "Americanas Florida Tarde", ("Florida Noche", "noche"): "Americanas Florida Noche",
             ("New York Tarde", "dia"): "Americanas New York Tarde", ("New York Noche", "noche"): "Americanas New York Noche"}
-EXTRA_RUTA = "datos/extra.csv"
 
 
 def nombre_extra(k, j, ses):
@@ -56,25 +60,6 @@ def nombre_extra(k, j, ses):
     if not m:
         return None
     return f"Anguila {int(m.group(1))} {m.group(2)}" + (" Mañanero" if (m.group(1), m.group(2)) == ("10", "AM") else "")
-
-
-def extras(df):
-    df = df.dropna(subset=["posicion_1", "posicion_2", "posicion_3"]).copy()
-    df["sorteo"] = [nombre_extra(*k) for k in zip(df.loteria_key, df.juego_nombre, df.sesion)]
-    df = df[df.sorteo.notna()]
-    for c in ["posicion_1", "posicion_2", "posicion_3"]:
-        df = df[df[c].str.fullmatch(r"\d{2}")]
-    return df[["fecha", "sorteo", "posicion_1", "posicion_2", "posicion_3"]].rename(columns={"fecha": "Fecha", "sorteo": "Sorteo", "posicion_1": "Primero", "posicion_2": "Segundo", "posicion_3": "Tercero"})
-
-
-def guardar_extras(df):
-    nv = extras(df)
-    if os.path.exists(EXTRA_RUTA):
-        nv = pd.concat([pd.read_csv(EXTRA_RUTA, dtype=str, encoding="utf-8-sig"), nv])   # lo nuevo de la fuente pisa lo guardado
-    nv = nv.drop_duplicates(["Fecha", "Sorteo"], keep="last").sort_values(["Fecha", "Sorteo"])
-    os.makedirs("datos", exist_ok=True)
-    nv.to_csv(EXTRA_RUTA, index=False, encoding="utf-8-sig")
-    print(f"Anguila y Americanas: {len(nv)} sorteos guardados en {EXTRA_RUTA}")
 
 
 def guardar(df):
@@ -99,11 +84,18 @@ if __name__ == "__main__":
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (CapafyBot)"})
             raw = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
         todo = pd.read_csv(io.StringIO(raw), dtype=str)
-        try:
-            guardar_extras(todo)
-        except Exception as e:   # lo extra nunca debe frenar a las 13 dominicanas
-            print("Aviso: no se pudieron guardar Anguila y Americanas:", e)
-        guardar(procesar(todo, dias))
+        res = procesar(todo, dias)
+        try:   # diagnóstico visible en GitHub: qué trae la fuente (sirve para saber si Anguila y Americanas vienen completas)
+            os.makedirs("datos", exist_ok=True)
+            ks = todo.loteria_key.value_counts().to_dict() if "loteria_key" in todo else {}
+            nn = res[res.loteria_key.isin(["anguila", "americanas"])]
+            open("datos/estado_fuente.txt", "w", encoding="utf-8").write("\n".join([
+                dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), f"filas: {len(todo)}",
+                f"fechas: {todo.fecha.min()} a {todo.fecha.max()}", f"loterias: {ks}",
+                f"Anguila y Americanas a escribir: {len(nn)}"]) + "\n")
+        except Exception as e:
+            print("Aviso diagnóstico:", e)
+        guardar(res)
     except KeyError:
         print("Falta la variable L1_CSV_URL (ver instrucciones al inicio del archivo)."); sys.exit(1)
     except Exception as e:

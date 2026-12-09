@@ -1,19 +1,23 @@
 // Resultados de hoy casi al instante, para la portada, la herramienta y el dashboard.
 // Junta hoy.json (lo escribe el robot de GitHub, que a veces tarda horas en correr) con los datos abiertos de
 // loteriadela1.com (licencia CC BY 4.0), que el navegador puede leer directo y traen cada sorteo pocos minutos después.
-// LoteDom Noche no está en loteriadela1: esa llega solo por hoy.json. Si las dos fuentes traen una quiniela, manda hoy.json.
+// Son los 29 sorteos de QHLN: 10 dominicanas, 15 de Anguila y 4 de Americanas. Si las dos fuentes traen un sorteo, manda hoy.json.
 var QHLNVivo = (function () {
   var MAPA = { // loteria.key|sesion -> quiniela; las mismas reglas que recolectar_loteriadela1.py
     "la-primera|dia": "La Primera Día", "la-primera|noche": "La Primera Noche",
     "la-suerte|dia": "La Suerte Día", "la-suerte|noche": "La Suerte Tarde",
-    "lotedom|dia": "LoteDom Día", "loteka|dia": "Loteka Día", "loteka|noche": "Loteka Noche",
-    "nacional|noche": "Nacional Noche", "real|dia": "Real Día", "real|noche": "Real Noche"
+    "loteka|dia": "Loteka Día", "loteka|noche": "Loteka Noche",
+    "nacional|noche": "Nacional Noche", "real|dia": "Real Día"
   };
+  var AMER = { "Florida Día|dia": "Americanas Florida Tarde", "Florida Noche|noche": "Americanas Florida Noche",
+    "New York Tarde|dia": "Americanas New York Tarde", "New York Noche|noche": "Americanas New York Noche" };
   var rd = function (o) { return new Intl.DateTimeFormat(o.hour ? "es-DO" : "en-CA", Object.assign({ timeZone: "America/Santo_Domingo" }, o)).format(new Date()) };
   var hoyRD = function () { return rd({ year: "numeric", month: "2-digit", day: "2-digit" }) };
   var horaRD = function () { return rd({ hour: "2-digit", minute: "2-digit", hour12: false }) };
   function quiniela(s, domingo) {
     var k = s.loteria && s.loteria.key, j = (s.juego && s.juego.nombre) || "", ses = s.sesion;
+    if (k === "anguila") { var m = /^Quiniela (\d{1,2}):00 (AM|PM)$/.exec(j); return m ? "Anguila " + (+m[1]) + " " + m[2] + (+m[1] === 10 && m[2] === "AM" ? " Mañanero" : "") : null; }
+    if (k === "americanas") return AMER[j + "|" + ses] || null;
     if (k === "nacional" && /^Gana M/.test(j)) return ses === "dia" ? "Nacional Gana Más" : null;
     if (j !== "Quiniela") return null;
     // Leidsa: el domingo vale el sorteo de las 3:55 pm ("dia"); los demás días, el de la noche

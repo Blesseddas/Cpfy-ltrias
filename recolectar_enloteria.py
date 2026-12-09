@@ -19,10 +19,9 @@ import sys, re, json, csv, os, datetime as dt, urllib.request, urllib.error
 MAPA = {  # nombre en EnLotería -> sorteo canónico
     "La Primera": "La Primera Día", "La Primera Noche": "La Primera Noche",
     "La Suerte": "La Suerte Día", "La Suerte 6PM": "La Suerte Tarde",
-    "Real": "Real Día", "Real Noche": "Real Noche",
+    "Real": "Real Día",
     "Loteka Tarde": "Loteka Día", "Loteka": "Loteka Noche",
     "Leidsa": "Leidsa Quiniela",
-    "LoteDom": "LoteDom Día", "LoteDom Noche": "LoteDom Noche",
     "Nacional Gana Más": "Nacional Gana Más", "Nacional Noche": "Nacional Noche",
 }
 URL = "https://enloteria.com/resultados-loterias-{}"

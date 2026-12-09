@@ -27,15 +27,13 @@ BASE, DISC = "datos/quinielas.csv", "datos/discrepancias.csv"
 SUG, SEM = "datos/sugerencias.csv", "datos/semana.json"
 SEMS = "datos/semanas.json"   # el Top 10 de cada semana tal como se fijó, para poder ver las semanas anteriores
 SCOLS = ["Fecha", "Sorteo", "Numeros", "Origen", "Generado"]
-SORTEOS = {"La Primera Día", "La Primera Noche", "La Suerte Día", "La Suerte Tarde",
-           "Leidsa Quiniela", "LoteDom Día", "LoteDom Noche", "Loteka Día", "Loteka Noche",
-           "Nacional Gana Más", "Nacional Noche", "Real Día", "Real Noche"}
+ORD_29 = ["Anguila 8 AM", "Anguila 9 AM", "Anguila 10 AM Mañanero", "Anguila 11 AM", "La Primera Día", "Anguila 12 PM", "La Suerte Día", "Real Día", "Anguila 1 PM", "Loteka Día", "Anguila 2 PM", "Nacional Gana Más", "Americanas Florida Tarde", "Anguila 3 PM", "Americanas New York Tarde", "Anguila 4 PM", "Anguila 5 PM", "La Suerte Tarde", "Anguila 6 PM", "La Primera Noche", "Anguila 7 PM", "Loteka Noche", "Anguila 8 PM", "Nacional Noche", "Leidsa Quiniela", "Anguila 9 PM", "Anguila 10 PM", "Americanas Florida Noche", "Americanas New York Noche"]
+SORTEOS = set(ORD_29)   # los 29 sorteos del reporte bancario del 04-12-2026: 10 dominicanas, 15 Anguila y 4 Americanas
 COLS = ["Fecha", "Sorteo", "Primero", "Segundo", "Tercero", "Estado", "Fuentes", "Nombres de fuentes"]
 MIN_SUG = 10   # sorteos mínimos para dar números; con menos de A.MIN_HIST (120) la quiniela se marca "historial corto"
 DIAS_HIST = 400   # días del historial día por día (D.hist) que usa el calendario de la app
-# Para lista.json: el orden de hora de las 13 (ORD en plantilla_app.html), el largo de «Únicos mejor puntuados» (NU) y los nombres del menú Lista
-ORD = ["La Primera Día", "LoteDom Día", "La Suerte Día", "Real Día", "Loteka Día", "Nacional Gana Más", "La Suerte Tarde",
-       "La Primera Noche", "Loteka Noche", "Real Noche", "Leidsa Quiniela", "Nacional Noche", "LoteDom Noche"]
+# Para lista.json: el orden de hora de los 29 (ORD en plantilla_app.html), el largo de «Únicos mejor puntuados» (NU) y los nombres del menú Lista
+ORD = ORD_29
 NU = 25
 NOMBRES = {"um": "Únicos mejor puntuados", "u": "Solo los que aparecen una vez", "r": "Los que se repiten entre quinielas",
            "t": "Todos los distintos", "ay": "Ganadores de 1ra de ayer y sus volteados", "ay3": "Ganadores de 1ra, 2da y 3ra de ayer"}
@@ -166,7 +164,7 @@ def seguimiento(q, sorteos):
     sug, rec = {}, {}
     for r in reg[reg.Fecha >= d0].itertuples():
         sug.setdefault(r.Fecha, {})[r.Sorteo] = r.Numeros.split()
-    for (f, s_), v in res.items():   # resultados de las 13 quinielas, también las que aún no tienen estadísticas
+    for (f, s_), v in res.items():   # resultados de los 29 sorteos, también las que aún no tienen estadísticas
         if f >= d0:
             rec.setdefault(f, {})[s_] = list(v)
     aci.update(sug=sug, rec=rec)
@@ -183,7 +181,7 @@ def seguimiento(q, sorteos):
                "numeros": list(pt.mean(axis=1).sort_values(ascending=False).head(10).index)}
         json.dump(sem, open(SEM, "w", encoding="utf-8"))
     fin = (dt.date.fromisoformat(sem["inicio"]) + dt.timedelta(days=6)).isoformat()
-    w = q[(q.Fecha > sem["fijado"]) & (q.Fecha <= fin) & (q.Sorteo.isin(SORTEOS))]   # la semana se sigue en las 13 quinielas
+    w = q[(q.Fecha > sem["fijado"]) & (q.Fecha <= fin) & (q.Sorteo.isin(SORTEOS))]   # la semana se sigue en los 29 sorteos
     apar = [[r.Fecha, r.Sorteo, j + 1, n] for r in w.itertuples()
             for j, n in enumerate((r.Primero, r.Segundo, r.Tercero)) if n in sem["numeros"]]
     return aci, dict(sem, fin=fin, n=len(w), apar=apar)
@@ -239,25 +237,9 @@ def historial_dias(q):
                 t="".join(ok(sg.get((f, s)), 10) for f in dias for s in qn))
 
 
-EXTRA_Q = [f"Anguila {h} {a}" + (" Mañanero" if (h, a) == (10, "AM") else "") for h, a in
-           [(8, "AM"), (9, "AM"), (10, "AM"), (11, "AM"), (12, "PM")] + [(h, "PM") for h in list(range(1, 11))]] + [
-    "Americanas Florida Tarde", "Americanas New York Tarde", "Americanas Florida Noche", "Americanas New York Noche"]
-EXTRA = "datos/extra.csv"   # lo escribe recolectar_loteriadela1.py: Anguila (15) y Americanas (4), solo resultados
-
-
-def historial_extra(ult):
-    """Igual que historial_dias pero para las 19 de Anguila y Americanas (D.hist2): mismos días que D.hist, solo r (sin números del método)."""
-    dias = [(ult - dt.timedelta(days=i)).isoformat() for i in range(DIAS_HIST - 1, -1, -1)]
-    if not os.path.exists(EXTRA):
-        return None
-    e = leer(EXTRA)
-    res = {(r.Fecha, r.Sorteo): r.Primero + r.Segundo + r.Tercero for r in e[e.Fecha >= dias[0]].itertuples()}
-    ok = lambda x: x if re.fullmatch(r"[0-9]{6}", x or "") else "-" * 6
-    return dict(q=EXTRA_Q, d0=dias[0], r="".join(ok(res.get((f, s))) for f in dias for s in EXTRA_Q))
-
-
 def reconstruir():
     q = leer(BASE)
+    q = q[q.Sorteo.isin(SORTEOS)]   # solo los 29 sorteos (LoteDom y Real Noche quedan en el archivo pero no se usan)
     q = q[(q.Primero != "") & (q.Tercero != "")].sort_values("Fecha")
     res, esp, n = A.backtest(q)
     out, nv = {}, {}
@@ -288,9 +270,6 @@ def reconstruir():
              pair_top=[(a + "-" + b, int(v)) for (a, b), v in pc.head(3).items()],
              pair_exp=round(len(q) * 3 / (100 * 99 / 2), 1), dow=dp, total=len(q),
              desde=q.Fecha.min(), actualizado=q.Fecha.max(), aci=aci, sem=sem, semh=semh, nv=nv, hist=historial_dias(q))
-    h2 = historial_extra(dt.date.fromisoformat(q.Fecha.max()))
-    if h2:
-        D["hist2"] = h2
     html = open("plantilla_app.html", encoding="utf-8").read().replace("__DATA__", json.dumps(D, separators=(",", ":")))
     json.dump(aci.get("rec", {}), open("recientes.json", "w", encoding="utf-8"), separators=(",", ":"))   # resultados de los últimos días: el dashboard los usa para cerrar jugadas pendientes
     open("app.html", "w", encoding="utf-8").write(html)   # las fechas y el total se pintan desde los datos (D.desde, D.actualizado, D.total)

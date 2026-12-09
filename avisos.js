@@ -6,8 +6,8 @@ const QHLN_AVISOS_URL = "";
 // IndexedDB, en este mismo teléfono, para que sw.js arme el texto de cada aviso.
 var QHLNAvisos = (function () {
   const K = "qhln:avisos";
-  // Las 13 quinielas: nombre, hora del sorteo y hora del domingo si cambia (las mismas de SCH en dashboard.html)
-  const SCH = [["La Primera Día", "12:00", ""], ["LoteDom Día", "12:00", ""], ["La Suerte Día", "12:30", ""], ["Real Día", "12:55", ""], ["Loteka Día", "13:30", ""], ["Nacional Gana Más", "14:30", ""], ["La Suerte Tarde", "18:00", ""], ["La Primera Noche", "19:00", ""], ["Loteka Noche", "19:55", ""], ["Real Noche", "20:00", ""], ["Leidsa Quiniela", "20:55", "15:55"], ["Nacional Noche", "21:00", "17:55"], ["LoteDom Noche", "22:00", ""]];
+  // Los 29 sorteos: nombre, hora del sorteo y hora del domingo si cambia (las mismas de SCH en dashboard.html)
+  const SCH = [["Anguila 8 AM", "08:00", ""], ["Anguila 9 AM", "09:00", ""], ["Anguila 10 AM Mañanero", "10:00", ""], ["Anguila 11 AM", "11:00", ""], ["La Primera Día", "12:00", ""], ["Anguila 12 PM", "12:00", ""], ["La Suerte Día", "12:30", ""], ["Real Día", "12:55", ""], ["Anguila 1 PM", "13:00", ""], ["Loteka Día", "13:30", ""], ["Anguila 2 PM", "14:00", ""], ["Nacional Gana Más", "14:30", ""], ["Americanas Florida Tarde", "14:30", ""], ["Anguila 3 PM", "15:00", ""], ["Americanas New York Tarde", "15:30", ""], ["Anguila 4 PM", "16:00", ""], ["Anguila 5 PM", "17:00", ""], ["La Suerte Tarde", "18:00", ""], ["Anguila 6 PM", "18:00", ""], ["La Primera Noche", "19:00", ""], ["Anguila 7 PM", "19:00", ""], ["Loteka Noche", "19:55", ""], ["Anguila 8 PM", "20:00", ""], ["Nacional Noche", "21:00", "17:55"], ["Leidsa Quiniela", "20:55", "15:55"], ["Anguila 9 PM", "21:00", ""], ["Anguila 10 PM", "22:00", ""], ["Americanas Florida Noche", "22:30", ""], ["Americanas New York Noche", "23:30", ""]];
   const ORD = SCH.map(r => r[0]);
   const M = {
     pronto: "Pronto podrás recibir avisos en este teléfono, aunque QHLN esté cerrada: los resultados al salir cada quiniela, si acertaste con tus jugadas, un recordatorio antes del cierre de los sorteos que elijas y tu lista del día. Todavía no están disponibles.",
