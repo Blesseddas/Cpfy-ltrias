@@ -12,7 +12,7 @@ Uso:
   python recolectar_loteriadela1.py --archivo datos.csv [--dias N] # archivo local
 Escribe nuevos/AAAA-MM-DD_loteriadela1.csv. No escribe nada si falla.
 """
-import sys, os, io, csv, datetime as dt, urllib.request
+import sys, os, io, re, csv, datetime as dt, urllib.request
 import pandas as pd
 
 MAPA = {  # (loteria_key, juego_nombre, sesion) -> sorteo canónico
@@ -41,6 +41,42 @@ def procesar(df, dias=7):
     return df
 
 
+# Las 19 de Anguila (15 quinielas, de 8 AM a 10 PM) y Americanas (4). Se guardan aparte en datos/extra.csv (solo resultados, para el
+# calendario y los informes): no entran en las estadísticas ni en el Top 10 de las 13 dominicanas. Se toma TODO el historial del CSV
+# y se une por fecha y sorteo, así no quedan huecos aunque el robot falle unos días.
+EXTRA_AM = {("Florida Día", "dia"): "Americanas Florida Tarde", ("Florida Noche", "noche"): "Americanas Florida Noche",
+            ("New York Tarde", "dia"): "Americanas New York Tarde", ("New York Noche", "noche"): "Americanas New York Noche"}
+EXTRA_RUTA = "datos/extra.csv"
+
+
+def nombre_extra(k, j, ses):
+    if k == "americanas":
+        return EXTRA_AM.get((j, ses))
+    m = re.fullmatch(r"Quiniela (\d{1,2}):00 (AM|PM)", j) if k == "anguila" else None
+    if not m:
+        return None
+    return f"Anguila {int(m.group(1))} {m.group(2)}" + (" Mañanero" if (m.group(1), m.group(2)) == ("10", "AM") else "")
+
+
+def extras(df):
+    df = df.dropna(subset=["posicion_1", "posicion_2", "posicion_3"]).copy()
+    df["sorteo"] = [nombre_extra(*k) for k in zip(df.loteria_key, df.juego_nombre, df.sesion)]
+    df = df[df.sorteo.notna()]
+    for c in ["posicion_1", "posicion_2", "posicion_3"]:
+        df = df[df[c].str.fullmatch(r"\d{2}")]
+    return df[["fecha", "sorteo", "posicion_1", "posicion_2", "posicion_3"]].rename(columns={"fecha": "Fecha", "sorteo": "Sorteo", "posicion_1": "Primero", "posicion_2": "Segundo", "posicion_3": "Tercero"})
+
+
+def guardar_extras(df):
+    nv = extras(df)
+    if os.path.exists(EXTRA_RUTA):
+        nv = pd.concat([pd.read_csv(EXTRA_RUTA, dtype=str, encoding="utf-8-sig"), nv])   # lo nuevo de la fuente pisa lo guardado
+    nv = nv.drop_duplicates(["Fecha", "Sorteo"], keep="last").sort_values(["Fecha", "Sorteo"])
+    os.makedirs("datos", exist_ok=True)
+    nv.to_csv(EXTRA_RUTA, index=False, encoding="utf-8-sig")
+    print(f"Anguila y Americanas: {len(nv)} sorteos guardados en {EXTRA_RUTA}")
+
+
 def guardar(df):
     os.makedirs("nuevos", exist_ok=True)
     for fecha, g in df.groupby("fecha"):
@@ -62,7 +98,12 @@ if __name__ == "__main__":
             url = os.environ["L1_CSV_URL"]
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (CapafyBot)"})
             raw = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
-        guardar(procesar(pd.read_csv(io.StringIO(raw), dtype=str), dias))
+        todo = pd.read_csv(io.StringIO(raw), dtype=str)
+        try:
+            guardar_extras(todo)
+        except Exception as e:   # lo extra nunca debe frenar a las 13 dominicanas
+            print("Aviso: no se pudieron guardar Anguila y Americanas:", e)
+        guardar(procesar(todo, dias))
     except KeyError:
         print("Falta la variable L1_CSV_URL (ver instrucciones al inicio del archivo)."); sys.exit(1)
     except Exception as e:

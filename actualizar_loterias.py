@@ -239,6 +239,23 @@ def historial_dias(q):
                 t="".join(ok(sg.get((f, s)), 10) for f in dias for s in qn))
 
 
+EXTRA_Q = [f"Anguila {h} {a}" + (" Mañanero" if (h, a) == (10, "AM") else "") for h, a in
+           [(8, "AM"), (9, "AM"), (10, "AM"), (11, "AM"), (12, "PM")] + [(h, "PM") for h in list(range(1, 11))]] + [
+    "Americanas Florida Tarde", "Americanas New York Tarde", "Americanas Florida Noche", "Americanas New York Noche"]
+EXTRA = "datos/extra.csv"   # lo escribe recolectar_loteriadela1.py: Anguila (15) y Americanas (4), solo resultados
+
+
+def historial_extra(ult):
+    """Igual que historial_dias pero para las 19 de Anguila y Americanas (D.hist2): mismos días que D.hist, solo r (sin números del método)."""
+    dias = [(ult - dt.timedelta(days=i)).isoformat() for i in range(DIAS_HIST - 1, -1, -1)]
+    if not os.path.exists(EXTRA):
+        return None
+    e = leer(EXTRA)
+    res = {(r.Fecha, r.Sorteo): r.Primero + r.Segundo + r.Tercero for r in e[e.Fecha >= dias[0]].itertuples()}
+    ok = lambda x: x if re.fullmatch(r"[0-9]{6}", x or "") else "-" * 6
+    return dict(q=EXTRA_Q, d0=dias[0], r="".join(ok(res.get((f, s))) for f in dias for s in EXTRA_Q))
+
+
 def reconstruir():
     q = leer(BASE)
     q = q[(q.Primero != "") & (q.Tercero != "")].sort_values("Fecha")
@@ -271,6 +288,9 @@ def reconstruir():
              pair_top=[(a + "-" + b, int(v)) for (a, b), v in pc.head(3).items()],
              pair_exp=round(len(q) * 3 / (100 * 99 / 2), 1), dow=dp, total=len(q),
              desde=q.Fecha.min(), actualizado=q.Fecha.max(), aci=aci, sem=sem, semh=semh, nv=nv, hist=historial_dias(q))
+    h2 = historial_extra(dt.date.fromisoformat(q.Fecha.max()))
+    if h2:
+        D["hist2"] = h2
     html = open("plantilla_app.html", encoding="utf-8").read().replace("__DATA__", json.dumps(D, separators=(",", ":")))
     json.dump(aci.get("rec", {}), open("recientes.json", "w", encoding="utf-8"), separators=(",", ":"))   # resultados de los últimos días: el dashboard los usa para cerrar jugadas pendientes
     open("app.html", "w", encoding="utf-8").write(html)   # las fechas y el total se pintan desde los datos (D.desde, D.actualizado, D.total)
