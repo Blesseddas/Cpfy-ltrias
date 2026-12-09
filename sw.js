@@ -1,7 +1,7 @@
 // QHLN como app: siempre pide primero la versión nueva a internet y guarda una copia.
 // Sin señal, muestra la última copia guardada. Así nunca se ven resultados viejos teniendo conexión.
 const CACHE = "qhln-v4";
-const BASE = ["./", "index.html", "app.html", "dashboard.html", "terminos.html", "privacidad.html", "fuentes.css", "fuentes/outfit-400.woff2", "fuentes/outfit-600.woff2", "fuentes/outfit-800.woff2", "fuentes/outfit-900.woff2", "fuentes/josefin-sans-700.woff2", "fuentes/anton-400.woff2", "favicon.svg", "icono-180.png", "icono-192.png", "icono-512.png", "maquina.webp", "bolas.webp"];
+const BASE = ["./", "index.html", "app.html", "dashboard.html", "terminos.html", "privacidad.html", "fuentes.css", "fuentes/geomini-var.woff2", "fuentes/bungee-400.woff2", "fuentes/anton-400.woff2", "favicon.svg", "icono-180.png", "icono-192.png", "icono-512.png", "maquina.webp", "bolas.webp"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();
