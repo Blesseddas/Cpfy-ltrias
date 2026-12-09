@@ -1,0 +1,17 @@
+CALENDARIO + INFORME PDF  (NO SUBIR TODAVIA: primero mira la vista_previa y di "dale")
+
+Archivos para subir a GitHub (3):
+  1. plantilla_app.html     (calendario, menu de descarga, informe PDF)
+  2. actualizar_loterias.py (el robot ahora guarda el historial de 400 dias que usa el calendario)
+  3. avisos.js              (la plantilla lo carga; esta apagado hasta tener la URL del Worker)
+NO subir app.html: lo genera el robot.
+
+Pasos:
+  1. Entra a https://github.com/Blesseddas/Cpfy-ltrias
+  2. Add file -> Upload files, arrastra los 3 archivos.
+  3. Espera que termine la barra. Commit changes.
+  4. Espera que el robot termine (pestana Actions, circulo verde).
+  5. Abre el sitio y pulsa Ctrl+F5.
+  6. Prueba: boton del dia -> calendario -> "Descargar informe PDF".
+
+Si algo sale mal: sube de nuevo los 2 originales de GitHub (plantilla_app.html y actualizar_loterias.py anteriores).

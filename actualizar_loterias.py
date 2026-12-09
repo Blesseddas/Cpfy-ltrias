@@ -9,13 +9,15 @@ Flujo diario (lo ejecuta el programador de tareas, ver README.md):
   3. Une con datos/quinielas.csv sin duplicar. Si dos fuentes difieren,
      el sorteo queda como 'Discrepancia' (sin números) y se anota en
      datos/discrepancias.csv para revisión. Nunca se inventa un resultado.
-  4. Recalcula estadísticas y regenera  app.html  (la app) y sincroniza las cifras de index.html (la portada).
+  4. Recalcula estadísticas y regenera  app.html  (la app, con el historial día por día del calendario)
+     y sincroniza las cifras de index.html (la portada).
+  5. Escribe  lista.json  (las listas de Herramientas > Lista para mañana), para el aviso «Tu lista de hoy» del teléfono.
 
 Uso:
   python actualizar_loterias.py            # importa + reconstruye
   python actualizar_loterias.py --solo-app # solo reconstruye la app
 """
-import glob, json, re, sys, os, datetime as dt
+import glob, json, math, re, sys, os, datetime as dt
 import pandas as pd
 from scipy import stats
 from itertools import combinations
@@ -30,6 +32,13 @@ SORTEOS = {"La Primera Día", "La Primera Noche", "La Suerte Día", "La Suerte T
            "Nacional Gana Más", "Nacional Noche", "Real Día", "Real Noche"}
 COLS = ["Fecha", "Sorteo", "Primero", "Segundo", "Tercero", "Estado", "Fuentes", "Nombres de fuentes"]
 MIN_SUG = 10   # sorteos mínimos para dar números; con menos de A.MIN_HIST (120) la quiniela se marca "historial corto"
+DIAS_HIST = 400   # días del historial día por día (D.hist) que usa el calendario de la app
+# Para lista.json: el orden de hora de las 13 (ORD en plantilla_app.html), el largo de «Únicos mejor puntuados» (NU) y los nombres del menú Lista
+ORD = ["La Primera Día", "LoteDom Día", "La Suerte Día", "Real Día", "Loteka Día", "Nacional Gana Más", "La Suerte Tarde",
+       "La Primera Noche", "Loteka Noche", "Real Noche", "Leidsa Quiniela", "Nacional Noche", "LoteDom Noche"]
+NU = 25
+NOMBRES = {"um": "Únicos mejor puntuados", "u": "Solo los que aparecen una vez", "r": "Los que se repiten entre quinielas",
+           "t": "Todos los distintos", "ay": "Ganadores de 1ra de ayer y sus volteados", "ay3": "Ganadores de 1ra, 2da y 3ra de ayer"}
 
 
 def leer(ruta):
@@ -214,6 +223,22 @@ def historial_semanas(q, sem):
     return dict(q=qn, w=out)
 
 
+def historial_dias(q):
+    """Historial día por día para el calendario: los últimos DIAS_HIST días hasta el último con resultados, en texto corto.
+    Por cada día (desde d0) y cada quiniela (en el orden de q): r = 1ra+2da+3ra en 6 dígitos ("------" si no hubo resultado),
+    t = los 5 números que el método sugería ese día en 10 dígitos ("----------" si no hay); si hay los dos, gana el registrado."""
+    qn, ult = sorted(SORTEOS), dt.date.fromisoformat(q.Fecha.max())
+    dias = [(ult - dt.timedelta(days=i)).isoformat() for i in range(DIAS_HIST - 1, -1, -1)]
+    res = {(r.Fecha, r.Sorteo): r.Primero + r.Segundo + r.Tercero for r in q[q.Fecha >= dias[0]].itertuples()}
+    reg, sg = leer(SUG) if os.path.exists(SUG) else pd.DataFrame(columns=SCOLS), {}   # seguimiento() ya lo guardó al día
+    for r in reg[reg.Fecha >= dias[0]].itertuples():   # el registrado (guardado antes del sorteo) pisa al retrospectivo
+        if r.Origen == "Registrado" or (r.Fecha, r.Sorteo) not in sg:
+            sg[(r.Fecha, r.Sorteo)] = "".join(r.Numeros.split())
+    ok = lambda x, n: x if re.fullmatch(r"[0-9]{%d}" % n, x or "") else "-" * n   # incompleto o raro: como si no hubiera
+    return dict(q=qn, d0=dias[0], r="".join(ok(res.get((f, s)), 6) for f in dias for s in qn),
+                t="".join(ok(sg.get((f, s)), 10) for f in dias for s in qn))
+
+
 def reconstruir():
     q = leer(BASE)
     q = q[(q.Primero != "") & (q.Tercero != "")].sort_values("Fecha")
@@ -245,12 +270,74 @@ def reconstruir():
              pair_p=round(stats.chisquare(pc.reindex(todas, fill_value=0).values).pvalue, 3),
              pair_top=[(a + "-" + b, int(v)) for (a, b), v in pc.head(3).items()],
              pair_exp=round(len(q) * 3 / (100 * 99 / 2), 1), dow=dp, total=len(q),
-             desde=q.Fecha.min(), actualizado=q.Fecha.max(), aci=aci, sem=sem, semh=semh, nv=nv)
+             desde=q.Fecha.min(), actualizado=q.Fecha.max(), aci=aci, sem=sem, semh=semh, nv=nv, hist=historial_dias(q))
     html = open("plantilla_app.html", encoding="utf-8").read().replace("__DATA__", json.dumps(D, separators=(",", ":")))
     json.dump(aci.get("rec", {}), open("recientes.json", "w", encoding="utf-8"), separators=(",", ":"))   # resultados de los últimos días: el dashboard los usa para cerrar jugadas pendientes
     open("app.html", "w", encoding="utf-8").write(html)   # las fechas y el total se pintan desde los datos (D.desde, D.actualizado, D.total)
     sincronizar_portada(D)
+    escribir_lista(D)   # al final: si fallara, la app y la portada ya quedaron al día
     print(f"App regenerada: {len(q)} sorteos hasta {D['actualizado']}.")
+
+
+def listas_dia(D, d):
+    """Las 6 listas de Herramientas > Lista para el día d, con las mismas cuentas y el mismo orden que la página
+    (SC, LS, BS2, TOPS/lsFor, ayerL y ayer3L de plantilla_app.html). Las sumas van a mano, de izquierda a derecha
+    (no sum() ni pandas), para dar los mismos decimales que JavaScript; los empates quedan en el orden de Object.keys."""
+    dos = lambda x: re.fullmatch(r"[0-9]{2}", str(x))
+    def suma(a):
+        t = 0
+        for x in a: t += x
+        return t
+    def de(a):   # desviación típica de muestra, como sd() de la página
+        m, t = suma(a) / len(a), 0
+        for x in a: t += (x - m) * (x - m)
+        return math.sqrt(t / (len(a) - 1)) or 1
+    def jk(o):   # orden de Object.keys: primero las claves tipo índice ("10".."99") de menor a mayor, luego las demás ("00".."09") en orden de llegada
+        i = [k for k in o if k.isdigit() and str(int(k)) == k]
+        return sorted(i, key=int) + [k for k in o if k not in i]
+    S = D["s"]; ks = [k for k in ORD if k in S]
+    SC, AP, BS, BS2 = {}, {}, {}, {}
+    for k in ks:
+        c, g = S[k]["c"], S[k]["g"]; mc, mg, a, b = suma(c) / len(c), suma(g) / len(g), de(c), de(g)
+        SC[k] = [0.6 * (x - mc) / a + 0.4 * (y - mg) / b for x, y in zip(c, g)]
+        for n in S[k]["top"]:
+            AP[n] = AP.get(n, 0) + 1; BS[n] = max(BS.get(n, -99), SC[k][int(n)])
+    for k in ks:
+        for i, v in enumerate(SC[k]):
+            if f"{i:02d}" not in AP: BS2[f"{i:02d}"] = max(BS2.get(f"{i:02d}", -99), v)
+    t = sorted(jk(AP), key=lambda n: -BS[n])
+    L = dict(u=[n for n in t if AP[n] == 1], r=sorted([n for n in t if AP[n] > 1], key=lambda n: (-AP[n], -BS[n])), t=t)
+    L["um"] = (L["u"] + sorted(jk(BS2), key=lambda n: -BS2[n]))[:NU]
+    # Si el top guardado para el día d no es el actual en alguna quiniela, la página ordena por puesto en el top, veces y número (lsFor)
+    x = D["aci"].get("sug", {}).get(d, {})
+    T = {k: x[k] if k in x else S[k]["top"] for k in ks}
+    if any(T[k] != S[k]["top"] for k in ks):
+        ap, rk = {}, {}
+        for k in ks:
+            for i, n in enumerate(T[k]): ap[n] = ap.get(n, 0) + 1; rk[n] = min(rk.get(n, 9), i)
+        t = sorted(ap, key=lambda n: (rk[n], -ap[n], n))
+        L = dict(u=[n for n in t if ap[n] == 1], r=sorted([n for n in t if ap[n] > 1], key=lambda n: (-ap[n], rk[n], n)), t=t)
+        L["um"] = (L["u"] + L["r"])[:NU]
+    # «De ayer»: resultados del día antes de d en la base histórica (D.aci.rec), sin repetir; los de 1ra con su volteado (12 → 21)
+    ay = D["aci"].get("rec", {}).get((dt.date.fromisoformat(d) - dt.timedelta(days=1)).isoformat(), {})
+    L["ay"], L["ay3"] = [], []
+    for k in ORD:
+        r = ay.get(k)
+        if r and dos(r[0]):
+            L["ay"] += [n for n in dict.fromkeys((r[0], r[0][::-1])) if n not in L["ay"]]
+        if r and all(dos(n) for n in r):
+            L["ay3"] += [n for n in dict.fromkeys(r) if n not in L["ay3"]]
+    PM = {f"{i:02d}": suma([SC[k][i] for k in SC]) / len(SC) if SC else 0 for i in range(100)}   # puntaje promedio en todas las quinielas
+    L["ay3"].sort(key=lambda n: -PM[n])
+    return {k: L[k] for k in NOMBRES}
+
+
+def escribir_lista(D):
+    """lista.json: las listas para el día siguiente al último con resultados ("para"), así sw.js arma «Tu lista de hoy» sin abrir la app."""
+    base = D["actualizado"]; para = (dt.date.fromisoformat(base) + dt.timedelta(days=1)).isoformat()
+    json.dump(dict(para=para, base=base, listas=listas_dia(D, para), nombres=NOMBRES),
+              open("lista.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"Lista del {para} guardada en lista.json.")
 
 
 def sincronizar_portada(D):

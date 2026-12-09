@@ -171,6 +171,36 @@ table td{border-bottom:1px dashed var(--ln)}
 [role=button]:focus-visible,.fb:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
 @media (max-width:560px){.bar #sel{flex:1 1 0;min-width:0}}
 /* ===== fin Ajustes ===== */
+/* ===== Calendario del día: botón como los menús de la barra y el mes debajo ===== */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.bar .cal{position:relative;flex:1 1 170px;min-width:0}
+#dy{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;background:var(--sf);color:var(--tx);border:2px solid var(--bd);box-shadow:none;font:700 1rem/1.25 "Rubik",system-ui,sans-serif;text-transform:none;letter-spacing:0;text-align:left;font-variant-numeric:tabular-nums}
+#dy:active{transform:none;box-shadow:none}#dy svg{flex:none}#dy .cv{margin-left:auto}#dy[aria-expanded=true] .cv{transform:rotate(180deg)}
+@media (prefers-reduced-motion:no-preference){#dy .cv{transition:transform .15s var(--ease-out)}}
+#dyt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dy:focus-visible,#calp button:focus-visible{outline:3px solid var(--hl);outline-offset:2px;position:relative;z-index:1}
+#calp{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:360px;max-width:calc(100vw - 32px);padding:10px;background:var(--sf);color:var(--tx);border:3px solid var(--bd);box-shadow:5px 5px 0 var(--sh)}
+#calp[hidden]{display:none}#calp.der{left:auto;right:0}
+#calp .calh{display:flex;align-items:center;gap:8px;margin:0 0 6px}#calp h2{flex:1;margin:0;font-size:1rem;text-align:center}
+#calp .cn{flex:none;width:44px;height:44px;padding:0;font-size:1.5rem;line-height:1}
+#calp table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:1rem}
+#calp th{padding:2px 0 4px;background:none;color:var(--mu);border:0;text-align:center;font:700 .8rem/1 "Rubik",system-ui,sans-serif}
+#calp td{padding:0;border:0;text-align:center}
+#calp td button{position:relative;display:block;width:100%;height:44px;padding:0;background:transparent;color:var(--tx);border:2px solid transparent;box-shadow:none;font:700 1rem/1 "Rubik",system-ui,sans-serif;text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#calp td button:active{transform:none;box-shadow:none}@media (hover:hover){#calp td button:not(:disabled):hover{border-color:var(--bd)}}
+#calp td button.r::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:currentColor}
+#calp td button.hoy{background:#ffd23f;color:#171717;border-color:#171717}
+#calp td button.sel{background:#171717;color:#ffd23f;border-color:#171717}#calp td button.sel.hoy{box-shadow:inset 0 0 0 3px #ffd23f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #calp td button.hoy,:root:not([data-theme="light"]) #calp td button.sel{border-color:#ffd23f}}
+:root[data-theme="dark"] #calp td button.hoy,:root[data-theme="dark"] #calp td button.sel{border-color:#ffd23f}
+#calp .ca{display:flex;gap:10px;margin-top:8px}#calp .ca button{flex:1;min-height:44px;padding:6px 10px}
+#calp .dl{display:flex;width:100%;justify-content:center;min-height:44px;margin-top:12px}#calp .dl[hidden]{display:none}#calp .cl{margin:8px 0 0;font-size:.8rem}
+#calMenu{display:flex;flex-direction:column;gap:8px;margin-top:8px}#calMenu[hidden]{display:none}#calMenu button{min-height:44px;padding:6px 10px;text-align:left;justify-content:flex-start;text-transform:none;letter-spacing:0}#calMenu button:disabled{opacity:.5}#calMenu .cl{margin:0}
+@media (max-width:560px){.bar .cal{flex:1 1 100%}}
+/* Alto contraste de Windows: el punto, hoy y el día elegido con colores del sistema */
+@media (forced-colors:active){#calp td button.r::after{forced-color-adjust:none;background:CanvasText}#calp td button.hoy{text-decoration:underline 2px}
+#calp td button.sel{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}#calp td button.sel.r::after{background:HighlightText}}
+/* ===== fin Calendario ===== */
 </style><style>.av summary{cursor:pointer;min-height:44px;display:block;list-style:none;padding-block:10px}.av summary::-webkit-details-marker{display:none}.av p{margin-top:8px}.av summary u{white-space:nowrap}</style><style>.pie{width:min(1008px,calc(100% - 32px));margin:8px auto 0;padding:0 0 40px}.pie nav{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:16px;font-size:.9rem}.pie nav b{font-weight:800}.pie nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--tx)}</style><style>
 html,body{overflow-x:clip}.sf{position:relative;z-index:1;width:100vw;margin-left:calc(50% - 50vw);background:#171717;color:#fff4dc;margin-top:48px;border-top:6px solid #d7261e;font-family:"Rubik",system-ui,sans-serif;font-size:15px;line-height:22px}
 .sf *{box-sizing:border-box}
@@ -246,7 +276,13 @@ html,body{overflow-x:clip}.sf{position:relative;z-index:1;width:100vw;margin-lef
 <nav class="gn" aria-label="Principal"><button class="gn-b" type="button" aria-expanded="false" aria-controls="gn-l" aria-label="Abrir menú"><i></i><i></i><i></i></button><ul id="gn-l"><li><a href="index.html">Inicio</a></li><li><a href="app.html" aria-current="page">Herramientas</a></li><li><a href="dashboard.html">Mi dashboard</a></li></ul></nav>
 <main><div class="hd"><h1>Estadísticas de Quinielas RD</h1><div class="chips"><span class="chp"><b id="tot"></b> sorteos</span><span class="chp q10"><b>13</b> quinielas</span><span class="chp" id="rng"></span><span class="chp" id="upd" hidden></span></div></div>
 <details class="warn av"><summary><b>Aviso:</b> análisis del pasado, no predice el próximo sorteo. <u>Leer completo</u></summary><p>El historial no cambia la probabilidad del próximo sorteo. QHLN no se hace responsable de decisiones de juego tomadas con esta información.</p></details>
-<div class="bar"><div class="tabs" id="tabs" role="tablist" aria-label="Qué quieres ver"><button type="button" role="tab" id="tbq" aria-selected="true" aria-controls="sel">Por quiniela</button><button type="button" role="tab" id="tbt" aria-selected="false" aria-controls="sel2" tabindex="-1">Herramientas</button></div><select id="sel" aria-label="Quiniela"></select><select id="sel2" aria-label="Herramientas" hidden></select><select id="dy" aria-label="Día a consultar"></select><select id="rg" aria-label="Rango de días" hidden></select></div>
+<div class="bar"><div class="tabs" id="tabs" role="tablist" aria-label="Qué quieres ver"><button type="button" role="tab" id="tbq" aria-selected="true" aria-controls="sel">Por quiniela</button><button type="button" role="tab" id="tbt" aria-selected="false" aria-controls="sel2" tabindex="-1">Herramientas</button></div><select id="sel" aria-label="Quiniela"></select><select id="sel2" aria-label="Herramientas" hidden></select><div class="cal" id="calw"><button type="button" id="dy" aria-haspopup="dialog" aria-expanded="false" aria-controls="calp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dyt"></span><span class="vh">, día a consultar</span><svg class="cv" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div id="calp" role="dialog" aria-modal="false" aria-label="Calendario: elegir el día" hidden><div class="calh"><button type="button" class="cn" id="calA" aria-label="Mes anterior">‹</button><h2 id="calh" aria-live="polite"></h2><button type="button" class="cn" id="calS" aria-label="Mes siguiente">›</button></div>
+<table role="grid" aria-labelledby="calh"><thead><tr><th scope="col" abbr="lunes">lu</th><th scope="col" abbr="martes">ma</th><th scope="col" abbr="miércoles">mi</th><th scope="col" abbr="jueves">ju</th><th scope="col" abbr="viernes">vi</th><th scope="col" abbr="sábado">sá</th><th scope="col" abbr="domingo">do</th></tr></thead><tbody id="calg"></tbody></table>
+<div class="ca"><button type="button" id="calH">Hoy</button><button type="button" id="calY">Ayer</button></div>
+<button type="button" class="dl" id="calPdf" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar informe PDF</span></button>
+<div id="calMenu" role="group" aria-label="Qué informe descargar" hidden><button type="button" class="dl" data-t="dia"></button><button type="button" class="dl" data-t="7"></button><button type="button" class="dl" data-t="mesant"></button><button type="button" class="dl" data-t="mes"></button><p class="mu cl">Para otro mes, cámbialo con ‹ › y toca «Elegir un mes».</p></div>
+<p class="mu cl">Punto: día con resultados. En amarillo: hoy. En negro: el día elegido.</p></div></div><select id="rg" aria-label="Rango de días" hidden></select></div>
 <div id="plan" hidden><h2>Plan del día: todas las quinielas</h2><div class="card">
 <div class="kp"><label>Monto fijo por número (RD$)<input id="mo" type="number" min="1" value="5" oninput="plan()"></label>
 <label>Números por quiniela (1 a 5)<input id="cn" type="number" min="1" max="5" value="3" oninput="plan()"></label>
@@ -317,6 +353,7 @@ html,body{overflow-x:clip}.sf{position:relative;z-index:1;width:100vw;margin-lef
 </div></footer>
 <div id="lm2" class="mdl" hidden role="alertdialog" aria-modal="true" aria-labelledby="lmh"><div class="mb"><h3 id="lmh">⚠ Gasto alto</h3><p id="lmt"></p><p class="mu">Juega solo lo que puedas permitirte perder. Si sientes que el juego deja de ser diversión, busca ayuda.</p><button id="lmb" onclick="$('lm2').hidden=true;fondo()">Entendido</button></div></div>
 <script src="vivo.js"></script>
+<script src="avisos.js"></script>
 <script>
 let D=null;try{D=__DATA__}catch(e){}
 const $=i=>document.getElementById(i),f=n=>String(n).padStart(2,"0");
@@ -357,7 +394,7 @@ rows+=`<tr style="${act?"":"opacity:.45"}"><td><input type="checkbox" ${on?"chec
 const ret=ac?1-per/ac:0;
 $("pl").innerHTML=`<table><tr><th></th><th>Quiniela (orden aproximado)</th><th>Números</th><th>Premio por número 1.º / 2.º / 3.º</th><th>Costo</th><th>Acumulado</th></tr>${rows}</table>
 <div class="kp" style="margin-top:12px"><div><b>${R(ac)}</b>gasto del día (${inc} quinielas)</div><div><b>${R(pr)}</b>premios de quinielas con resultado (${nr} de ${inc})</div><div><b>${R(pr-gr)}</b>balance neto (solo quinielas con resultado)</div><div><b>${R(per)}</b>pérdida promedio por día (retorno ${ret.toFixed(2)} por RD$1)</div></div><div class="mu" style="margin-top:6px">El retorno es el promedio teórico de premios por cada RD$1 jugado a largo plazo, con los pagos de la tabla de arriba (60/8/4 si no los cambiaste; Resolución DM-782-2018). No es una devolución garantizada: en un día o un mes puedes perder todo, y no incluye retenciones. Todos los números tienen la misma probabilidad de salir.</div>
-<p class="mu">Premios brutos: pueden aplicarse retenciones de impuestos al cobrar. Los números son los mejor puntuados por el método descriptivo; ninguno tiene más probabilidad que otro. En promedio se pierde dinero cada día.</p>`;ledQ(DATE(),"plan",isReg("plan")?LQ:null);regUI()}
+<p class="mu">Premios brutos: pueden aplicarse retenciones de impuestos al cobrar. Los números son los mejor puntuados por el método descriptivo; ninguno tiene más probabilidad que otro. En promedio se pierde dinero cada día.</p>`;if(regDef("plan"))ledQ(DATE(),"plan",isReg("plan")?LQ:null);regUI()}
 initPg();
 const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))||1},mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const SC={},AP={},BS={};
@@ -368,9 +405,10 @@ const LS={u:ALL.filter(n=>AP[n]==1),r:ALL.filter(n=>AP[n]>1).sort((a,b)=>AP[b]-A
 // Únicos mejor puntuados: 25 números (también es el máximo que se puede elegir en los generadores de palé y tripleta)
 const NU=25;LS.um=[...LS.u,...Object.keys(BS2).sort((a,b)=>BS2[b]-BS2[a])].slice(0,NU);
 // Cada día usa los números que el método sugirió PARA ESE DÍA en cada quiniela (el robot los guarda antes del sorteo,
-// calculados solo con datos anteriores). Si de algún día falta el registro de una quiniela, para esa se usan los actuales.
+// calculados solo con datos anteriores): los recientes en D.aci.sug y los viejos en D.hist.t. Si de algún día falta el
+// registro de una quiniela, para esa se usan los actuales.
 const LSC={};
-function TOPS(d){const x=((D.aci||{}).sug||{})[d]||{},T={},falta=[];ORD.filter(k=>D.s[k]).forEach(k=>{if(x[k])T[k]=x[k];else{T[k]=D.s[k].top;falta.push(k)}});return {T,falta}}
+function TOPS(d){const T={},falta=[];ORD.filter(k=>D.s[k]).forEach(k=>{const x=SG(d,k);if(x)T[k]=x;else{T[k]=D.s[k].top;falta.push(k)}});return {T,falta}}
 function lsFor(d){if(LSC[d])return LSC[d];const {T,falta}=TOPS(d),ks=ORD.filter(k=>D.s[k]);
 if(ks.every(k=>T[k].join()===D.s[k].top.join()))return LSC[d]=Object.assign({ap:AP,falta},LS);
 const ap={},rk={};ks.forEach(k=>T[k].forEach((n,i)=>{ap[n]=(ap[n]||0)+1;rk[n]=Math.min(rk[n]===undefined?9:rk[n],i)}));
@@ -379,10 +417,12 @@ return LSC[d]={u,r,t,um:[...u,...r].slice(0,NU),ap,falta,rank:true}}
 // Lo que eliges en la Lista y en los generadores se guarda por día, así cambiar de día no borra lo de otro
 // SELL guarda de qué lista salió la selección de cada día: si en la Lista hay otra elegida, ese día toma los números de la lista elegida
 let SELD={},SELL={},GSD={},PKD="";
-function pick(){const d=DATE();if(PKD===d)return;PKD=d;SEL=(SELD[d]&&SELL[d]===$("ls").value?SELD[d]:defSel(d)).slice().sort();GS=(GSD[d]||[]).slice()}
+const selFor=d=>SELD[d]&&SELL[d]===$("ls").value?SELD[d]:defSel(d);
+function pick(){const d=DATE();if(PKD===d)return;PKD=d;SEL=selFor(d).slice().sort();GS=(GSD[d]||[]).slice()}
 // "Ganadores de 1ra de ayer": el número que salió en 1.º en cada quiniela el día anterior al mostrado, y su volteado (12 → 21).
 // Es una costumbre de muchos jugadores; debajo se compara con lo que salió de verdad al día siguiente.
-const vol=n=>n[1]+n[0],fdm=d=>d.slice(8)+"/"+d.slice(5,7);
+// Fechas cortas "30/11"; si el día es de otro año (el calendario llega a más de un año atrás), con el año: "30/11/2025"
+const vol=n=>n[1]+n[0],fdm=d=>d.slice(8)+"/"+d.slice(5,7)+(d.slice(0,4)===HOY.slice(0,4)?"":"/"+d.slice(0,4));
 function prevDay(d){const t=new Date(d+"T12:00:00");t.setDate(t.getDate()-1);return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())}
 function primeras(d){return ORD.map(k=>{const r=RES(d,k);return r&&/^\d{2}$/.test(r[0])?[k,r[0]]:null}).filter(Boolean)}
 function ayerL(d){const o=[];primeras(prevDay(d)).forEach(([k,n])=>[n,vol(n)].forEach(x=>{if(!o.includes(x))o.push(x)}));return o}
@@ -393,21 +433,39 @@ function ayer3(d){return ORD.map(k=>{const r=RES(d,k);return r&&r.every(x=>/^\d{
 function ayer3L(d){const o=[];ayer3(prevDay(d)).forEach(([k,r])=>r.forEach(x=>{if(!o.includes(x))o.push(x)}));return o.sort((a,b)=>PM[b]-PM[a])}
 function listOf(d,v){return v==="ay"?ayerL(d):v==="ay3"?ayer3L(d):(lsFor(d)[v]||lsFor(d).um)}
 function defSel(d){const v=$("ls").value,l=listOf(d,v);return v==="ay"?l.slice():l.slice(0,Math.max(1,+$("ln").value||1))}
-function ayCmp(f,t){const rec=(D.aci||{}).rec||{},ds=Object.keys(rec).filter(d=>d<=DATE()&&rec[prevDay(d)]).sort().slice(-30);if(!ds.length){$("ayc").innerHTML="";return}
-let v=0,e=0,v1=0,e1=0;ds.forEach(d=>{const L=new Set(f(d)),p=L.size/100;Object.values(rec[d]).forEach(r=>(r||[]).forEach((x,j)=>{if(!/^\d{2}$/.test(x))return;e+=p;if(L.has(x))v++;if(j===0){e1+=p;if(L.has(x))v1++}}))});
+function ayCmp(f,t){const ds=DRES.filter(d=>d<=DATE()&&resDia(prevDay(d))).slice(-30);if(!ds.length){$("ayc").innerHTML="";return}
+let v=0,e=0,v1=0,e1=0;ds.forEach(d=>{const L=new Set(f(d)),p=L.size/100;Object.values(resDia(d)).forEach(r=>(r||[]).forEach((x,j)=>{if(!/^\d{2}$/.test(x))return;e+=p;if(L.has(x))v++;if(j===0){e1+=p;if(L.has(x))v1++}}))});
 $("ayc").innerHTML=`<div class="astc"><h3 style="margin:0 0 6px">¿Vuelven a salir los de ayer?</h3><p style="margin:0">En los últimos ${ds.length} días con resultados, ${t} salieron <b>${v} veces</b> en cualquier posición; con la misma cantidad de números al azar, lo normal serían unas <b>${Math.round(e)}</b>. En 1ra salieron <b>${v1} veces</b>; lo normal, unas <b>${Math.round(e1)}</b>.</p><p class="mu" style="margin:8px 0 0">Que un número haya salido ayer no cambia su probabilidad hoy: cada número tiene 1 % por posición, igual que su volteado y que cualquier otro.</p></div>`}
 let SEL=[],RS={},MN={};
 const HOY=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),KEY="capafy:v2",OLD="capafy:"+HOY;const LIM=25000,LIMS={};let AUTOF=null,GS=[],LASTJ="",GM="p",PY={},RG=7,SS=null,SSW="";
 const pad=n=>String(n).padStart(2,"0");
 function dayDate(o){const d=new Date(HOY+"T12:00:00");d.setDate(d.getDate()-o);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
 const DATE=()=>dayDate(DAY),RD=()=>RS[DATE()]||(RS[DATE()]={}),MD=()=>MN[DATE()]||(MN[DATE()]={});
-const DYL={};[0,1,2,3,4,5,6,7,15,30].forEach(i=>{const d=dayDate(i),t=(i==0?"Hoy":i+(i==1?" día antes":" días antes"))+" · "+d.slice(8)+"/"+d.slice(5,7);DYL[i]=t;dy.add(new Option(t,i))});
-function lab(){[].forEach.call(dy.options,o=>{const i=+o.value,d=dayDate(i),has=((D.aci||{}).rec||{})[d]||(AUTOF&&AUTOF.fecha===d);o.text=DYL[i]+(has?"":i==0?" · resultados pendientes":" · sin datos")})}
-function RES(d,k){if(AUTOF&&AUTOF.fecha===d&&AUTOF.r&&AUTOF.r[k])return AUTOF.r[k];const r=((D.aci||{}).rec||{})[d];return r&&r[k]||null}
-function SUGN(d,k){const x=((D.aci||{}).sug||{})[d];if(x&&x[k])return[x[k],true];return[D.s[k]?D.s[k].top:[],DAY==0]}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({SEL,RS,MN,ON,GS,PY,SS,SSW,SELD,SELL,GSD,NV,a3:1,l:$("ls").value,n:$("ln").value,b:$("b0").value,t:$("tc").value}))}catch(e){}}
+// Día por día de los últimos 400 días (D.hist del robot): por día y quiniela (en el orden de q), r = 1ra+2da+3ra en 6 cifras
+// y t = los 5 números que el método sugería ese día en 10 cifras; con guiones si no hay. Los recientes siguen en D.aci.
+const HIS=D.hist&&D.hist.q&&D.hist.r&&D.hist.d0?D.hist:null,HQ={},HN=HIS?Math.floor(HIS.r.length/6/HIS.q.length):0,HD=new Set(),REC=(D.aci||{}).rec||{};
+const dU=d=>Date.UTC(+d.slice(0,4),d.slice(5,7)-1,+d.slice(8,10)),dDif=(a,b)=>Math.round((dU(a)-dU(b))/864e5),dAdd=(d,n)=>new Date(dU(d)+n*864e5).toISOString().slice(0,10),dow=d=>new Date(dU(d)).getUTCDay();
+const mAdd=(d,n)=>{const t=new Date(Date.UTC(+d.slice(0,4),d.slice(5,7)-1+n,1)),u=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate();return t.toISOString().slice(0,8)+pad(Math.min(+d.slice(8),u))};
+if(HIS){HIS.q.forEach((k,i)=>HQ[k]=i);for(let i=0;i<HN;i++)if(/\d/.test(HIS.r.substr(i*HIS.q.length*6,HIS.q.length*6)))HD.add(dAdd(HIS.d0,i))}
+function hDe(d,k,s,w){if(!HIS||!(k in HQ)||!s)return null;const i=dDif(d,HIS.d0);if(i<0||i>=HN)return null;const x=s.substr((i*HIS.q.length+HQ[k])*w,w);return x.length===w&&/^\d+$/.test(x)?x.match(/../g):null}
+// Resultados de un día con todas sus quinielas (base reciente o D.hist), o null; y la lista de días que tienen alguno
+function resDia(d){if(REC[d])return REC[d];if(!HD.has(d))return null;const o={};HIS.q.forEach(k=>{const r=hDe(d,k,HIS.r,6);if(r)o[k]=r});return o}
+const DRES=[...new Set([...Object.keys(REC),...HD])].sort(),hayRes=d=>!!(REC[d]||(AUTOF&&AUTOF.fecha===d)||HD.has(d));
+// Primer día que se puede elegir en el calendario: el primero con datos (D.hist.d0), nunca menos de los 30 días del menú de antes; el último, hoy
+const CAL0=(()=>{const a=Object.keys(REC).concat(Object.keys((D.aci||{}).sug||{}));if(HIS)a.push(HIS.d0);const m=a.sort()[0]||HOY;return m<dayDate(30)?m:dayDate(30)})();
+const DSEM=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],cap=s=>s[0].toUpperCase()+s.slice(1);
+const fLarga=d=>`${DSEM[dow(d)]} ${+d.slice(8)} de ${MESL[d.slice(5,7)-1]} de ${d.slice(0,4)}`;
+// Texto del botón del día: "Hoy · 03/12", "Ayer · 02/12" o "Domingo 30/11" (con el año si es de otro), y si falta el resultado
+function lab(){const d=DATE(),fm=d.slice(8)+"/"+d.slice(5,7)+(d.slice(0,4)===HOY.slice(0,4)?"":"/"+d.slice(0,4));
+$("dyt").textContent=(DAY==0?"Hoy · ":DAY==1?"Ayer · ":cap(DSEM[dow(d)])+" ")+fm+(hayRes(d)?"":DAY==0?" · resultados pendientes":" · sin datos");if(!$("calp").hidden)calPaint()}
+function RES(d,k){if(AUTOF&&AUTOF.fecha===d&&AUTOF.r&&AUTOF.r[k])return AUTOF.r[k];const r=REC[d];return r&&r[k]||hDe(d,k,HIS&&HIS.r,6)}
+function SG(d,k){const x=((D.aci||{}).sug||{})[d];return x&&x[k]||hDe(d,k,HIS&&HIS.t,10)}
+function SUGN(d,k){const x=SG(d,k);if(x)return[x,true];return[D.s[k]?D.s[k].top:[],DAY==0]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({SEL,RS,MN,ON,GS,PY,SS,SSW,SELD,SELL,GSD,NV,a3:1,l:$("ls").value,n:$("ln").value,b:$("b0").value,t:$("tc").value}))}catch(e){}espejo()}
+// Después de guardar, avisos.js copia la lista elegida y las jugadas de hoy y ayer para los avisos del teléfono
+function espejo(){if(window.QHLNAvisos)QHLNAvisos.espejo()}
 const QK="qhln:v1";
-function QL(fn){try{const o=JSON.parse(localStorage.getItem(QK)||"null")||{};o.inicial=+o.inicial||0;o.led=o.led||{};o.uso=o.uso||{};fn(o);const ds=Object.keys(o.led).sort();while(ds.length>730)delete o.led[ds.shift()];localStorage.setItem(QK,JSON.stringify(o))}catch(e){}}
+function QL(fn){try{const o=JSON.parse(localStorage.getItem(QK)||"null")||{};o.inicial=+o.inicial||0;o.led=o.led||{};o.uso=o.uso||{};fn(o);const ds=Object.keys(o.led).sort();while(ds.length>730)delete o.led[ds.shift()];localStorage.setItem(QK,JSON.stringify(o))}catch(e){}espejo()}
 function ledSet(d,m,v){QL(o=>{const x=o.led[d]||(o.led[d]={});if(v&&(m!=="q"||Object.keys(v).length))x[m]=v;else delete x[m];if(!x.q&&!x.p&&!x.t)delete o.led[d]})}
 const USOK={__comun__:"lista",__todas__:"plan",__pale__:"pale",__trip__:"tripleta",__aci__:"aciertos",__sem__:"semana",__bus__:"buscar"};
 function usoV(){const v=MODE==="t"?sel2.value:"";const k=USOK[v]||"quiniela";QL(o=>{o.uso[k]=(o.uso[k]||0)+1})}
@@ -415,12 +473,19 @@ function usoV(){const v=MODE==="t"?sel2.value:"";const k=USOK[v]||"quiniela";QL(
 // y nunca borra lo que registró otra. Las entradas antiguas sin s son de la Lista de números comunes.
 const RGK={lista:"reg",p:"regP",t:"regT",plan:"regPl",sem:"regS"};
 function isReg(s){const v=MD()[RGK[s]||s];return v===undefined&&(s==="p"||s==="t")?!!MD().reg:!!v}
+// Si de un día no queda marca (nunca se tocó, o se limpió hace tiempo), mirarlo no borra lo que el dashboard tiene registrado de ese día
+function regDef(s){const m=MD();return m[RGK[s]||s]!==undefined||((s==="p"||s==="t")&&m.reg!==undefined)}
 function ledQ(d,src,map,keys){QL(o=>{const x=o.led[d]||(o.led[d]={}),q=x.q||{};Object.keys(q).forEach(k=>{const nm=q[k].q||k.split("|")[0];if((q[k].s||"lista")===src&&(!keys||keys.includes(nm)))delete q[k]});if(map)Object.keys(map).forEach(k=>{q[src==="lista"?k:k+"|"+src]=Object.assign({},map[k],{s:src,q:k})});if(Object.keys(q).length)x.q=q;else delete x.q;if(!x.q&&!x.p&&!x.t)delete o.led[d]})}
 function regUI(){const c=(i,v)=>{const e=$(i);if(e)e.checked=v};c("rg-lista",isReg("lista"));c("rg-comb",isReg(GM));c("rg-plan",isReg("plan"));c("rg-sem",isReg("sem"))}
 function regSet(s,on){MD()[RGK[s]||s]=on?1:0;save();if(s==="lista")cm();else if(s==="p"||s==="t")gres();else if(s==="plan")plan();else if(s==="sem")vSem();else draw();regUI()}
 function resOf(d,k){return [0,1,2].map(j=>((RD()[k]||[])[j])||((RES(d,k)||[])[j])||"")}
 function jug(r,nums,mo,pg){const full=r.every(x=>/^\d{2}$/.test(x)),h=full?r.map(x=>nums.includes(x)?1:0):[0,0,0];let p=0;h.forEach((v,j)=>{if(v)p+=mo*pg[j]});return {c:mo*nums.length,p:full?p:0,e:full?(p>0?"ac":"sin"):"pend",h,n:nums.slice(),r:full?r.slice():null,m:mo}}
-function load(){try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){const p=JSON.parse(localStorage.getItem(OLD)||"null");if(p){p.RS={[HOY]:p.RS||{}};p.MN={[HOY]:p.MN||{}};o=p}}if(o){SEL=o.SEL||[];RS=o.RS||{};MN=o.MN||{};GS=o.GS||[];PY=o.PY||{};SS=o.SS||null;SSW=o.SSW||"";SELD=o.SELD||(SEL.length?{[HOY]:SEL}:{});GSD=o.GSD||(GS.length?{[HOY]:GS}:{});SELL=o.SELL||{};if(!o.a3)Object.keys(SELD).forEach(d=>{if(SELL[d]==="ay3")delete SELD[d]});[RS,MN,PY,SELD,SELL,GSD].forEach(m=>Object.keys(m).forEach(d=>{if(d<dayDate(31))delete m[d]}));Object.assign(ON,o.ON||{});Object.assign(NV,o.NV||{});$("ls").value=!o.l||o.l==="u22"?"um":o.l;$("ln").value=!+o.n||+o.n===22?NU:o.n;if(o.l==="u22")SELD={};$("b0").value=o.b||5;$("tc").value=o.t||0;return true}}catch(e){}return false}
+function load(){try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){const p=JSON.parse(localStorage.getItem(OLD)||"null");if(p){p.RS={[HOY]:p.RS||{}};p.MN={[HOY]:p.MN||{}};o=p}}if(o){SEL=o.SEL||[];RS=o.RS||{};MN=o.MN||{};GS=o.GS||[];PY=o.PY||{};SS=o.SS||null;SSW=o.SSW||"";SELD=o.SELD||(SEL.length?{[HOY]:SEL}:{});GSD=o.GSD||(GS.length?{[HOY]:GS}:{});SELL=o.SELL||{};if(!o.a3)Object.keys(SELD).forEach(d=>{if(SELL[d]==="ay3")delete SELD[d]});
+// Lo de cada día se guarda mientras ese día se pueda elegir en el calendario (nunca menos de 31 días); al abrir se quitan los días
+// vacíos y lo que solo se crea al mirar un día: quinielas de palé/tripleta sin tocar y, en días de hace más de 31, Por quiniela sin tocar
+const lim=CAL0<dayDate(31)?CAL0:dayDate(31),d31=dayDate(31),vac=v=>v&&typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length;
+Object.values(PY).forEach(o=>{if(o&&typeof o==="object")Object.keys(o).forEach(k=>{if(o[k]&&!o[k].on&&o[k].m===5)delete o[k]})});
+Object.keys(MN).forEach(d=>{const o=MN[d];if(d<d31&&o&&typeof o==="object")Object.keys(o).forEach(k=>{if(k.startsWith("u:")&&o[k]&&!o[k].on&&o[k].m===5)delete o[k]})});[RS,MN,PY,SELD,SELL,GSD].forEach(m=>Object.keys(m).forEach(d=>{if(d<lim||vac(m[d]))delete m[d]}));Object.assign(ON,o.ON||{});Object.assign(NV,o.NV||{});$("ls").value=!o.l||o.l==="u22"?"um":o.l;$("ln").value=!+o.n||+o.n===22?NU:o.n;if(o.l==="u22")SELD={};$("b0").value=o.b||5;$("tc").value=o.t||0;return true}}catch(e){}return false}
 function setLs(){pick();SEL=defSel(DATE()).sort();SELD[DATE()]=SEL;SELL[DATE()]=$("ls").value;cm()}
 function tg(n){pick();SEL=SEL.includes(n)?SEL.filter(x=>x!==n):[...SEL,n].sort();SELD[DATE()]=SEL;SELL[DATE()]=$("ls").value;cm()}
 function rs(k,j,v){v=v.replace(/\D/g,"").slice(0,2);if(v.length==1)v="0"+v;const o=RD();o[k]=o[k]||["","",""];o[k][j]=v;cm()}
@@ -430,7 +495,7 @@ function cm(){pick();const b=+$("b0").value||0,tc=+$("tc").value||0,n=SEL.length
 const rp=Object.keys(L.ap).filter(x=>L.ap[x]>1).map(x=>x+"×"+L.ap[x]).join(", ");$("lnl").hidden=lv==="ay";
 if(lv==="ay"){const p=prevDay(DATE()),P=primeras(p);$("lm").innerHTML=P.length?`Salieron en 1ra el ${fdm(p)} (el día anterior al mostrado), con su volteado: ${P.map(([k,x])=>`<b>${x}</b>${vol(x)!==x?" y "+vol(x):""} (${k})`).join(" · ")}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayerL,"los ganadores de 1ra del día anterior y sus volteados")}else if(lv==="ay3"){const p=prevDay(DATE()),P=ayer3(p),fq={};P.forEach(([k,r])=>r.forEach(x=>fq[x]=(fq[x]||0)+1));const rp3=Object.keys(fq).filter(x=>fq[x]>1).map(x=>x+"×"+fq[x]).join(", "),fal=ORD.filter(k=>!P.some(([q])=>q===k));
 $("lm").innerHTML=P.length?`Salieron el ${fdm(p)} (el día anterior al mostrado): ${P.length} quiniela${P.length>1?"s":""} × 3 premios = ${P.length*3} números, <b>${ls.length} distintos</b>${rp3?` (se repitieron ${rp3})`:""}. ${P.map(([k,r])=>`${k}: ${r.join(" · ")}`).join(" | ")}.${fal.length?` Sin resultado de ${fal.join(", ")}.`:""} Van ordenados del mejor al peor puntaje del método${ls.length>(+$("ln").value||0)?`; se marcan los ${+$("ln").value||1} primeros (cámbialo en «Cuántos usar»)`:""}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayer3L,"los ganadores de 1ra, 2da y 3ra del día anterior")}else{$("ayc").innerHTML="";
-$("lm").innerHTML=`Lista del ${DATE().slice(8)}/${DATE().slice(5,7)}: ${L.t.length} números distintos entre las quinielas · ${L.u.length} aparecen una sola vez · ${L.r.length} se repiten (${rp}).${L.u.length<NU?` Hay menos de ${NU} únicos: ${NU-L.u.length} se completan con ${L.rank?"los que se repiten":"los siguientes mejor puntuados"}.`:""} Son los números que el método sugería para ese día, con los datos hasta el día anterior; el puntaje no es probabilidad.${fl?` De ${fl} quiniela${fl>1?"s":""} no hay registro de ese día (${L.falta.join(", ")}): para ${fl>1?"esas":"esa"} se usan los números actuales.`:""}`}
+$("lm").innerHTML=`Lista del ${fdm(DATE())}: ${L.t.length} números distintos entre las quinielas · ${L.u.length} aparecen una sola vez · ${L.r.length} se repiten (${rp}).${L.u.length<NU?` Hay menos de ${NU} únicos: ${NU-L.u.length} se completan con ${L.rank?"los que se repiten":"los siguientes mejor puntuados"}.`:""} Son los números que el método sugería para ese día, con los datos hasta el día anterior; el puntaje no es probabilidad.${fl?` De ${fl} quiniela${fl>1?"s":""} no hay registro de ese día (${L.falta.join(", ")}): para ${fl>1?"esas":"esa"} se usan los números actuales.`:""}`}
 $("ch").innerHTML=ls.map(x=>`<span class="ball" role="button" tabindex="0" style="width:46px;height:46px;font-size:1.1rem;cursor:pointer;opacity:${SEL.includes(x)?1:.3}" onclick="tg('${x}')">${x}</span>`).join("");
 let ac=0,gr=0,pr=0,rows="",m=0,nx="",pst=null,pmo=null,pfirst=false,started=false;const LQ={};const incl=ORD.filter(k=>D.s[k]?ON[k]:NV[k]);
 // Las quinielas nuevas se pueden jugar con tu lista (vienen apagadas); solo les faltan sorteos para tener estadísticas
@@ -455,10 +520,10 @@ chk("q",ac,"Tu gasto acumulado planificado en las quinielas llegó a <b>{A}</b> 
 const p5=Math.pow((100-n)/100,5);
 $("cmt").innerHTML=n?`<table><tr><th>Quiniela</th><th>Resultado 1.º 2.º 3.º</th><th>Monto por número</th><th>Costo</th><th>Acumulado</th><th>Estado</th><th>Premio</th><th>Balance</th></tr>${rows}</table>
 <div class="kp" style="margin-top:12px"><div><b>${SEL.join(" · ")}</b>${n} números (iguales en todas)</div><div><b>${R(ac)}</b>gasto acumulado planificado</div><div><b>${R(pr)}</b>premios de quinielas con resultado</div><div><b>${R(pr-gr)}</b>balance neto (solo quinielas con resultado)</div></div>
-<p>${nx}</p><p><b>Con ${n} número${n==1?"":"s"}:</b> un acierto en 1ra paga 60 veces el monto, pero en esa misma quiniela pagas ${n} veces el monto, así que ${n<60?`te quedan ${60-n} veces el monto`:"pierdes aunque aciertes"}. Mientras más números juegas, menos alcanza un acierto en 1ra para recuperar lo perdido en las quinielas anteriores.</p><p class="mu"><b>Regla:</b> el monto de cada quiniela = monto de la anterior × multiplicador (todas empiezan en ×1; el aumento lo eliges tú). Las quinielas que apagues con «Jugué» no cuentan ni cambian la progresión. Solo un acierto en 1ra regresa a ${R(b)}; uno en 2da o 3ra no reinicia. Ejemplo con ×3 en cada quiniela sin acierto: ${[1,3,9,27,81].map(x=>b*x).join(" → ")} por número; la quinta costaría ${R(b*81*n)} con tus ${n} números. Con ${n} números, salir en 1ra tiene ${n} % de probabilidad por quiniela, y cinco seguidas sin acierto en 1ra ocurren cerca del ${(p5*100).toFixed(0)} % de las veces.</p>`:"<p>Elige al menos un número.</p>";note();save();ledQ(DATE(),"lista",isReg("lista")?LQ:null);regUI();CMA=ac}
+<p>${nx}</p><p><b>Con ${n} número${n==1?"":"s"}:</b> un acierto en 1ra paga 60 veces el monto, pero en esa misma quiniela pagas ${n} veces el monto, así que ${n<60?`te quedan ${60-n} veces el monto`:"pierdes aunque aciertes"}. Mientras más números juegas, menos alcanza un acierto en 1ra para recuperar lo perdido en las quinielas anteriores.</p><p class="mu"><b>Regla:</b> el monto de cada quiniela = monto de la anterior × multiplicador (todas empiezan en ×1; el aumento lo eliges tú). Las quinielas que apagues con «Jugué» no cuentan ni cambian la progresión. Solo un acierto en 1ra regresa a ${R(b)}; uno en 2da o 3ra no reinicia. Ejemplo con ×3 en cada quiniela sin acierto: ${[1,3,9,27,81].map(x=>b*x).join(" → ")} por número; la quinta costaría ${R(b*81*n)} con tus ${n} números. Con ${n} números, salir en 1ra tiene ${n} % de probabilidad por quiniela, y cinco seguidas sin acierto en 1ra ocurren cerca del ${(p5*100).toFixed(0)} % de las veces.</p>`:"<p>Elige al menos un número.</p>";note();save();if(regDef("lista"))ledQ(DATE(),"lista",isReg("lista")?LQ:null);regUI();CMA=ac}
 // Compartir la lista del día: en el teléfono abre el menú de compartir; en computadora abre WhatsApp Web
 let CMA=0;
-function compartir(){const d=DATE(),t=`Mis números para el ${d.slice(8)}/${d.slice(5,7)} (${SEL.length}): ${SEL.join(" · ")}\nCosto planificado del día: ${R(CMA)}\nSolo informativo: no predice resultados. Juega con calma. +18\nhttps://blesseddas.github.io/Cpfy-ltrias/app.html#lista`;
+function compartir(){const d=DATE(),t=`Mis números para el ${fdm(d)} (${SEL.length}): ${SEL.join(" · ")}\nCosto planificado del día: ${R(CMA)}\nSolo informativo: no predice resultados. Juega con calma. +18\nhttps://blesseddas.github.io/Cpfy-ltrias/app.html#lista`;
 if(navigator.share){navigator.share({text:t}).catch(()=>{});return}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")}
 
 function lib(u,t){return new Promise((ok,no)=>{if(t())return ok();const e=document.createElement("script");e.src=u;e.onload=()=>t()?ok():no();e.onerror=no;document.head.appendChild(e)})}
@@ -482,7 +547,7 @@ const hex=(bg.match(/\d+/g)||[246,245,241]).slice(0,3).map(Number);pdf.setFillCo
 pdf.addImage(cv.toDataURL("image/jpeg",.85),"JPEG",m,m,W,H);pdf.save("qhln-"+(view==="comb"?(GM=="t"?"tripleta":"pale"):slug)+"-"+d+".pdf");QL(o=>{o.uso.pdf=(o.uso.pdf||0)+1})}
 catch(e){alert("No se pudo generar el PDF. Revisa tu conexión a internet e inténtalo de nuevo.")}
 b.disabled=false;tx.textContent=old}
-function note(){const d=DATE(),a=AUTOF&&AUTOF.fecha===d,rec=((D.aci||{}).rec||{})[d],b=`Día mostrado: ${d.slice(8)}/${d.slice(5,7)}${DAY?` (${DAY} ${DAY>1?"días":"día"} antes)`:" (hoy)"}. Se usan los números de la lista de ese día.`;
+function note(){const d=DATE(),a=AUTOF&&AUTOF.fecha===d,rec=REC[d]||HD.has(d),b=`Día mostrado: ${d.slice(8)}/${d.slice(5,7)}${d.slice(0,4)===HOY.slice(0,4)?"":"/"+d.slice(0,4)}${DAY?` (${DAY} ${DAY>1?"días":"día"} antes)`:" (hoy)"}. Se usan los números de la lista de ese día.`;
 $("au").textContent=b+(a?`Resultados autocompletados de ${AUTOF.fuente} (a las ${AUTOF.actualizado}, hora RD). Confírmalos en tu banca antes de decidir. Escribe sobre un cuadro para corregirlo.`:rec?"Resultados tomados de la base histórica. Escribe sobre un cuadro para corregirlo.":"Todavía no hay resultados para este día.")}
 function gt(n){pick();if(GS.includes(n))GS=GS.filter(x=>x!==n);else if(GS.length<NU)GS=[...GS,n];else{$("gh").textContent=`Máximo ${NU} números: quita uno para elegir otro.`;return}GSD[DATE()]=GS;save();gen()}
 function vAci(){const A=D.aci||{dias:[],tot:{}},fs=[...new Set(A.dias.map(x=>x[0]))].sort(),use=fs.slice(-RG),rows=A.dias.filter(x=>use.includes(x[0]));
@@ -528,7 +593,7 @@ $("sw7").innerHTML=`<div class="wkh"><h2 style="margin:0">${past?"Así fue la se
 const rc=document.querySelector("#sem .regck");if(rc)rc.style.display=past?"none":"";
 if(past){$("sregn").textContent="Estás viendo una semana pasada: es solo para revisar cómo les fue a esos 10 números. «Mandar a mi dashboard» está en la semana actual.";return}
 const LQ={};if(k&&mo)ORD.filter(q=>D.s[q]||NV2[q]).forEach(q=>{LQ[q]=jug(resOf(DATE(),q),sel,mo,PG[q]||[60,8,4])});
-ledQ(DATE(),"sem",isReg("sem")&&k&&mo?LQ:null);const dd=DATE();$("sregn").textContent=`Al marcar «Mandar a mi dashboard» se registra que jugaste estos ${k} números a ${R(mo)} en las ${NT} quinielas del ${dd.slice(8)}/${dd.slice(5,7)} (el día elegido arriba).`;regUI();}
+if(regDef("sem"))ledQ(DATE(),"sem",isReg("sem")&&k&&mo?LQ:null);const dd=DATE();$("sregn").textContent=`Al marcar «Mandar a mi dashboard» se registra que jugaste estos ${k} números a ${R(mo)} en las ${NT} quinielas del ${fdm(dd)} (el día elegido arriba).`;regUI();}
 function combos(a,k){const r=[];(function f(i,c){if(c.length==k){r.push(c.join("-"));return}for(let j=i;j<a.length;j++){c.push(a[j]);f(j+1,c);c.pop()}})(0,[]);return r}
 function chk(k,v,t){if(v>LIM){if(!LIMS[k]){LIMS[k]=true;$("lmt").innerHTML=t.replace("{A}",()=>R(v)).replace("{B}",()=>R(LIM));$("lm2").hidden=false;fondo();try{$("lmb").focus()}catch(e){}}}else LIMS[k]=false}
 function gy(k){const d=DATE(),o=PY[d]||(PY[d]={});return o[k]||(o[k]={on:false,m:5})}
@@ -566,7 +631,7 @@ const G=[],gi={};H.forEach(h=>{const key=h.k+"|"+h.hp.map(a=>a[0]).join("-");let
 const pk=g=>g.hp.map(a=>a[1]).join("");G.sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k)||b.n-a.n||(pk(a)<pk(b)?-1:pk(a)>pk(b)?1:0));
 const bp=a=>`<span class="bw"><span class="bola">${a[0]}</span><small>${a[1]+1}.º</small></span>`,yn=g=>g.hp.map(a=>a[0]).join(" y ");
 const lst=G.length?G.map(g=>`<div class="hr${g.on?"":" off"}"><span class="gb" style="min-width:${pal?76:114}px">${g.hp.map(bp).join("")}</span><div class="nm"><b>${g.k}</b><br><small>${pal?`Palé: salieron los dos · paga ${g.pay.toLocaleString("es-DO")} por RD$1`:g.n==3?"Tripleta: 3 aciertos":`2 aciertos en ${g.cnt} tripleta${g.cnt>1?"s":""}: ${yn(g)} con ${g.cnt>1?"cada uno de estos números":"el"}`}</small>${!pal&&g.n==2?`<div class="ot">${g.ot.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`:""}</div><div class="pz">${g.on?R2(g.cnt*g.m*g.pay)+(g.cnt>1?`<br><small>${g.cnt} × ${R2(g.m*g.pay)}</small>`:""):"<small>no jugada</small>"}</div></div>`).join(""):`<div class="mu">Ninguna combinación ha salido todavía este día.</div>`;
-ledSet(d,GM,isReg(GM)&&cost>0?{c:costR,p:prize,pend:cost-costR,n:base.slice(),k:N}:null);regUI();
+if(regDef(GM))ledSet(d,GM,isReg(GM)&&cost>0?{c:costR,p:prize,pend:cost-costR,n:base.slice(),k:N}:null);regUI();
 $("gn").innerHTML=`<div class="card"><div class="kp"><div><b>${seen.size}/${N}</b>${sub}</div><div><b>${R2(cost)}</b>costo total (quinielas marcadas)</div><div><b>${R2(prize)}</b>total de ganancia</div><div><b>${R2(prize-costR)}</b>ganancia neta${pend?` (sin contar ${pend} quiniela${pend>1?"s":""} pendiente${pend>1?"s":""})`:""}</div></div>
 ${pal?"":`<div class="mu" style="margin-top:8px">3 aciertos: ${s3.size} · 2 aciertos: ${s2.size}</div>`}</div>
 <div class="card"><h2 style="margin-top:0">Han salido el ${fd}</h2>${lst}</div>
@@ -578,8 +643,8 @@ function pull(){try{(window.QHLNVivo?QHLNVivo.cargar():fetch("hoy.json?t="+Date.
 pull();setInterval(()=>{if(!document.hidden)pull()},120000);try{document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}catch(e){}
 const dias=["lun","mar","mié","jue","vie","sáb","dom"];
 function pv(p){return p>0.05?"lo normal por azar":"revisar datos"}
-function draw(){lab();const v=MODE==="t"?sel2.value:sel.value;const ia=MODE==="t"&&v==="__aci__";dy.hidden=ia;$("rg").hidden=!ia;const tm=MODE==="t";sel.hidden=tm;sel2.hidden=!tm;tbq.setAttribute("aria-selected",!tm);tbt.setAttribute("aria-selected",tm);tbq.tabIndex=tm?-1:0;tbt.tabIndex=tm?0:-1;$("uno").hidden=v[0]=="_";$("plan").hidden=v!=="__todas__";$("comun").hidden=v!=="__comun__";$("comb").hidden=!(v==="__pale__"||v==="__trip__");GM=v==="__trip__"?"t":"p";$("aci").hidden=v!=="__aci__";$("sem").hidden=v!=="__sem__";$("bus").hidden=v!=="__bus__";if(v==="__pale__"||v==="__trip__"){gen();return}if(v==="__aci__"){vAci();return}if(v==="__sem__"){vSem();return}if(v==="__bus__"){vBus();return}if(v==="__todas__"){plan();return}if(v==="__comun__"){cm();return}const s=D.s[v]||NV2[v],mx=Math.max(...s.c),mn=Math.min(...s.c);
-const d=DATE(),[nums,ex]=SUGN(d,v),res=RES(d,v),fd=d.slice(8)+"/"+d.slice(5,7);
+function draw(){lab();const v=MODE==="t"?sel2.value:sel.value;const ia=MODE==="t"&&v==="__aci__";$("calw").hidden=ia;if(ia)calClose(false);$("rg").hidden=!ia;const tm=MODE==="t";sel.hidden=tm;sel2.hidden=!tm;tbq.setAttribute("aria-selected",!tm);tbt.setAttribute("aria-selected",tm);tbq.tabIndex=tm?-1:0;tbt.tabIndex=tm?0:-1;$("uno").hidden=v[0]=="_";$("plan").hidden=v!=="__todas__";$("comun").hidden=v!=="__comun__";$("comb").hidden=!(v==="__pale__"||v==="__trip__");GM=v==="__trip__"?"t":"p";$("aci").hidden=v!=="__aci__";$("sem").hidden=v!=="__sem__";$("bus").hidden=v!=="__bus__";if(v==="__pale__"||v==="__trip__"){gen();return}if(v==="__aci__"){vAci();return}if(v==="__sem__"){vSem();return}if(v==="__bus__"){vBus();return}if(v==="__todas__"){plan();return}if(v==="__comun__"){cm();return}const s=D.s[v]||NV2[v],mx=Math.max(...s.c),mn=Math.min(...s.c);
+const d=DATE(),[nums,ex]=SUGN(d,v),res=RES(d,v),fd=fdm(d);
 $("top").innerHTML=!D.s[v]?nvMsg(v):nums.map(n=>{const pos=res?res.map((x,j)=>x===n?["1ra","2da","3ra"][j]:null).filter(Boolean):[];const S=D.s[sel.value]||{};return `<div class="bw"><div class="ball${pos.length?" hit":""}">${n}</div><small>${pos.join(" · ")}</small>${DAY?"":`<span class="st"><b>${S.c?S.c[+n]:""}</b> veces</span><span class="st">${S.g?(S.g[+n]===0?"salió en el último sorteo":S.g[+n]+(S.g[+n]===1?" sorteo":" sorteos")+" sin salir"):""}</span>`}</div>`}).join("");
 $("tr").textContent=(res?`Salió el ${fd}: ${res.join(" · ")}.`:`Todavía no hay resultado del ${fd}.`)+(!D.s[v]?"":!ex?" (sin registro de ese día: se muestran los números actuales)":DAY?` Son los números que el método sugería para el ${fd}, con los datos hasta el día anterior.`:"")+(corto(v)?" "+corto(v):"");
 $("gr").innerHTML=s.c.map((c,i)=>{const a=(c-mn)/(mx-mn||1);return `<div class="cell" style="background:color-mix(in srgb,var(--hot) ${Math.round(a*70)}%,var(--sf))" title="${f(i)}: ${c} veces, ${s.g[i]} sorteos sin salir">${f(i)}</div>`}).join("");
@@ -592,12 +657,117 @@ $("mj").innerHTML=`<label class="sw"><input type="checkbox" ${st.on?"checked":""
 <span class="nums" role="group" aria-label="Números que jugué">${nums.map(x=>`<label><input type="checkbox" ${st.n.includes(x)?"checked":""} onchange="unum('${k}','${x}',this.checked)">${x}</label>`).join("")}</span>
 <span>Costo: <b>${R(st.on?st.m*st.n.length:0)}</b></span>`;
 $("rg-uno").checked=!!MD()[rk];
-ledQ(d,"uno",MD()[rk]&&st.on&&st.n.length&&st.m?{[k]:jug(resOf(d,k),st.n,+st.m,PG[k]||[60,8,4])}:null,[k])}
+if(regDef(rk))ledQ(d,"uno",MD()[rk]&&st.on&&st.n.length&&st.m?{[k]:jug(resOf(d,k),st.n,+st.m,PG[k]||[60,8,4])}:null,[k])}
 function uset(k,f,v){const st=MD()["u:"+k];st[f]=f==="on"?!!v:Math.max(1,+v||1);save();draw()}
 function unum(k,x,on){const st=MD()["u:"+k];st.n=on?[...new Set([...st.n,x])]:st.n.filter(y=>y!==x);save();draw()}
 [[3,"Últimos 3 días"],[7,"Últimos 7 días"],[15,"Últimos 15 días"],[30,"Mes completo (30 días)"]].forEach(([n,t])=>$("rg").add(new Option(t,n)));$("rg").value="7";$("rg").onchange=()=>{RG=+$("rg").value;draw()};
 sel.onchange=()=>{MODE="q";draw();usoV()};sel2.onchange=()=>{MODE="t";draw();usoV()};const tab=m=>{if(MODE===m)return;MODE=m;draw();usoV()};tbq.onclick=()=>tab("q");tbt.onclick=()=>tab("t");
-$("tabs").onkeydown=e=>{const m={ArrowLeft:MODE==="q"?"t":"q",ArrowRight:MODE==="q"?"t":"q",Home:"q",End:"t"}[e.key];if(!m)return;e.preventDefault();tab(m);(m==="t"?tbt:tbq).focus()};dy.onchange=()=>{DAY=+dy.value;draw()};
+$("tabs").onkeydown=e=>{const m={ArrowLeft:MODE==="q"?"t":"q",ArrowRight:MODE==="q"?"t":"q",Home:"q",End:"t"}[e.key];if(!m)return;e.preventDefault();tab(m);(m==="t"?tbt:tbq).focus()};
+// Calendario del día: el botón #dy abre el mes debajo (diálogo no modal). Flechas, Inicio/Fin de semana, RePág/AvPág de mes
+// (con Mayús, un año), Enter para elegir, Escape para cerrar; tocar fuera también cierra. Solo se elige de CAL0 a hoy.
+let CALM="";
+function calPaint(){const g=$("calg"),a=document.activeElement,fo=g.contains(a)&&a.dataset.d||"",y=+CALM.slice(0,4),m=+CALM.slice(5),n=new Date(Date.UTC(y,m,0)).getUTCDate(),d0=DATE();let h="",c=(dow(CALM+"-01")+6)%7;
+for(let i=0;i<c;i++)h+="<td></td>";
+for(let i=1;i<=n;i++){const d=CALM+"-"+pad(i),off=d<CAL0||d>HOY,r=hayRes(d),hy=d===HOY,s=d===d0;
+ h+=`<td><button type="button" tabindex="-1" data-d="${d}" class="${r?"r":""}${hy?" hoy":""}${s?" sel":""}"${off?" disabled":""}${hy?' aria-current="date"':""} aria-label="${fLarga(d)}${off?", no disponible":r?", con resultados":hy?", resultados pendientes":", sin datos"}${hy?", hoy":""}${s?", día elegido":""}">${i}</button></td>`;
+ if(++c%7==0)h+="</tr><tr>"}
+while(c%7){h+="<td></td>";c++}
+g.innerHTML=("<tr>"+h+"</tr>").replace("<tr></tr>","");$("calh").textContent=cap(MESL[m-1])+" de "+y;
+$("calA").disabled=CALM<=CAL0.slice(0,7);$("calS").disabled=CALM>=HOY.slice(0,7);$("calY").disabled=dAdd(HOY,-1)<CAL0;
+const pf=$("calPdf");pf.hidden=typeof window.qhlnInforme!=="function";
+const pm=mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7),mb=$("calMenu").querySelectorAll("button");
+mb[0].textContent="Este día · "+fdm(d0);mb[1].textContent="7 días (hasta el "+fdm(d0)+")";mb[2].textContent="Mes anterior completo · "+MESL[+pm.slice(5)-1]+(pm.slice(0,4)===HOY.slice(0,4)?"":" "+pm.slice(0,4));mb[3].textContent="Elegir un mes · "+MESL[m-1]+" de "+y;
+mb[2].disabled=infFin(pm)<CAL0;mb[3].disabled=infFin(CALM)<CAL0||CALM+"-01">HOY;
+// Un solo día entra con Tab (el elegido, o hoy, o el primero que se pueda): de ahí se mueve con las flechas
+const t=g.querySelector(`[data-d="${fo||d0}"]:not(:disabled)`)||g.querySelector(".hoy:not(:disabled)")||g.querySelector("button:not(:disabled)");if(t){t.tabIndex=0;if(fo)t.focus()}}
+function calFocus(d){const g=$("calg"),b=g.querySelector(`[data-d="${d}"]`);if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.tabIndex=-1);b.tabIndex=0;b.focus()}
+function calGo(d){d=d<CAL0?CAL0:d>HOY?HOY:d;if(d.slice(0,7)!==CALM){CALM=d.slice(0,7);calPaint()}calFocus(d)}
+function calOpen(){const p=$("calp");CALM=DATE().slice(0,7);p.hidden=false;p.classList.remove("der");dy.setAttribute("aria-expanded","true");calPaint();
+if(p.getBoundingClientRect().right>document.documentElement.clientWidth-4)p.classList.add("der");try{p.scrollIntoView({block:"nearest"})}catch(e){}calFocus(DATE())}
+function calClose(back){const p=$("calp");if(p.hidden)return;p.hidden=true;dy.setAttribute("aria-expanded","false");if(back)dy.focus()}
+function calPick(d){if(d<CAL0||d>HOY)return;DAY=dDif(HOY,d);calClose(true);draw()}
+function calMes(n){CALM=mAdd(CALM+"-01",n).slice(0,7);calPaint();if($(n<0?"calA":"calS").disabled)($("calg").querySelector('[tabindex="0"]')||dy).focus()}
+dy.onclick=()=>$("calp").hidden?calOpen():calClose(true);
+$("calA").onclick=()=>calMes(-1);$("calS").onclick=()=>calMes(1);$("calH").onclick=()=>calPick(HOY);$("calY").onclick=()=>calPick(dAdd(HOY,-1));
+// «Descargar informe PDF» abre un menú: Este día, 7 días, Mes anterior completo, Elegir un mes (el que se ve en el calendario).
+// Lo arma qhlnInforme (el botón sale solo si está cargado). Cualquier otro botón de descarga puede llamar a qhlnInforme({tipo,fecha,mes}).
+$("calPdf").onclick=()=>{const m=$("calMenu");m.hidden=!m.hidden;$("calPdf").setAttribute("aria-expanded",String(!m.hidden))};
+$("calPdf").setAttribute("aria-expanded","false");$("calPdf").setAttribute("aria-controls","calMenu");
+$("calMenu").onclick=e=>{const b=e.target.closest("button[data-t]");if(b&&!b.disabled)qhlnInforme({tipo:b.dataset.t,fecha:DATE(),mes:CALM},b)};
+$("calg").onclick=e=>{const b=e.target.closest("button[data-d]");if(b&&!b.disabled)calPick(b.dataset.d)};
+$("calg").onkeydown=e=>{const b=e.target.closest("button[data-d]");if(!b)return;const d=b.dataset.d,w=(dow(d)+6)%7,t={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-w,End:6-w}[e.key];
+if(t!==undefined)calGo(dAdd(d,t));else if(e.key==="PageUp"||e.key==="PageDown")calGo(mAdd(d,(e.key==="PageUp"?-1:1)*(e.shiftKey?12:1)));else return;e.preventDefault()};
+$("calw").addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("calp").hidden){e.preventDefault();calClose(true)}});
+document.addEventListener("pointerdown",e=>{if(!$("calw").contains(e.target))calClose(false)});document.addEventListener("focusin",e=>{if(!$("calw").contains(e.target))calClose(false)});
+// ───── Informe PDF (día, 7 días, mes): dibujado con jsPDF en vectores, con gráficas y bolitas ─────
+// Bolita ROJA y número en negrita = 1ra; bolita AZUL clara y número fino = 2da y 3ra. Un aro oscuro marca los que estaban entre los 5 números del método.
+// «Jugada posible» = una quiniela de un día jugando sus 5 números del método (SG). Solo cuentan las jugadas con resultado y con números del método.
+const infFin=m=>m+"-"+pad(new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate());
+function infPeriodo(o){let a,b,tit,slug;
+if(o.tipo==="dia"){a=b=o.fecha||DATE();tit=cap(fLarga(a));slug=a}
+else if(o.tipo==="7"){b=o.fecha||DATE();a=dAdd(b,-6);tit="7 días: del "+fdm(a)+" al "+fdm(b);slug="7-dias-hasta-"+b}
+else{const m=o.tipo==="mesant"?mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7):(o.mes||HOY.slice(0,7));a=m+"-01";b=infFin(m);tit=cap(MESL[+m.slice(5)-1])+" de "+m.slice(0,4)+(o.tipo==="mesant"?" (mes anterior completo)":"");slug=m}
+if(a<CAL0)a=CAL0;if(b>HOY)b=HOY;
+const days=[];for(let d=a;d<=b;d=dAdd(d,1)){const rs=ORD.map(k=>[k,RES(d,k)]).filter(x=>x[1]&&x[1].length);if(rs.length)days.push({d,rs})}
+return {days,tit,slug}}
+function infArma(o){const P=infPeriodo(o);if(!P.days.length)return null;
+const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"pt",format:"a4"}),W=595.28,H=841.89,M=36,CW=W-2*M,
+ ROJO=[214,40,40],AZUL=[191,224,255],AZT=[11,61,115],NEG=[23,23,23],AM=[255,210,63],GR=[110,110,110],CL=[236,233,224];
+const fc=c=>pdf.setFillColor(c[0],c[1],c[2]),dc=c=>pdf.setDrawColor(c[0],c[1],c[2]),tc=c=>pdf.setTextColor(c[0],c[1],c[2]);
+const tx=(s,x,y,sz,bold,col,al)=>{pdf.setFont("helvetica",bold?"bold":"normal");pdf.setFontSize(sz);tc(col||NEG);pdf.text(String(s),x,y,{align:al||"left"})};
+function bola(x,y,s,pos,hit,r){r=r||8.5;if(hit){dc(NEG);pdf.setLineWidth(1.5);pdf.circle(x,y,r+1.6,"S")}
+ fc(pos===0?ROJO:AZUL);pdf.circle(x,y,r,"F");tx(s,x,y+3.2,pos===0?9:8.5,pos===0,pos===0?[255,255,255]:AZT,"center")}
+function donut(cx,cy,R,f,col){fc([232,229,220]);pdf.circle(cx,cy,R,"F");
+ if(f>=.999)fc(col),pdf.circle(cx,cy,R,"F");
+ else if(f>0){const n=Math.max(2,Math.ceil(f*120)),p=[[cx,cy]];for(let i=0;i<=n;i++){const t=-Math.PI/2+f*2*Math.PI*i/n;p.push([cx+R*Math.cos(t),cy+R*Math.sin(t)])}
+  fc(col);pdf.lines(p.slice(1).map((q,i)=>[q[0]-p[i][0],q[1]-p[i][1]]),p[0][0],p[0][1],[1,1],"F",true)}
+ fc([255,255,255]);pdf.circle(cx,cy,R*.62,"F")}
+// Cuentas: Y jugadas posibles; en cada posición cuántas veces salió uno de los 5 del método
+const Y={n:0,h:[0,0,0]},K={},DD={},nSort=P.days.reduce((a,x)=>a+x.rs.length,0);
+P.days.forEach(x=>{x.sg={};x.rs.forEach(([k,r])=>{const s=SG(x.d,k);x.sg[k]=s;if(!s)return;const f=[0,1,2].map(j=>s.includes(r[j]));
+ Y.n++;f.forEach((v,j)=>{if(v)Y.h[j]++});const a=f[0]?1:0,b=!f[0]&&(f[1]||f[2])?1:0,q=K[k]||(K[k]={y:0,a:0,b:0}),z=DD[x.d]||(DD[x.d]={a:0,b:0});q.y++;q.a+=a;q.b+=b;z.a+=a;z.b+=b})});
+// Página 1: encabezado y gráficas
+fc(NEG);pdf.rect(0,0,W,74,"F");tx("QHLN · Que Hablen los Números",M,34,19,true,AM);tx("Informe: "+P.tit,M,56,11.5,false,[255,255,255]);
+const hoyF=HOY.slice(8)+"/"+HOY.slice(5,7)+"/"+HOY.slice(0,4);
+tx(P.days.length+(P.days.length==1?" día":" días")+" con resultados · "+nSort+" sorteos · generado el "+hoyF,M,94,9,false,GR);
+tx("¿Cuántas veces salieron los números del método?",M,122,13,true);
+tx("Jugada posible = una quiniela de un día jugando sus 5 números del método. Al azar se esperan unas 5 de cada 100 en cada posición.",M,137,8.2,false,GR);
+const cols=[["1ra",ROJO],["2da",AZUL],["3ra",AZUL]],gw=CW/3;
+cols.forEach(([t,c],j)=>{const cx=M+gw*(j+.5),cy=205,f=Y.n?Y.h[j]/Y.n:0;
+ donut(cx,cy,44,f,j?[90,160,230]:c);tx(Y.n?Math.round(f*100)+" %":"—",cx,cy+5,15,true,NEG,"center");
+ bola(cx-30,cy+66,t,j,false,11);tx("Salieron en "+t,cx-14,cy+70,10,true);
+ tx(Y.n?Y.h[j]+" de "+Y.n+" jugadas posibles":"Sin números del método",cx,cy+86,9,false,GR,"center")});
+// Barras por quiniela
+let y=325;tx("Por quiniela",M,y,13,true);bola(M+86,y-3.5,"1",0,false,5.5);tx("1ra",M+95,y,8,false,GR);bola(M+122,y-3.5,"2",1,false,5.5);tx("2da o 3ra",M+131,y,8,false,GR);y+=14;
+const mx=Math.max(1,...Object.values(K).map(q=>q.a+q.b)),bx=M+112,bw=CW-112-92;
+ORD.forEach(k=>{const q=K[k];tx(k,M,y+9,8.5);if(q){const wa=bw*q.a/mx,wb=bw*q.b/mx;if(q.a){fc(ROJO);pdf.rect(bx,y,wa,11,"F")}if(q.b){fc([90,160,230]);pdf.rect(bx+wa,y,wb,11,"F")}
+ tx((q.a+q.b)+" de "+q.y,bx+wa+wb+5,y+9,8.5,true)}else tx("sin números del método",bx,y+9,8,false,GR);y+=15.5});
+// Barras por día
+if(P.days.length>1){y+=26;tx("Aciertos por día",M,y,13,true);y+=20;const ch=62,n=P.days.length,cw=Math.min(24,CW/n),mxd=Math.max(1,...Object.values(DD).map(z=>z.a+z.b)),x0=M;
+ dc([200,196,186]);pdf.setLineWidth(.6);pdf.line(x0,y+ch,x0+cw*n,y+ch);
+ P.days.forEach((x,i)=>{const z=DD[x.d]||{a:0,b:0},ha=ch*z.a/mxd,hb=ch*z.b/mxd,bx2=x0+i*cw+cw*.15,w2=cw*.7;
+  if(z.b){fc([90,160,230]);pdf.rect(bx2,y+ch-ha-hb,w2,hb,"F")}if(z.a){fc(ROJO);pdf.rect(bx2,y+ch-ha,w2,ha,"F")}
+  if(z.a+z.b)tx(z.a+z.b,bx2+w2/2,y+ch-ha-hb-2,7,true,NEG,"center");tx(+x.d.slice(8),bx2+w2/2,y+ch+9,7,false,GR,"center")})}
+// Resultados día por día
+pdf.addPage();y=M+8;tx("Resultados día por día",M,y,13,true);y+=16;
+bola(M+8,y-3,"1",0,false,6);tx("1ra (negrita)",M+18,y,8.5,true);bola(M+98,y-3,"2",1,false,6);tx("2da y 3ra",M+108,y,8.5);
+bola(M+170,y-3,"7",1,true,6);tx("con aro: era uno de los 5 números del método",M+184,y,8.5);y+=14;
+const cw3=CW/3,rh=21,bh=18+Math.ceil(ORD.length/3)*rh+8;
+P.days.forEach(x=>{if(y+bh>H-M-14){pdf.addPage();y=M+4}
+ fc(CL);pdf.rect(M,y,CW,16,"F");tx(cap(fLarga(x.d)),M+6,y+11.5,9.5,true);tx(x.rs.length+" sorteos",W-M-6,y+11.5,8.5,false,GR,"right");
+ ORD.forEach((k,i)=>{const cx=M+(i%3)*cw3,cy=y+18+Math.floor(i/3)*rh,r=(x.rs.find(z=>z[0]===k)||[])[1],s=x.sg[k];tx(k,cx+5,cy+14,7.8);
+  if(!r){tx("sin resultado",cx+94,cy+14,7.5,false,GR);return}
+  r.forEach((v,j)=>{if(/^\d{2}$/.test(v))bola(cx+102+j*24,cy+10.5,v,j,!!(s&&s.includes(v)),8)})});y+=bh});
+// Pie de cada página
+const np=pdf.getNumberOfPages();for(let i=1;i<=np;i++){pdf.setPage(i);dc([200,196,186]);pdf.setLineWidth(.6);pdf.line(M,H-30,W-M,H-30);
+ tx("QHLN · Solo informativo y de entretenimiento: no predice resultados. Cada número tiene 1 % por posición. +18 · Juega con responsabilidad.",M,H-18,7.2,false,GR);tx(i+" / "+np,W-M,H-18,7.5,false,GR,"right")}
+return {pdf,slug:P.slug}}
+async function qhlnInforme(o,btn){const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Generando…"}
+try{await lib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",()=>window.jspdf&&window.jspdf.jsPDF);
+const R=infArma(o);if(!R)alert("No hay resultados en ese periodo.");else{R.pdf.save("qhln-informe-"+R.slug+".pdf");QL(u=>{u.uso.pdf=(u.uso.pdf||0)+1})}}
+catch(e){alert("No se pudo generar el PDF. Revisa tu conexión a internet e inténtalo de nuevo.")}
+if(btn){btn.disabled=false;btn.textContent=old}}
+window.qhlnInforme=qhlnInforme;
 const TOOLS={lista:"__comun__",plan:"__todas__",pale:"__pale__",tripleta:"__trip__",aciertos:"__aci__",semana:"__sem__",buscar:"__bus__",pdf:"__comun__"};
 function DEEP(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}const key=h.toLowerCase(),m=h.match(/^quiniela=(.+)$/i);
 if(m&&(D.s[m[1]]||NV2[m[1]])){sel.value=m[1];MODE="q"}else if(TOOLS[key]){sel2.value=TOOLS[key];MODE="t"}
