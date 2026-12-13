@@ -1,4 +1,6 @@
-2026-12-13T18:18:43+00:00
-fuente: NINGUNA
-CSV: <HTTPError 403: 'Forbidden'>
-JSON: <HTTPError 403: 'Forbidden'>
+2026-12-13T22:58:50+00:00
+fuente: CSV
+filas: 12786
+fechas: 2024-04-02 a 2026-12-08
+loterias: {'anguila': 2874, 'florida': 1632, 'king-lottery': 1499, 'real': 1324, 'nueva-york': 946, 'americanas': 893, 'leidsa': 819, 'la-primera': 757, 'loteka': 683, 'lotedom': 608, 'nacional': 449, 'la-suerte': 302}
+Anguila y Americanas a escribir: 225
