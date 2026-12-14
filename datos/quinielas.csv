@@ -21992,52 +21992,59 @@
 2026-12-11,Nacional Gana Más,25,73,62,Una fuente,1,EnLotería
 2026-12-11,Nacional Noche,00,19,48,Una fuente,1,EnLotería
 2026-12-11,Real Día,16,50,88,Una fuente,1,EnLotería
-2026-12-12,Americanas Florida Noche,96,59,70,Una fuente,1,EnLotería
-2026-12-12,Americanas Florida Tarde,92,81,22,Una fuente,1,EnLotería
-2026-12-12,Americanas New York Noche,93,59,84,Una fuente,1,EnLotería
-2026-12-12,Americanas New York Tarde,46,28,73,Una fuente,1,EnLotería
-2026-12-12,Anguila 1 PM,60,44,60,Una fuente,1,EnLotería
-2026-12-12,Anguila 10 AM Mañanero,83,47,90,Una fuente,1,EnLotería
-2026-12-12,Anguila 10 PM,72,88,30,Una fuente,1,EnLotería
-2026-12-12,Anguila 11 AM,59,51,75,Una fuente,1,EnLotería
-2026-12-12,Anguila 12 PM,50,74,60,Una fuente,1,EnLotería
-2026-12-12,Anguila 2 PM,01,11,02,Una fuente,1,EnLotería
-2026-12-12,Anguila 3 PM,06,18,48,Una fuente,1,EnLotería
-2026-12-12,Anguila 4 PM,71,64,62,Una fuente,1,EnLotería
-2026-12-12,Anguila 5 PM,74,18,94,Una fuente,1,EnLotería
-2026-12-12,Anguila 6 PM,98,20,78,Una fuente,1,EnLotería
-2026-12-12,Anguila 7 PM,58,70,44,Una fuente,1,EnLotería
-2026-12-12,Anguila 8 AM,38,87,17,Una fuente,1,EnLotería
-2026-12-12,Anguila 8 PM,68,68,73,Una fuente,1,EnLotería
-2026-12-12,Anguila 9 AM,42,89,14,Una fuente,1,EnLotería
-2026-12-12,Anguila 9 PM,92,72,75,Una fuente,1,EnLotería
-2026-12-12,La Primera Día,73,32,57,Una fuente,1,EnLotería
-2026-12-12,La Primera Noche,60,29,26,Una fuente,1,EnLotería
-2026-12-12,La Suerte Día,10,08,00,Una fuente,1,EnLotería
-2026-12-12,La Suerte Tarde,69,93,27,Una fuente,1,EnLotería
-2026-12-12,Leidsa Quiniela,19,20,89,Una fuente,1,EnLotería
-2026-12-12,Loteka Día,43,45,84,Una fuente,1,EnLotería
-2026-12-12,Loteka Noche,90,27,99,Una fuente,1,EnLotería
-2026-12-12,Nacional Gana Más,83,59,58,Una fuente,1,EnLotería
-2026-12-12,Nacional Noche,37,82,04,Una fuente,1,EnLotería
-2026-12-12,Real Día,55,90,64,Una fuente,1,EnLotería
-2026-12-13,Americanas Florida Tarde,44,41,48,Una fuente,1,EnLotería
-2026-12-13,Americanas New York Tarde,64,37,44,Una fuente,1,EnLotería
-2026-12-13,Anguila 1 PM,05,36,93,Una fuente,1,EnLotería
-2026-12-13,Anguila 10 AM Mañanero,59,12,13,Una fuente,1,EnLotería
-2026-12-13,Anguila 11 AM,10,81,84,Una fuente,1,EnLotería
-2026-12-13,Anguila 12 PM,54,66,10,Una fuente,1,EnLotería
-2026-12-13,Anguila 2 PM,10,00,35,Una fuente,1,EnLotería
-2026-12-13,Anguila 3 PM,41,37,80,Una fuente,1,EnLotería
-2026-12-13,Anguila 4 PM,31,12,09,Una fuente,1,EnLotería
-2026-12-13,Anguila 5 PM,46,07,92,Una fuente,1,EnLotería
-2026-12-13,Anguila 6 PM,60,54,89,Una fuente,1,EnLotería
-2026-12-13,Anguila 8 AM,95,19,66,Una fuente,1,EnLotería
-2026-12-13,Anguila 9 AM,50,25,12,Una fuente,1,EnLotería
-2026-12-13,La Primera Día,90,55,13,Una fuente,1,EnLotería
-2026-12-13,La Suerte Día,69,62,97,Una fuente,1,EnLotería
-2026-12-13,Leidsa Quiniela,28,64,38,Una fuente,1,EnLotería
-2026-12-13,Loteka Día,03,77,59,Una fuente,1,EnLotería
-2026-12-13,Nacional Gana Más,51,74,18,Una fuente,1,EnLotería
-2026-12-13,Nacional Noche,40,11,46,Una fuente,1,EnLotería
-2026-12-13,Real Día,64,16,93,Una fuente,1,EnLotería
+2026-12-12,Americanas Florida Noche,96,59,70,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Americanas Florida Tarde,92,81,22,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Americanas New York Noche,93,59,84,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Americanas New York Tarde,46,28,73,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 1 PM,60,44,60,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 10 AM Mañanero,83,47,90,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 10 PM,72,88,30,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 11 AM,59,51,75,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 12 PM,50,74,60,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 2 PM,01,11,02,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 3 PM,06,18,48,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 4 PM,71,64,62,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 5 PM,74,18,94,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 6 PM,98,20,78,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 7 PM,58,70,44,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 8 AM,38,87,17,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 8 PM,68,68,73,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 9 AM,42,89,14,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Anguila 9 PM,92,72,75,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,La Primera Día,73,32,57,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,La Primera Noche,60,29,26,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,La Suerte Día,10,08,00,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,La Suerte Tarde,69,93,27,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Leidsa Quiniela,19,20,89,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Loteka Día,43,45,84,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Loteka Noche,90,27,99,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Nacional Gana Más,83,59,58,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Nacional Noche,37,82,04,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-12,Real Día,55,90,64,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Americanas Florida Tarde,44,41,48,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Americanas New York Tarde,64,37,44,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 1 PM,05,36,93,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 10 AM Mañanero,59,12,13,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 10 PM,32,09,28,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 11 AM,10,81,84,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 12 PM,54,66,10,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 2 PM,10,00,35,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 3 PM,41,37,80,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 4 PM,31,12,09,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 5 PM,46,07,92,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 6 PM,60,54,89,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 7 PM,09,55,20,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 8 AM,95,19,66,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 8 PM,54,88,92,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 9 AM,50,25,12,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Anguila 9 PM,43,66,13,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,La Primera Día,90,55,13,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,La Primera Noche,92,85,51,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,La Suerte Día,69,62,97,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,La Suerte Tarde,58,53,79,Una fuente,1,EnLotería
+2026-12-13,Leidsa Quiniela,28,64,38,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Loteka Día,03,77,59,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Loteka Noche,53,40,02,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Nacional Gana Más,51,74,18,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Nacional Noche,40,11,46,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
+2026-12-13,Real Día,64,16,93,Coincide entre fuentes,2,"EnLotería, Lotería de la 1"
