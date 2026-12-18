@@ -309,8 +309,9 @@ html,body{overflow-x:clip}.sf{position:relative;z-index:1;width:100vw;margin-lef
 <div class="warn"><b>Juego responsable:</b> aquí el monto es fijo. La progresión (subir el monto tras perder) solo está en “Lista de números comunes”, como registro de costos. No mejora la probabilidad de ganar y aumenta la pérdida. Define un tope y respétalo.</div></div>
 <div id="comun" hidden><h2>Lista de números comunes</h2><div id="cap"><div id="capt" class="mu" hidden style="margin:4px 2px 8px;font-weight:600"></div><div class="card">
 <div class="kp"><label>Lista<select id="ls" onchange="setLs()" style="max-width:none"><option value="um">Únicos mejor puntuados (25)</option><option value="u">Solo los que aparecen una vez</option><option value="r">Los que se repiten entre quinielas</option><option value="t">Todos los distintos</option><option value="ay">Ganadores de 1ra de ayer y sus volteados</option><option value="ay3">Ganadores de 1ra, 2da y 3ra de ayer</option></select></label>
+<label>Quinielas<select id="lq" onchange="setLs()" style="max-width:none"><option value="todas">Todas</option><option value="ang">Solo Anguila</option><option value="sang">Sin Anguila</option><option value="A">Sin choque de hora: grupo A</option><option value="B">Sin choque de hora: grupo B</option></select></label>
 <label id="lnl">Cuántos usar<input id="ln" type="number" min="1" max="100" value="25" oninput="setLs()"></label></div>
-<div class="mu" id="lm" style="margin:8px 0"></div><div class="top" id="ch"></div>
+<div class="mu" id="lqn" style="margin:8px 0"></div><div class="mu" id="lm" style="margin:8px 0"></div><div class="top" id="ch"></div>
 <div class="mu">Toca un número para quitarlo o ponerlo. Los números elegidos son los mismos en todas las quinielas incluidas.</div><div id="ayc"></div></div>
 <div class="card"><div class="mu" id="nvq" style="margin:0 0 10px"></div><div class="kp"><label>Monto inicial por número (RD$)<input id="b0" type="number" min="1" value="5" oninput="cm()"></label>
 <label>Tope diario (RD$, 0 = sin tope)<input id="tc" type="number" min="0" value="0" oninput="cm()"></label></div></div>
@@ -394,6 +395,20 @@ const sel=$("sel"),sel2=$("sel2"),dy=$("dy"),tbq=$("tbq"),tbt=$("tbt");let MODE=
 // Los 29 sorteos (10 dominicanas, 15 de Anguila y 4 de Americanas), en orden de hora. Las que todavía no tienen 120 sorteos (D.s sin ellas)
 // no salen en las herramientas de estadística; entran solas cuando el robot llega a ese mínimo.
 const ORD=["Anguila 8 AM", "Anguila 9 AM", "Anguila 10 AM Mañanero", "Anguila 11 AM", "La Primera Día", "Anguila 12 PM", "La Suerte Día", "Real Día", "Anguila 1 PM", "Loteka Día", "Anguila 2 PM", "Nacional Gana Más", "Americanas Florida Tarde", "Anguila 3 PM", "Americanas New York Tarde", "Anguila 4 PM", "Anguila 5 PM", "La Suerte Tarde", "Anguila 6 PM", "La Primera Noche", "Anguila 7 PM", "Loteka Noche", "Anguila 8 PM", "Nacional Noche", "Leidsa Quiniela", "Anguila 9 PM", "Anguila 10 PM", "Americanas Florida Noche", "Americanas New York Noche"];
+const SWH={"La Primera Día":720,"La Suerte Día":750,"Real Día":780,"Loteka Día":810,"Nacional Gana Más":870,"La Suerte Tarde":1080,"La Primera Noche":1140,"Loteka Noche":1200,"Leidsa Quiniela":1255,"Nacional Noche":1250,"Americanas Florida Tarde":870,"Americanas New York Tarde":930,"Americanas Florida Noche":1350,"Americanas New York Noche":1410};
+const anH=k=>{const m=/^Anguila (\d+) (AM|PM)/.exec(k);return m?(+m[1]%12)*60+(m[2]==="PM"?720:0):null};
+// Menú «Quinielas» de la Lista: todas, solo Anguila, sin Anguila, y dos grupos (A y B) donde ninguna quiniela del mismo grupo sortea a la misma hora.
+// Las horas son las de la página de próximo sorteo (SWH y anH). Si dos quinielas sortean a la misma hora, cada una va a un grupo distinto.
+const QHM=k=>SWH[k]!==undefined?SWH[k]:anH(k)||0,QANG=k=>k.startsWith("Anguila");
+const QG=(()=>{const by={},g={A:[],B:[]};ORD.forEach(k=>(by[QHM(k)]=by[QHM(k)]||[]).push(k));
+ Object.keys(by).map(Number).sort((a,b)=>a-b).forEach(t=>{const a=by[t].slice().sort((x,y)=>QANG(x)-QANG(y));
+  const mn=g.A.length<=g.B.length?"A":"B",ot=mn==="A"?"B":"A";a.forEach((k,i)=>g[i%2?ot:mn].push(k))});return g})();
+const QSEL={todas:()=>true,ang:QANG,sang:k=>!QANG(k),A:k=>QG.A.includes(k),B:k=>QG.B.includes(k)};
+const QV=()=>{const e=document.getElementById("lq");return e&&QSEL[e.value]?e.value:"todas"},inQ=k=>QSEL[QV()](k),QKS=()=>ORD.filter(inQ);
+const QN={todas:"Todas",ang:"Solo Anguila",sang:"Sin Anguila",A:"Sin choque de hora: grupo A",B:"Sin choque de hora: grupo B"};
+const LKEY=()=>document.getElementById("ls").value+(QV()==="todas"?"":"|"+QV());
+const qhor=m=>{const h=Math.floor(m/60),n=m%60;return (h%12||12)+":"+String(n).padStart(2,"0")+(h<12?" AM":" PM")};
+Array.from(document.getElementById("lq").options).forEach(o=>{o.textContent=QN[o.value]+" ("+ORD.filter(QSEL[o.value]).length+")"});
 const PG={},ON={},NV={};ORD.forEach(k=>{PG[k]=[60,8,4];ON[k]=true});
 const NV2=D.nv||{},NQ=ORD.filter(k=>D.s[k]).length,NUEVAS=ORD.filter(k=>!D.s[k]),NT=ORD.filter(k=>D.s[k]||NV2[k]).length;
 // Menú Por quiniela con los 29, en orden de hora; las nuevas muestran sus datos pero todavía no tienen números sugeridos
@@ -427,27 +442,34 @@ const NU=25;LS.um=[...LS.u,...Object.keys(BS2).sort((a,b)=>BS2[b]-BS2[a])].slice
 // registro de una quiniela, para esa se usan los actuales.
 const LSC={};
 function TOPS(d){const T={},falta=[];ORD.filter(k=>D.s[k]).forEach(k=>{const x=SG(d,k);if(x)T[k]=x;else{T[k]=D.s[k].top;falta.push(k)}});return {T,falta}}
-function lsFor(d){if(LSC[d])return LSC[d];const {T,falta}=TOPS(d),ks=ORD.filter(k=>D.s[k]);
-if(ks.every(k=>T[k].join()===D.s[k].top.join()))return LSC[d]=Object.assign({ap:AP,falta},LS);
+// Con un grupo de quinielas (lsBase), todo se calcula solo con las elegidas; con «Todas» sale igual que antes.
+const LSB={};
+function lsBase(q){if(q==="todas")return Object.assign({ap:AP},LS);if(LSB[q])return LSB[q];const ks=ORD.filter(k=>D.s[k]&&QSEL[q](k)),ap={},bs={},b2={};
+ks.forEach(k=>D.s[k].top.forEach(n=>{ap[n]=(ap[n]||0)+1;bs[n]=Math.max(bs[n]===undefined?-99:bs[n],SC[k][+n])}));
+const t=Object.keys(ap).sort((a,b)=>bs[b]-bs[a]),u=t.filter(n=>ap[n]==1),r=t.filter(n=>ap[n]>1).sort((a,b)=>ap[b]-ap[a]||bs[b]-bs[a]);
+ks.forEach(k=>SC[k].forEach((v,i)=>{const n=String(i).padStart(2,"0");if(!(n in ap))b2[n]=Math.max(b2[n]===undefined?-99:b2[n],v)}));
+return LSB[q]={u,r,t,ap,um:[...u,...Object.keys(b2).sort((a,b)=>b2[b]-b2[a])].slice(0,NU)}}
+function lsFor(d){const q=QV(),ck=d+"|"+q;if(LSC[ck])return LSC[ck];const {T,falta:fa0}=TOPS(d),falta=fa0.filter(k=>QSEL[q](k)),ks=ORD.filter(k=>D.s[k]&&QSEL[q](k));
+if(ks.every(k=>T[k].join()===D.s[k].top.join()))return LSC[ck]=Object.assign({falta},lsBase(q));
 const ap={},rk={};ks.forEach(k=>T[k].forEach((n,i)=>{ap[n]=(ap[n]||0)+1;rk[n]=Math.min(rk[n]===undefined?9:rk[n],i)}));
 const o=(a,b)=>rk[a]-rk[b]||ap[b]-ap[a]||(a<b?-1:1),t=Object.keys(ap).sort(o),u=t.filter(n=>ap[n]==1),r=t.filter(n=>ap[n]>1).sort((a,b)=>ap[b]-ap[a]||o(a,b));
-return LSC[d]={u,r,t,um:[...u,...r].slice(0,NU),ap,falta,rank:true}}
+return LSC[ck]={u,r,t,um:[...u,...r].slice(0,NU),ap,falta,rank:true}}
 // Lo que eliges en la Lista y en los generadores se guarda por día, así cambiar de día no borra lo de otro
 // SELL guarda de qué lista salió la selección de cada día: si en la Lista hay otra elegida, ese día toma los números de la lista elegida
 let SELD={},SELL={},GSD={},PKD="",SWJ={},SWM=1,SWF="sin";
-const selFor=d=>SELD[d]&&SELL[d]===$("ls").value?SELD[d]:defSel(d);
+const selFor=d=>SELD[d]&&SELL[d]===LKEY()?SELD[d]:defSel(d);
 function pick(){const d=DATE();if(PKD===d)return;PKD=d;SEL=selFor(d).slice().sort();GS=(GSD[d]||[]).slice()}
 // "Ganadores de 1ra de ayer": el número que salió en 1.º en cada quiniela el día anterior al mostrado, y su volteado (12 → 21).
 // Es una costumbre de muchos jugadores; debajo se compara con lo que salió de verdad al día siguiente.
 // Fechas cortas "30/11"; si el día es de otro año (el calendario llega a más de un año atrás), con el año: "30/11/2025"
 const vol=n=>n[1]+n[0],fdm=d=>d.slice(8)+"/"+d.slice(5,7)+(d.slice(0,4)===HOY.slice(0,4)?"":"/"+d.slice(0,4));
 function prevDay(d){const t=new Date(d+"T12:00:00");t.setDate(t.getDate()-1);return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())}
-function primeras(d){return ORD.map(k=>{const r=RES(d,k);return r&&/^\d{2}$/.test(r[0])?[k,r[0]]:null}).filter(Boolean)}
+function primeras(d){return QKS().map(k=>{const r=RES(d,k);return r&&/^\d{2}$/.test(r[0])?[k,r[0]]:null}).filter(Boolean)}
 function ayerL(d){const o=[];primeras(prevDay(d)).forEach(([k,n])=>[n,vol(n)].forEach(x=>{if(!o.includes(x))o.push(x)}));return o}
 // "Ganadores de 1ra, 2da y 3ra de ayer": los 3 premios de cada quiniela del día anterior (29 × 3 = 87 como máximo), sin repetir,
 // ordenados del mejor al peor puntaje del método (el promedio en todas las quinielas, como el Top 10); «Cuántos usar» marca los primeros
 const PM={};{const ks=Object.keys(SC);for(let i=0;i<100;i++)PM[String(i).padStart(2,"0")]=ks.length?ks.reduce((a,k)=>a+SC[k][i],0)/ks.length:0}
-function ayer3(d){return ORD.map(k=>{const r=RES(d,k);return r&&r.every(x=>/^\d{2}$/.test(x))?[k,r]:null}).filter(Boolean)}
+function ayer3(d){return QKS().map(k=>{const r=RES(d,k);return r&&r.every(x=>/^\d{2}$/.test(x))?[k,r]:null}).filter(Boolean)}
 function ayer3L(d){const o=[];ayer3(prevDay(d)).forEach(([k,r])=>r.forEach(x=>{if(!o.includes(x))o.push(x)}));return o.sort((a,b)=>PM[b]-PM[a])}
 function listOf(d,v){return v==="ay"?ayerL(d):v==="ay3"?ayer3L(d):(lsFor(d)[v]||lsFor(d).um)}
 function defSel(d){const v=$("ls").value,l=listOf(d,v);return v==="ay"?l.slice():l.slice(0,Math.max(1,+$("ln").value||1))}
@@ -484,7 +506,7 @@ $("dyt").textContent=(DAY==0?"Hoy · ":DAY==1?"Ayer · ":cap(DSEM[dow(d)])+" ")+
 function RES(d,k){if(AUTOF&&AUTOF.fecha===d&&AUTOF.r&&AUTOF.r[k])return AUTOF.r[k];const r=REC[d];return r&&r[k]||hDe(d,k,HIS&&HIS.r,6)||hDe2(d,k)}
 function SG(d,k){const x=((D.aci||{}).sug||{})[d];return x&&x[k]||hDe(d,k,HIS&&HIS.t,10)}
 function SUGN(d,k){const x=SG(d,k);if(x)return[x,true];return[D.s[k]?D.s[k].top:[],DAY==0]}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({SEL,RS,MN,ON,GS,PY,SS,SSW,SELD,SELL,GSD,NV,SWJ,SWM,SWF,a3:1,v29:1,l:$("ls").value,n:$("ln").value,b:$("b0").value,t:$("tc").value}))}catch(e){}espejo()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({SEL,RS,MN,ON,GS,PY,SS,SSW,SELD,SELL,GSD,NV,SWJ,SWM,SWF,a3:1,v29:1,l:$("ls").value,q:QV(),n:$("ln").value,b:$("b0").value,t:$("tc").value}))}catch(e){}espejo()}
 // Después de guardar, avisos.js copia la lista elegida y las jugadas de hoy y ayer para los avisos del teléfono
 function espejo(){if(window.QHLNAvisos)QHLNAvisos.espejo()}
 const QK="qhln:v1";
@@ -508,19 +530,19 @@ function load(){try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){c
 // vacíos y lo que solo se crea al mirar un día: quinielas de palé/tripleta sin tocar y, en días de hace más de 31, Por quiniela sin tocar
 const lim=CAL0<dayDate(31)?CAL0:dayDate(31),d31=dayDate(31),vac=v=>v&&typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length;
 Object.values(PY).forEach(o=>{if(o&&typeof o==="object")Object.keys(o).forEach(k=>{if(o[k]&&!o[k].on&&o[k].m===5)delete o[k]})});
-Object.keys(MN).forEach(d=>{const o=MN[d];if(d<d31&&o&&typeof o==="object")Object.keys(o).forEach(k=>{if(k.startsWith("u:")&&o[k]&&!o[k].on&&o[k].m===5)delete o[k]})});[RS,MN,PY,SELD,SELL,GSD].forEach(m=>Object.keys(m).forEach(d=>{if(d<lim||vac(m[d]))delete m[d]}));if(!o.v29)Object.keys(o.ON||{}).forEach(k=>{if(/^(Anguila|Americanas)/.test(k))delete o.ON[k]});Object.assign(ON,o.ON||{});Object.assign(NV,o.NV||{});$("ls").value=!o.l||o.l==="u22"?"um":o.l;$("ln").value=!+o.n||+o.n===22?NU:o.n;if(o.l==="u22")SELD={};$("b0").value=o.b||5;$("tc").value=o.t||0;return true}}catch(e){}return false}
-function setLs(){pick();SEL=defSel(DATE()).sort();SELD[DATE()]=SEL;SELL[DATE()]=$("ls").value;cm()}
-function tg(n){pick();SEL=SEL.includes(n)?SEL.filter(x=>x!==n):[...SEL,n].sort();SELD[DATE()]=SEL;SELL[DATE()]=$("ls").value;cm()}
+Object.keys(MN).forEach(d=>{const o=MN[d];if(d<d31&&o&&typeof o==="object")Object.keys(o).forEach(k=>{if(k.startsWith("u:")&&o[k]&&!o[k].on&&o[k].m===5)delete o[k]})});[RS,MN,PY,SELD,SELL,GSD].forEach(m=>Object.keys(m).forEach(d=>{if(d<lim||vac(m[d]))delete m[d]}));if(!o.v29)Object.keys(o.ON||{}).forEach(k=>{if(/^(Anguila|Americanas)/.test(k))delete o.ON[k]});Object.assign(ON,o.ON||{});Object.assign(NV,o.NV||{});$("ls").value=!o.l||o.l==="u22"?"um":o.l;$("lq").value=QSEL[o.q]?o.q:"todas";$("ln").value=!+o.n||+o.n===22?NU:o.n;if(o.l==="u22")SELD={};$("b0").value=o.b||5;$("tc").value=o.t||0;return true}}catch(e){}return false}
+function setLs(){pick();SEL=defSel(DATE()).sort();SELD[DATE()]=SEL;SELL[DATE()]=LKEY();cm()}
+function tg(n){pick();SEL=SEL.includes(n)?SEL.filter(x=>x!==n):[...SEL,n].sort();SELD[DATE()]=SEL;SELL[DATE()]=LKEY();cm()}
 function rs(k,j,v){v=v.replace(/\D/g,"").slice(0,2);if(v.length==1)v="0"+v;const o=RD();o[k]=o[k]||["","",""];o[k][j]=v;cm()}
 function mu(k,v){MD()[k]=+v||0;cm()}
 function pj(k,on){MD()["j:"+k]=on?1:0;cm()}
 function cm(){pick();const b=+$("b0").value||0,tc=+$("tc").value||0,n=SEL.length,L=lsFor(DATE()),lv=$("ls").value,ls=listOf(DATE(),lv),fl=L.falta.length;
-const rp=Object.keys(L.ap).filter(x=>L.ap[x]>1).map(x=>x+"×"+L.ap[x]).join(", ");$("lnl").hidden=lv==="ay";
-if(lv==="ay"){const p=prevDay(DATE()),P=primeras(p);$("lm").innerHTML=P.length?`Salieron en 1ra el ${fdm(p)} (el día anterior al mostrado), con su volteado: ${P.map(([k,x])=>`<b>${x}</b>${vol(x)!==x?" y "+vol(x):""} (${k})`).join(" · ")}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayerL,"los ganadores de 1ra del día anterior y sus volteados")}else if(lv==="ay3"){const p=prevDay(DATE()),P=ayer3(p),fq={};P.forEach(([k,r])=>r.forEach(x=>fq[x]=(fq[x]||0)+1));const rp3=Object.keys(fq).filter(x=>fq[x]>1).map(x=>x+"×"+fq[x]).join(", "),fal=ORD.filter(k=>!P.some(([q])=>q===k));
+const rp=Object.keys(L.ap).filter(x=>L.ap[x]>1).map(x=>x+"×"+L.ap[x]).join(", ");$("lnl").hidden=lv==="ay";const qv=QV(),qk=QKS();$("lqn").innerHTML=qv==="todas"?`Quinielas: las ${qk.length}.`:qv==="A"||qv==="B"?`<b>Grupo ${qv} (${qk.length} quinielas, ninguna comparte hora):</b> ${qk.map(k=>`${k} ${qhor(QHM(k))}`).join(" · ")}. Las otras ${ORD.length-qk.length} están en el grupo ${qv==="A"?"B":"A"}; si dos quinielas sortean a la misma hora, una va en cada grupo.`:`<b>${QN[qv]} (${qk.length} quinielas):</b> ${qk.join(" · ")}.`;
+if(lv==="ay"){const p=prevDay(DATE()),P=primeras(p);$("lm").innerHTML=P.length?`Salieron en 1ra el ${fdm(p)} (el día anterior al mostrado), con su volteado: ${P.map(([k,x])=>`<b>${x}</b>${vol(x)!==x?" y "+vol(x):""} (${k})`).join(" · ")}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayerL,"los ganadores de 1ra del día anterior y sus volteados")}else if(lv==="ay3"){const p=prevDay(DATE()),P=ayer3(p),fq={};P.forEach(([k,r])=>r.forEach(x=>fq[x]=(fq[x]||0)+1));const rp3=Object.keys(fq).filter(x=>fq[x]>1).map(x=>x+"×"+fq[x]).join(", "),fal=QKS().filter(k=>!P.some(([q])=>q===k));
 $("lm").innerHTML=P.length?`Salieron el ${fdm(p)} (el día anterior al mostrado): ${P.length} quiniela${P.length>1?"s":""} × 3 premios = ${P.length*3} números, <b>${ls.length} distintos</b>${rp3?` (se repitieron ${rp3})`:""}. ${P.map(([k,r])=>`${k}: ${r.join(" · ")}`).join(" | ")}.${fal.length?` Sin resultado de ${fal.join(", ")}.`:""} Van ordenados del mejor al peor puntaje del método${ls.length>(+$("ln").value||0)?`; se marcan los ${+$("ln").value||1} primeros (cámbialo en «Cuántos usar»)`:""}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayer3L,"los ganadores de 1ra, 2da y 3ra del día anterior")}else{$("ayc").innerHTML="";
-$("lm").innerHTML=`Lista del ${fdm(DATE())}: ${L.t.length} números distintos entre las quinielas · ${L.u.length} aparecen una sola vez · ${L.r.length} se repiten (${rp}).${L.u.length<NU?` Hay menos de ${NU} únicos: ${NU-L.u.length} se completan con ${L.rank?"los que se repiten":"los siguientes mejor puntuados"}.`:""} Son los números que el método sugería para ese día, con los datos hasta el día anterior; el puntaje no es probabilidad.${fl?` De ${fl} quiniela${fl>1?"s":""} no hay registro de ese día (${L.falta.join(", ")}): para ${fl>1?"esas":"esa"} se usan los números actuales.`:""}`}
+$("lm").innerHTML=`Lista del ${fdm(DATE())}: ${L.t.length} números distintos entre ${qv==="todas"?"las quinielas":"las "+qk.length+" quinielas elegidas"} · ${L.u.length} aparecen una sola vez · ${L.r.length} se repiten (${rp}).${L.u.length<NU?` Hay menos de ${NU} únicos: ${NU-L.u.length} se completan con ${L.rank?"los que se repiten":"los siguientes mejor puntuados"}.`:""} Son los números que el método sugería para ese día, con los datos hasta el día anterior; el puntaje no es probabilidad.${fl?` De ${fl} quiniela${fl>1?"s":""} no hay registro de ese día (${L.falta.join(", ")}): para ${fl>1?"esas":"esa"} se usan los números actuales.`:""}`}
 $("ch").innerHTML=ls.map(x=>`<span class="ball" role="button" tabindex="0" style="width:46px;height:46px;font-size:1.1rem;cursor:pointer;opacity:${SEL.includes(x)?1:.3}" onclick="tg('${x}')">${x}</span>`).join("");
-let ac=0,gr=0,pr=0,rows="",m=0,nx="",pst=null,pmo=null,pfirst=false,started=false;const LQ={};const incl=ORDX.filter(k=>D.s[k]?ON[k]:NV[k]);
+let ac=0,gr=0,pr=0,rows="",m=0,nx="",pst=null,pmo=null,pfirst=false,started=false;const LQ={};const incl=ORDX.filter(k=>inQ(k)&&(D.s[k]?ON[k]:NV[k]));
 // Las quinielas nuevas se pueden jugar con tu lista (vienen apagadas); solo les faltan sorteos para tener estadísticas
 $("nvq").innerHTML=NUEVASX.length?`Quinielas nuevas (Anguila y Americanas incluidas), solo resultados, apagadas por defecto: ${NUEVASX.map(k=>`<label class="nvl"><input type="checkbox" ${NV[k]?"checked":""} onchange="NV['${k}']=this.checked;save();cm()"> ${k}</label>`).join(" ")}`:"";
 incl.forEach((k,i)=>{m++;const mv=MD()[k],xm=Number.isInteger(mv)&&mv>=1&&mv<=99?mv:1,jug=MD()["j:"+k]!==0;
@@ -542,7 +564,7 @@ else if(pst=="sin"||pst=="ac"){const nb=pfirst?b:pmo;nx=`Siguiente jugada: base 
 chk("q",ac,"Tu gasto acumulado planificado en las quinielas llegó a <b>{A}</b> y pasó de {B}. Con la progresión, cada quiniela sin acierto en 1.º multiplica el monto de la siguiente.");
 const p5=Math.pow((100-n)/100,5);
 $("cmt").innerHTML=n?`<table><tr><th>Quiniela</th><th>Resultado 1.º 2.º 3.º</th><th>Monto por número</th><th>Costo</th><th>Acumulado</th><th>Premio</th><th>Balance</th></tr>${rows}</table>
-<div class="kp" style="margin-top:12px"><div><b>${SEL.join(" · ")}</b>${n} números (iguales en todas)</div><div><b>${R(ac)}</b>gasto acumulado planificado</div><div><b>${R(pr)}</b>premios de quinielas con resultado</div><div><b>${R(pr-gr)}</b>balance neto (solo quinielas con resultado)</div></div>
+<div class="kp" style="margin-top:12px"><div><b>${SEL.join(" · ")}</b>${n} números (iguales en ${qv==="todas"?"todas":"las "+qk.length+" quinielas elegidas"})</div><div><b>${R(ac)}</b>gasto acumulado planificado</div><div><b>${R(pr)}</b>premios de quinielas con resultado</div><div><b>${R(pr-gr)}</b>balance neto (solo quinielas con resultado)</div></div>
 <p>${nx}</p><p><b>Con ${n} número${n==1?"":"s"}:</b> un acierto en 1ra paga 60 veces el monto, pero en esa misma quiniela pagas ${n} veces el monto, así que ${n<60?`te quedan ${60-n} veces el monto`:"pierdes aunque aciertes"}. Mientras más números juegas, menos alcanza un acierto en 1ra para recuperar lo perdido en las quinielas anteriores.</p><p class="mu"><b>Regla:</b> el monto de cada quiniela = monto de la anterior × multiplicador (todas empiezan en ×1; el aumento lo eliges tú). Las quinielas que apagues con «Jugué» no cuentan ni cambian la progresión. Solo un acierto en 1ra regresa a ${R(b)}; uno en 2da o 3ra no reinicia. Ejemplo con ×3 en cada quiniela sin acierto: ${[1,3,9,27,81].map(x=>b*x).join(" → ")} por número; la quinta costaría ${R(b*81*n)} con tus ${n} números. Con ${n} números, salir en 1ra tiene ${n} % de probabilidad por quiniela, y cinco seguidas sin acierto en 1ra ocurren cerca del ${(p5*100).toFixed(0)} % de las veces.</p>`:"<p>Elige al menos un número.</p>";note();save();if(regDef("lista"))ledQ(DATE(),"lista",isReg("lista")?LQ:null);regUI();CMA=ac}
 // Compartir la lista del día: en el teléfono abre el menú de compartir; en computadora abre WhatsApp Web
 let CMA=0;
@@ -812,8 +834,6 @@ window.qhlnInforme=qhlnInforme;
 // y otro para la tarde y la noche.
 const SIGLAS={"La Primera Día":"LP·D","La Suerte Día":"LS·D","Real Día":"RE·D","Loteka Día":"LK·D","Nacional Gana Más":"GM","La Suerte Tarde":"LS·T","La Primera Noche":"LP·N","Loteka Noche":"LK·N","Leidsa Quiniela":"LEI","Nacional Noche":"NA·N","Americanas Florida Tarde":"FL·T","Americanas New York Tarde":"NY·T","Americanas Florida Noche":"FL·N","Americanas New York Noche":"NY·N"};
 // Hora aproximada de cada sorteo (minutos desde las 00:00, hora de RD) solo para ordenarlos dentro del día
-const SWH={"La Primera Día":720,"La Suerte Día":750,"Real Día":780,"Loteka Día":810,"Nacional Gana Más":870,"La Suerte Tarde":1080,"La Primera Noche":1140,"Loteka Noche":1200,"Leidsa Quiniela":1255,"Nacional Noche":1250,"Americanas Florida Tarde":870,"Americanas New York Tarde":930,"Americanas Florida Noche":1350,"Americanas New York Noche":1410};
-const anH=k=>{const m=/^Anguila (\d+) (AM|PM)/.exec(k);return m?(+m[1]%12)*60+(m[2]==="PM"?720:0):null};
 const swMin=k=>SWH[k]!==undefined?SWH[k]:anH(k)||0,swSig=k=>SIGLAS[k]||(anH(k)!==null?"A"+k.match(/\d+/)[0]+(k.includes("AM")?"a":"p"):k.slice(0,3));
 // Familia (lotería) y periodo (mañana/día o tarde/noche) de cada sorteo → tono y claridad
 const SWF_H=[["La Primera",0,330],["La Suerte",42,24],["Real",215,235],["Loteka",268,290],["Nacional",178,198],["Leidsa",315,300],["Anguila",205,100],["Americanas Florida",52,30],["Americanas New York",258,280]];
