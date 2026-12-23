@@ -127,15 +127,19 @@ def importar():
 def seguimiento(q, sorteos):
     """Guarda los números sugeridos ANTES de cada sorteo y los compara con lo que salió.
     Origen 'Registrado' = guardado antes del sorteo. 'Retrospectivo' = lo que el método habría dado
-    usando solo datos anteriores a ese día (se reconstruye una sola vez, los últimos 30 días)."""
+    usando solo datos anteriores a ese día (se reconstruye una sola vez, los últimos DIAS_HIST días)."""
     ult = dt.date.fromisoformat(q.Fecha.max()); manana = ult + dt.timedelta(days=1)
     reg = leer(SUG) if os.path.exists(SUG) else pd.DataFrame(columns=SCOLS)
     nuevas = []
-    # Quinielas sin ninguna sugerencia guardada (al empezar, o cuando se suma una nueva): se reconstruyen sus últimos 30 días
-    for s_ in [s_ for s_ in sorteos if not (reg.Sorteo == s_).any()]:
-        g = q[q.Sorteo == s_]
-        for f in sorted(g.Fecha.unique())[-30:]:
-            h = g[g.Fecha < f][["Primero", "Segundo", "Tercero"]].values
+    # Días con resultado pero sin sugerencia guardada (una quiniela que se sumó después, o un día perdido): se reconstruyen
+    # solo con los sorteos anteriores a ese día. Comprobado el 23/12/2026: la misma cuenta da los 377 registrados del 10 al 22/12.
+    hay, d0 = set(zip(reg.Fecha, reg.Sorteo)), (ult - dt.timedelta(days=DIAS_HIST - 1)).isoformat()
+    for s_ in sorteos:
+        g = q[q.Sorteo == s_]; v = g[["Primero", "Segundo", "Tercero"]].values; fs = g.Fecha.values
+        for f in sorted(set(fs)):
+            if f < d0 or (f, s_) in hay:
+                continue
+            h = v[fs < f]
             if len(h) >= MIN_SUG:
                 nuevas.append([f, s_, " ".join(A.puntuar(h).head(5).index), "Retrospectivo", ult.isoformat()])
     # Los de mañana se recalculan en cada corrida hasta que llegue el día, así incluyen todos los sorteos de hoy
@@ -241,8 +245,9 @@ def historial_dias(q):
     for r in reg[reg.Fecha >= dias[0]].itertuples():   # el registrado (guardado antes del sorteo) pisa al retrospectivo
         if r.Origen == "Registrado" or (r.Fecha, r.Sorteo) not in sg:
             sg[(r.Fecha, r.Sorteo)] = "".join(r.Numeros.split())
+    pr = reg[reg.Origen == "Registrado"].groupby("Sorteo").Fecha.min()   # rg: desde qué día se guardan antes del sorteo
     ok = lambda x, n: x if re.fullmatch(r"[0-9]{%d}" % n, x or "") else "-" * n   # incompleto o raro: como si no hubiera
-    return dict(q=qn, d0=dias[0], r="".join(ok(res.get((f, s)), 6) for f in dias for s in qn),
+    return dict(q=qn, d0=dias[0], rg=[pr.get(s, "") for s in qn], r="".join(ok(res.get((f, s)), 6) for f in dias for s in qn),
                 t="".join(ok(sg.get((f, s)), 10) for f in dias for s in qn))
 
 

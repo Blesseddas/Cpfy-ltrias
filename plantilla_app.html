@@ -794,10 +794,14 @@ function donut(cx,cy,R,f,col){fc([232,229,220]);pdf.circle(cx,cy,R,"F");
 const Y={n:0,h:[0,0,0]},K={},DD={},nSort=P.days.reduce((a,x)=>a+x.rs.length,0);
 P.days.forEach(x=>{x.sg={};x.rs.forEach(([k,r])=>{const s=SG(x.d,k);x.sg[k]=s;if(!s)return;const f=[0,1,2].map(j=>s.includes(r[j]));
  Y.n++;f.forEach((v,j)=>{if(v)Y.h[j]++});const a=f[0]?1:0,b=!f[0]&&(f[1]||f[2])?1:0,q=K[k]||(K[k]={y:0,a:0,b:0}),z=DD[x.d]||(DD[x.d]={a:0,b:0});q.y++;q.a+=a;q.b+=b;z.a+=a;z.b+=b})});
+// Números del método que no se guardaron antes del sorteo sino que se reconstruyeron después (D.hist.rg = desde qué día se guardan)
+let nRec=0;P.days.forEach(x=>x.rs.forEach(([k])=>{const g=HIS&&HIS.rg&&k in HQ?HIS.rg[HQ[k]]:null;if(x.sg[k]&&g!==null&&(!g||x.d<g))nRec++}));
+const RECO=nRec?(nRec===Y.n?"Los":"Parte de los")+" números del método se "+(nRec===Y.n?"reconstruyeron":"reconstruyó")+" después, usando solo sorteos anteriores a cada día.":"";
 // Página 1: encabezado y gráficas
 fc(NEG);pdf.rect(0,0,W,74,"F");tx("QHLN · Que Hablen los Números",M,34,19,true,AM);tx("Informe: "+P.tit+FNOM,M,56,11.5,false,[255,255,255]);
 const hoyF=HOY.slice(8)+"/"+HOY.slice(5,7)+"/"+HOY.slice(0,4);
-tx(P.days.length+(P.days.length==1?" día":" días")+" con resultados · "+nSort+" sorteos · generado el "+hoyF,M,94,9,false,GR);
+if(RECO)tx(RECO,M,101,7.5,false,GR);
+tx(P.days.length+(P.days.length==1?" día":" días")+" con resultados · "+nSort+" sorteos · generado el "+hoyF,M,RECO?90:94,9,false,GR);
 tx("¿Cuántas veces salieron los números del método?",M,122,13,true);
 tx("Jugada posible = una quiniela de un día jugando sus 5 números del método. Al azar se esperan unas 5 de cada 100 en cada posición.",M,137,8.2,false,GR);
 const cols=[["1ra",ROJO],["2da",AZUL],["3ra",AZUL]],gw=CW/3;
@@ -816,8 +820,24 @@ if(P.days.length>1){y+=26;tx("Aciertos por día",M,y,13,true);y+=20;const ch=62,
  P.days.forEach((x,i)=>{const z=DD[x.d]||{a:0,b:0},ha=ch*z.a/mxd,hb=ch*z.b/mxd,bx2=x0+i*cw+cw*.15,w2=cw*.7;
   if(z.b){fc([90,160,230]);pdf.rect(bx2,y+ch-ha-hb,w2,hb,"F")}if(z.a){fc(ROJO);pdf.rect(bx2,y+ch-ha,w2,ha,"F")}
   if(z.a+z.b)tx(z.a+z.b,bx2+w2/2,y+ch-ha-hb-2,7,true,NEG,"center");tx(+x.d.slice(8),bx2+w2/2,y+ch+9,7,false,GR,"center")})}
+// Calendario del mes (solo informes de un mes): página horizontal 16:9. Cada día lista los números del método que salieron en 1ra, con su hora.
+if(o.tipo==="mes"||o.tipo==="mesant"){const [cy,cmo]=[+P.slug.slice(0,4),+P.slug.slice(5,7)],PW=842,PH=473.6,cm=24,gx=cm,gw=(PW-2*cm)/7,ndm=new Date(Date.UTC(cy,cmo,0)).getUTCDate(),pr=(dow(P.slug+"-01")+6)%7,sem=Math.ceil((pr+ndm)/7),gy=58,rh=(PH-gy-34)/sem;
+ pdf.addPage([PW,PH],"landscape");fc(NEG);pdf.rect(0,0,PW,36,"F");tx("QHLN · Calendario de "+MESL[cmo-1]+" de "+cy+FNOM,cm,23,13,true,AM);
+ fc(AZUL);pdf.circle(PW-cm-262,19,5,"F");tx("1",PW-cm-262,21,6,true,AZT,"center");tx("= salió en 1ra y era uno de los 5 números del método (con su hora)",PW-cm-254,22,7.5,false,[255,255,255]);
+ if(RECO)tx(RECO,PW-cm,31,5.8,false,[200,196,186],"right");
+ ["LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO","DOMINGO"].forEach((t,i)=>{fc([230,226,214]);pdf.rect(gx+i*gw,42,gw,14,"F");tx(t,gx+i*gw+gw/2,52,7.5,true,NEG,"center")});
+ const hf=t=>{if(!t)return "";const h=+t.slice(0,2);return (h%12||12)+":"+t.slice(3,5)+" "+(h<12?"AM":"PM")},byD={};
+ P.days.forEach(x=>{const e=[];x.rs.forEach(([k,r])=>{const sg=x.sg[k];if(sg&&sg.includes(r[0]))e.push({n:r[0],t:(window.QHLNHoras?QHLNHoras.hora(k,x.d):"")||""})});e.sort((a,b)=>a.t.localeCompare(b.t));byD[x.d]={e,sn:Object.values(x.sg).filter(Boolean).length}});
+ for(let i=1;i<=ndm;i++){const d=P.slug+"-"+pad(i),c=pr+i-1,cx=gx+(c%7)*gw,cy2=gy+Math.floor(c/7)*rh,z=byD[d];
+  fc(z?[255,255,255]:[243,241,234]);dc([200,196,186]);pdf.setLineWidth(.6);pdf.rect(cx,cy2,gw,rh,"FD");
+  if(d===HOY){dc(AM);pdf.setLineWidth(2);pdf.rect(cx+1,cy2+1,gw-2,rh-2,"S")}
+  tx(i,cx+4,cy2+11,9,true,GR);if(!z)continue;if(!z.sn){tx("sin números del método",cx+gw/2,cy2+rh/2+3,6.8,false,GR,"center");continue}
+  const n=z.e.length,rws=Math.max(1,Math.floor((rh-34)/9.5)),cap2=rws*2,sh=n>cap2?cap2-1:n;
+  for(let j=0;j<sh;j++){const col=Math.floor(j/rws),ry=j%rws,ex=cx+5+col*(gw/2-1),ey=cy2+27+ry*9.5;fc(AZUL);pdf.circle(ex+5.5,ey-2.3,5.1,"F");tx(z.e[j].n,ex+5.5,ey-.2,6.2,true,AZT,"center");tx(hf(z.e[j].t),ex+13,ey,6.5,false,AZT)}
+  if(n>sh){const j=sh,col=Math.floor(j/rws),ry=j%rws;tx("+"+(n-sh)+" más",cx+5+col*(gw/2-1),cy2+27+ry*9.5,6.5,true,GR)}
+  tx(n+" en 1ra"+(d===HOY?" · hoy":""),cx+gw-4,cy2+rh-5,7.5,true,n?AZT:GR,"right")}}
 // Resultados día por día
-pdf.addPage();y=M+8;tx("Resultados día por día",M,y,13,true);y+=16;
+pdf.addPage([W,H],"portrait");y=M+8;tx("Resultados día por día",M,y,13,true);y+=16;
 bola(M+8,y-3,"1",0,false,6);tx("1ra (negrita)",M+18,y,8.5,true);bola(M+98,y-3,"2",1,false,6);tx("2da y 3ra",M+108,y,8.5);
 bola(M+170,y-3,"7",1,true,6);tx("con aro: era uno de los 5 números del método",M+184,y,8.5);y+=14;
 const cw3=CW/3,rh=21,corto=k=>k.replace("Anguila ","Ang. ").replace("Americanas ","").replace("Mañanero","Mañan."),
@@ -825,13 +845,13 @@ const cw3=CW/3,rh=21,corto=k=>k.replace("Anguila ","Ang. ").replace("Americanas 
   if(!r){tx("sin resultado",cx+94,cy+14,7.5,false,GR);return}
   r.forEach((v,j)=>{if(/^\d{2}$/.test(v))bola(cx+102+j*24,cy+10.5,v,j,!!(s&&s.includes(v)),8)})};
 P.days.forEach(x=>{const ex=EXQ.filter(k=>x.rs.some(z=>z[0]===k)),bh=18+Math.ceil(ORQ.length/3)*rh+8+(ex.length?16+Math.ceil(ex.length/3)*rh:0);
- if(y+bh>H-M-14){pdf.addPage();y=M+4}
+ if(y+bh>H-M-14){pdf.addPage([W,H],"portrait");y=M+4}
  fc(CL);pdf.rect(M,y,CW,16,"F");tx(cap(fLarga(x.d)),M+6,y+11.5,9.5,true);tx(x.rs.length+" sorteos",W-M-6,y+11.5,8.5,false,GR,"right");
  ORQ.forEach((k,i)=>fila(x,k,i,y+18,false));let yy=y+18+Math.ceil(ORQ.length/3)*rh;
  if(ex.length){tx("Anguila y Americanas",M+6,yy+11,8.5,true,GR);dc([200,196,186]);pdf.setLineWidth(.5);pdf.line(M+6+pdf.getTextWidth("Anguila y Americanas")+6,yy+8.5,W-M,yy+8.5);yy+=16;ex.forEach((k,i)=>fila(x,k,i,yy,true))}
  y+=bh});
 // Pie de cada página
-const np=pdf.getNumberOfPages();for(let i=1;i<=np;i++){pdf.setPage(i);dc([200,196,186]);pdf.setLineWidth(.6);pdf.line(M,H-30,W-M,H-30);
+const np=pdf.getNumberOfPages();for(let i=1;i<=np;i++){pdf.setPage(i);const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight();dc([200,196,186]);pdf.setLineWidth(.6);pdf.line(M,H-30,W-M,H-30);
  tx("QHLN · Solo informativo y de entretenimiento: no predice resultados. Cada número tiene 1 % por posición. +18 · Juega con responsabilidad.",M,H-18,7.2,false,GR);tx(i+" / "+np,W-M,H-18,7.5,false,GR,"right")}
 return {pdf,slug:P.slug}}
 async function qhlnInforme(o,btn){const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Generando…"}
