@@ -172,7 +172,13 @@ def seguimiento(q, sorteos):
     # Diez números fijos para toda la semana, de domingo a sábado. Se fijan con los datos hasta el sábado
     # anterior, así ninguna jugada de la semana influye en los números de esa misma semana.
     domingo = manana - dt.timedelta(days=(manana.weekday() + 1) % 7)
+    # El sábado, con los primeros sorteos del día, "manana" ya es domingo: la semana nueva no se fija hasta que
+    # el sábado termine (hora de Santo Domingo). Mientras tanto se sigue mostrando la semana actual.
+    if domingo > hoy_rd():
+        domingo -= dt.timedelta(days=7)
     sem = json.load(open(SEM, encoding="utf-8")) if os.path.exists(SEM) else {}
+    if sem.get("inicio", "") > domingo.isoformat():   # ya se había fijado: no se vuelve atrás
+        domingo = dt.date.fromisoformat(sem["inicio"])
     mismo = bool(sem) and sem.get("inicio") == domingo.isoformat()
     # sem["nq"] = con cuántos sorteos se fijó. Si se fijó con otro conjunto (antes eran 13), se vuelve a fijar con los 29.
     if not sem or not mismo or len(sem.get("numeros", [])) != 10 or sem.get("nq") != f"{len(sorteos)}-hist":
@@ -356,6 +362,10 @@ def sincronizar_portada(D):
     print("Portada sincronizada:", vals)
 
 
+def hoy_rd():
+    """Fecha de hoy en Santo Domingo (UTC-4, sin horario de verano)."""
+    return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=4)).date()
+
 def alarmas(base, hoy):
     """Fallos que la fecha más reciente no deja ver: una quiniela parada, una fuente caída o muchas contradicciones.
     base: datos/quinielas.csv. Devuelve la lista de avisos (vacía si todo está bien)."""
@@ -386,6 +396,6 @@ if __name__ == "__main__":
     if atraso > 2:
         print(f"ALERTA: los datos llevan {atraso} días sin actualizarse (último: {ult}).")
         sys.exit(2)
-    avisos = alarmas(leer(BASE), (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=4)).date())
+    avisos = alarmas(leer(BASE), hoy_rd())
     if avisos:   # los datos ya quedaron guardados: se marca en rojo solo para que GitHub avise por correo
         print("ALERTA:\n- " + "\n- ".join(avisos)); sys.exit(2)

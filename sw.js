@@ -1,7 +1,7 @@
 // QHLN como app: siempre pide primero la versión nueva a internet y guarda una copia.
 // Sin señal, muestra la última copia guardada. Así nunca se ven resultados viejos teniendo conexión.
-const CACHE = "qhln-v5";
-const BASE = ["./", "index.html", "app.html", "dashboard.html", "terminos.html", "privacidad.html", "fuentes.css", "vivo.js", "avisos.js", "fuentes/geomini-var.woff2", "fuentes/bungee-400.woff2", "fuentes/anton-400.woff2", "favicon.svg", "icono-180.png", "icono-192.png", "icono-512.png", "maquina.webp", "bolas.webp"];
+const CACHE = "qhln-v6";
+const BASE = ["./", "index.html", "app.html", "dashboard.html", "terminos.html", "privacidad.html", "fuentes.css", "horas.js", "vivo.js", "avisos.js", "fuentes/geomini-var.woff2", "fuentes/bungee-400.woff2", "fuentes/anton-400.woff2", "favicon.svg", "icono-180.png", "icono-192.png", "icono-512.png", "maquina.webp", "bolas.webp"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();
@@ -27,10 +27,10 @@ self.addEventListener("fetch", e => {
 // El servidor (Cloudflare) manda un aviso vacío que solo despierta este código. Aquí se lee la copia que deja la página
 // en IndexedDB (preferencias, jugadas de hoy y ayer, lista elegida), se piden los resultados del día y se arma el texto.
 // Las jugadas y los montos nunca salen del teléfono.
-try { importScripts("vivo.js"); } catch (e) {}
+try { importScripts("horas.js", "vivo.js"); } catch (e) {}
 self.QHLNAvisosSW = (() => {
-  // Los 29 sorteos: nombre, hora del sorteo y hora del domingo si cambia (las mismas de SCH en dashboard.html)
-  const SCH = [["Anguila 8 AM", "08:00", ""], ["Anguila 9 AM", "09:00", ""], ["Anguila 10 AM Mañanero", "10:00", ""], ["Anguila 11 AM", "11:00", ""], ["La Primera Día", "12:00", ""], ["Anguila 12 PM", "12:00", ""], ["La Suerte Día", "12:30", ""], ["Real Día", "12:55", ""], ["Anguila 1 PM", "13:00", ""], ["Loteka Día", "13:30", ""], ["Anguila 2 PM", "14:00", ""], ["Nacional Gana Más", "14:30", ""], ["Americanas Florida Tarde", "14:30", ""], ["Anguila 3 PM", "15:00", ""], ["Americanas New York Tarde", "15:30", ""], ["Anguila 4 PM", "16:00", ""], ["Anguila 5 PM", "17:00", ""], ["La Suerte Tarde", "18:00", ""], ["Anguila 6 PM", "18:00", ""], ["La Primera Noche", "19:00", ""], ["Anguila 7 PM", "19:00", ""], ["Loteka Noche", "19:55", ""], ["Anguila 8 PM", "20:00", ""], ["Nacional Noche", "21:00", "17:55"], ["Leidsa Quiniela", "20:55", "15:55"], ["Anguila 9 PM", "21:00", ""], ["Anguila 10 PM", "22:00", ""], ["Americanas Florida Noche", "22:30", ""], ["Americanas New York Noche", "23:30", ""]];
+  // Los 29 sorteos y sus horas: horas.js
+  const HR = self.QHLNHoras, SCH = HR ? HR.SCH : [];
   const ORD = SCH.map(r => r[0]), PGD = [60, 8, 4], POS = ["1ra", "2da", "3ra"];
   const NOM = { um: "Únicos mejor puntuados", u: "Solo los que aparecen una vez", r: "Los que se repiten entre quinielas", t: "Todos los distintos", ay: "Ganadores de 1ra de ayer y sus volteados", ay3: "Ganadores de 1ra, 2da y 3ra de ayer" };
   const ICONO = "icono-192.png", T = { ahora: () => Date.now(), espera: 8000 };
@@ -88,7 +88,10 @@ self.QHLNAvisosSW = (() => {
   }
 
   // Hora del sorteo de hoy de una quiniela, con los horarios que el usuario ajustó en su dashboard
-  function horaDe(E, q, dom) {
+  function horaDe(E, q, n) {
+    // E.hor: solo lo que el usuario ajustó. Lo demás sale de horas.js con la fecha de hoy (domingos y verano de Estados Unidos)
+    if (E.hor && HR) return hm(E.hor[q]) >= 0 ? E.hor[q] : HR.hora(q, n.d);
+    const dom = n.dom;
     const s = SCH.find(r => r[0] === q) || ["", "", ""], c = (E.prefs && E.prefs.cierre) || {};
     const v = dom ? [(E.horasDom || {})[q], (c.horasDom || {})[q], s[2], s[1]] : [(E.horas || {})[q], (c.horas || {})[q], s[1]];
     return v.find(h => hm(h) >= 0) || "";
@@ -117,13 +120,13 @@ self.QHLNAvisosSW = (() => {
       if (!P.resultados && !js.length) return; // solo "Mis jugadas": avisa solo donde hay jugada
       let body;
       if (js.length) { const z = premio(js, r); body = z.p > 0 ? "Tu jugada: acierto en " + yLista(POS.filter((x, i) => z.h[i])) + ", ganas " + RD(z.p) + " (jugaste " + RD(z.c) + ")." : "Tu jugada: sin acierto (jugaste " + RD(z.c) + ")."; }
-      else { const h = horaDe(E, q, n.dom); body = (h ? "Sorteo de las " + h + ". " : "") + "Confírmalo en tu banca."; }
+      else { const h = horaDe(E, q, n); body = (h ? "Sorteo de las " + h + ". " : "") + "Confírmalo en tu banca."; }
       if (R.pre && R.pre[q]) body += " Resultado preliminar.";
       out.push(nota(q + ": " + r.slice(0, 3).join(" · "), body, k, "app.html#lista"));
     });
     const C = P.cierre || {}, min = Math.round(+C.minutos);
     if (C.activo && min >= 1 && min <= 120) ORD.filter(q => (C.quinielas || []).includes(q)).forEach(q => {
-      const h = horaDe(E, q, n.dom), s = hm(h), k = "c|" + n.d + "|" + q;
+      const h = horaDe(E, q, n), s = hm(h), k = "c|" + n.d + "|" + q;
       if (s < 0 || V.has(k)) return;
       const at = s - min, falta = s - n.m;
       if (n.m < at || n.m >= at + 6 || falta < 1) return; // la hora del aviso cayó en los últimos 6 minutos y el sorteo no ha pasado

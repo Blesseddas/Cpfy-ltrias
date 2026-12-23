@@ -347,6 +347,7 @@ html,body{overflow-x:clip}
 <div class="bottom">© 2026 <b>QHLN</b> · Que Hablen los Números<br>Los números no mienten, pero tampoco adivinan.</div>
 </div></footer>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div class="box" id="pbox"><h3 id="pn"></h3><span class="s" id="ph"></span><span class="pt" id="pt2" role="timer" aria-live="off"></span><div class="m"><i id="pm" style="width:0"></i></div><span class="s" id="ps"></span><button class="btn" id="px" type="button">Cerrar</button></div></div>
+<script src="horas.js"></script>
 <script src="vivo.js"></script>
 <script src="avisos.js"></script>
 <script>
@@ -438,7 +439,7 @@ el.innerHTML=s+'</svg><div class="tt" aria-live="polite" hidden></div>';var hb=e
 tipInit(el,n,X,W,function(i){var x=days[i],nt=x.p-x.c;return '<b>'+fDia(x.d)+'</b>Gasto: '+R(x.c)+'<br>Premios: '+R(x.p)+(x.c||x.p?'<br>Neto: '+R(nt):'')},
  function(i){hb.setAttribute("visibility",i<0?"hidden":"visible");if(i>=0)hb.setAttribute("x",X(i)-gw/2)})}
 // Horas de sorteo de los 29 sorteos (EnLotería, Lotería de la 1 y Conéctate); la tercera columna es la del domingo si cambia
-var SCH=[["Anguila 8 AM", "08:00", ""], ["Anguila 9 AM", "09:00", ""], ["Anguila 10 AM Mañanero", "10:00", ""], ["Anguila 11 AM", "11:00", ""], ["La Primera Día", "12:00", ""], ["Anguila 12 PM", "12:00", ""], ["La Suerte Día", "12:30", ""], ["Real Día", "12:55", ""], ["Anguila 1 PM", "13:00", ""], ["Loteka Día", "13:30", ""], ["Anguila 2 PM", "14:00", ""], ["Nacional Gana Más", "14:30", ""], ["Americanas Florida Tarde", "14:30", ""], ["Anguila 3 PM", "15:00", ""], ["Americanas New York Tarde", "15:30", ""], ["Anguila 4 PM", "16:00", ""], ["Anguila 5 PM", "17:00", ""], ["La Suerte Tarde", "18:00", ""], ["Anguila 6 PM", "18:00", ""], ["La Primera Noche", "19:00", ""], ["Anguila 7 PM", "19:00", ""], ["Loteka Noche", "19:55", ""], ["Anguila 8 PM", "20:00", ""], ["Nacional Noche", "21:00", "17:55"], ["Leidsa Quiniela", "20:55", "15:55"], ["Anguila 9 PM", "21:00", ""], ["Anguila 10 PM", "22:00", ""], ["Americanas Florida Noche", "22:30", ""], ["Americanas New York Noche", "23:30", ""]];
+var SCH=QHLNHoras.SCH; // la tabla de horas está en horas.js
 function rdNow(){var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Santo_Domingo",hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",weekday:"short"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
 return {date:p.year+"-"+p.month+"-"+p.day,sec:(+p.hour%24)*3600+(+p.minute)*60+(+p.second),dom:p.weekday==="Sun"}}
 function hm(t){var a=(t||"0:0").split(":");return (+a[0]||0)*3600+(+a[1]||0)*60}
@@ -446,25 +447,28 @@ function pad2(n){return n<10?"0"+n:""+n}
 function clock(s){s=Math.max(0,s);return pad2(Math.floor(s/3600))+":"+pad2(Math.floor(s%3600/60))+":"+pad2(s%60)}
 function fh(t){var a=t.split(":"),h=+a[0];return (h%12||12)+":"+a[1]+(h>=12?" p. m.":" a. m.")}
 function dur(s){return s>=3600?Math.floor(s/3600)+" h "+pad2(Math.floor(s%3600/60))+" min":Math.max(1,Math.ceil(s/60))+" min"}
+var DIA0="";
 function tick(){var o=load(),n=rdNow(),cie=(+o.cierre||0)*60,mq=((o.led[n.date]||{}).q)||{},mine={};Object.keys(mq).forEach(function(k){mine[qn(k,mq[k])]=1});
-var rows=SCH.map(function(r){var h=(o.hor||{})[r[0]]||(n.dom&&r[2]?r[2]:r[1]),at=hm(h)-cie,left=at-n.sec;return {n:r[0],h:h,left:left}});
+var rows=SCH.map(function(r){var h=(o.hor||{})[r[0]]||QHLNHoras.hora(r[0],n.date),at=hm(h)-cie,left=at-n.sec;return {n:r[0],h:h,left:left}});
 var nxt=rows.filter(function(r){return r.left>0}).sort(function(a,b){return a.left-b.left})[0];
 $("nxn").textContent=nxt?nxt.n+" · "+fh(nxt.h):"Hoy ya sortearon todas";$("nxt").textContent=nxt?clock(nxt.left):"--:--:--";
-if(!CD||CD.k!==JSON.stringify([o.hor,cie,n.dom]))cdBuild(rows,o,cie);
+if(!CD||CD.k!==JSON.stringify([o.hor,cie,n.date]))cdBuild(rows,o,cie);
 rows.forEach(function(r){var e=CD.el[r.n];if(!e)return;var done=r.left<=0,last=!done&&r.left<=3600,pct=done?100:Math.min(100,(1-Math.min(r.left,3600)/3600)*100),c=clock(r.left),sh=r.left>=3600?Math.floor(r.left/3600)+" h "+pad2(Math.floor(r.left%3600/60)):Math.floor(r.left/60)+" min";
 e.b.className="cq"+(last?" last":"")+(done?" done":"");e.t.textContent=done?"Ya sorteó":c;e.tc.textContent=done?"Listo":sh;e.m.style.width=pct+"%";e.m.parentNode.hidden=done;e.tag.textContent=last?"Última hora":mine[r.n]?"Tu jugada de hoy":"";e.tag.hidden=!(last||mine[r.n]);e.r=r;e.done=done;e.last=last;e.pct=pct;e.c=c;e.mine=!!mine[r.n]});
-if(OP&&CD.el[OP])popFill(CD.el[OP]);tickPend(o,n)}
+if(OP&&CD.el[OP])popFill(CD.el[OP]);tickPend(o,n);
+// Al pasar la medianoche (hora de RD) se redibuja con la fecha y las horas del día nuevo
+var nd=DIA0&&DIA0!==n.date;DIA0=n.date;if(nd){render();hrsUI()}}
 // Jugadas de hoy en juego: cuánto falta para su sorteo (hora del sorteo, no del cierre de la banca)
-function tickPend(o,n){[].forEach.call(document.querySelectorAll(".pst[data-q]"),function(s){var q=s.getAttribute("data-q"),r=null;for(var i=0;i<SCH.length;i++)if(SCH[i][0]===q)r=SCH[i];if(!r)return;var h=(o.hor||{})[q]||(n.dom&&r[2]?r[2]:r[1]),left=hm(h)-n.sec;s.textContent=left>0?"Sortea en "+dur(left):"Ya sorteó: esperando el resultado"})}
+function tickPend(o,n){[].forEach.call(document.querySelectorAll(".pst[data-q]"),function(s){var q=s.getAttribute("data-q"),r=null;for(var i=0;i<SCH.length;i++)if(SCH[i][0]===q)r=SCH[i];if(!r)return;var h=(o.hor||{})[q]||QHLNHoras.hora(r[0],n.date),left=hm(h)-n.sec;s.textContent=left>0?"Sortea en "+dur(left):"Ya sorteó: esperando el resultado"})}
 var CD=null,OP=null,SN={"Anguila 8 AM":"Anguila 8 AM","Anguila 9 AM":"Anguila 9 AM","Anguila 10 AM Mañanero":"Anguila 10 AM Mañanero","Anguila 11 AM":"Anguila 11 AM","La Primera Día":"Primera Día","Anguila 12 PM":"Anguila 12 PM","La Suerte Día":"Suerte Día","Real Día":"Real Día","Anguila 1 PM":"Anguila 1 PM","Loteka Día":"Loteka Día","Anguila 2 PM":"Anguila 2 PM","Nacional Gana Más":"Gana Más","Americanas Florida Tarde":"Americanas Florida Tarde","Anguila 3 PM":"Anguila 3 PM","Americanas New York Tarde":"Americanas New York Tarde","Anguila 4 PM":"Anguila 4 PM","Anguila 5 PM":"Anguila 5 PM","La Suerte Tarde":"Suerte Tarde","Anguila 6 PM":"Anguila 6 PM","La Primera Noche":"Primera Noche","Anguila 7 PM":"Anguila 7 PM","Loteka Noche":"Loteka Noche","Anguila 8 PM":"Anguila 8 PM","Nacional Noche":"Nacional","Leidsa Quiniela":"Leidsa","Anguila 9 PM":"Anguila 9 PM","Anguila 10 PM":"Anguila 10 PM","Americanas Florida Noche":"Americanas Florida Noche","Americanas New York Noche":"Americanas New York Noche"};
-function cdBuild(rows,o,cie){CD={k:JSON.stringify([o.hor,cie,rdNow().dom]),el:{}};var box=$("cd");box.innerHTML="";rows.slice().sort(function(a,b){return hm(a.h)-hm(b.h)}).forEach(function(r){var b=document.createElement("button");b.type="button";b.className="cq";b.setAttribute("aria-label",r.n+", sorteo "+fh(r.h)+". Toca para ver el tiempo que queda");
+function cdBuild(rows,o,cie){CD={k:JSON.stringify([o.hor,cie,rdNow().date]),el:{}};var box=$("cd");box.innerHTML="";rows.slice().sort(function(a,b){return hm(a.h)-hm(b.h)}).forEach(function(r){var b=document.createElement("button");b.type="button";b.className="cq";b.setAttribute("aria-label",r.n+", sorteo "+fh(r.h)+". Toca para ver el tiempo que queda");
 b.innerHTML='<span class="n"></span><span class="sn"></span><span class="h"></span><span class="t"></span><span class="tc"></span><div class="m"><i></i></div><span class="tag2"></span>';
 b.querySelector(".n").textContent=r.n;b.querySelector(".sn").textContent=SN[r.n]||r.n;b.querySelector(".h").textContent="Sorteo "+fh(r.h)+(cie?" · cierre "+o.cierre+" min antes":"");
 var e={b:b,t:b.querySelector(".t"),tc:b.querySelector(".tc"),m:b.querySelector(".m i"),tag:b.querySelector(".tag2"),r:r};CD.el[r.n]=e;b.addEventListener("click",function(){OP=r.n;popFill(CD.el[r.n]);$("pop").hidden=false;$("px").focus()});box.appendChild(b)})}
 function popFill(e){var r=e.r;$("pn").textContent=r.n;$("ph").textContent="Sorteo a las "+fh(r.h);$("pt2").textContent=e.done?"Ya sorteó":e.c;$("pm").style.width=e.pct+"%";$("pm").parentNode.hidden=e.done;$("pbox").className="box"+(e.last?" last":"");
 $("ps").textContent=e.done?"El próximo sorteo de esta quiniela es mañana.":e.last?"Es la última hora para jugar.":e.mine?"Tienes una jugada registrada hoy.":"Falta para que empiece su última hora."}
 function popClose(){OP=null;$("pop").hidden=true}
-function hrsUI(){var o=load(),n=rdNow();$("cie").value=o.cierre||0;$("hrs").innerHTML=SCH.map(function(r,i){var v=(o.hor||{})[r[0]]||(n.dom&&r[2]?r[2]:r[1]);return '<label>'+r[0]+'<input type="time" data-i="'+i+'" value="'+v+'"></label>'}).join("")}
+function hrsUI(){var o=load(),n=rdNow();$("cie").value=o.cierre||0;$("hrs").innerHTML=SCH.map(function(r,i){var v=(o.hor||{})[r[0]]||QHLNHoras.hora(r[0],n.date);return '<label>'+r[0]+'<input type="time" data-i="'+i+'" value="'+v+'"></label>'}).join("")}
 function pendRender(o){var t=rdNow().date,items=[];Object.keys(o.led).sort().forEach(function(d){if(d>t)return;var x=o.led[d];
  qkeys(x).forEach(function(key){var e=x.q[key];if(e.e==="pend")items.push({d:d,k:qn(key,e),src:e.s,e:e})});
  ["p","t"].forEach(function(m){var e=x[m];if(e&&e.pend>0)items.push({d:d,k:m==="p"?"Palé":"Tripleta",m:m,e:e})})});

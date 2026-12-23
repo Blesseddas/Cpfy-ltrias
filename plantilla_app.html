@@ -371,6 +371,7 @@ html,body{overflow-x:clip}.sf{position:relative;z-index:1;width:100vw;margin-lef
 <div class="bottom">© 2026 <b>QHLN</b> · Que Hablen los Números<br>Los números no mienten, pero tampoco adivinan.</div>
 </div></footer>
 <div id="lm2" class="mdl" hidden role="alertdialog" aria-modal="true" aria-labelledby="lmh"><div class="mb"><h3 id="lmh">⚠ Gasto alto</h3><p id="lmt"></p><p class="mu">Juega solo lo que puedas permitirte perder. Si sientes que el juego deja de ser diversión, busca ayuda.</p><button id="lmb" onclick="$('lm2').hidden=true;fondo()">Entendido</button></div></div>
+<script src="horas.js"></script>
 <script src="vivo.js"></script>
 <script src="avisos.js"></script>
 <script>
@@ -395,14 +396,12 @@ const sel=$("sel"),sel2=$("sel2"),dy=$("dy"),tbq=$("tbq"),tbt=$("tbt");let MODE=
 // Los 29 sorteos (10 dominicanas, 15 de Anguila y 4 de Americanas), en orden de hora. Las que todavía no tienen 120 sorteos (D.s sin ellas)
 // no salen en las herramientas de estadística; entran solas cuando el robot llega a ese mínimo.
 const ORD=["Anguila 8 AM", "Anguila 9 AM", "Anguila 10 AM Mañanero", "Anguila 11 AM", "La Primera Día", "Anguila 12 PM", "La Suerte Día", "Real Día", "Anguila 1 PM", "Loteka Día", "Anguila 2 PM", "Nacional Gana Más", "Americanas Florida Tarde", "Anguila 3 PM", "Americanas New York Tarde", "Anguila 4 PM", "Anguila 5 PM", "La Suerte Tarde", "Anguila 6 PM", "La Primera Noche", "Anguila 7 PM", "Loteka Noche", "Anguila 8 PM", "Nacional Noche", "Leidsa Quiniela", "Anguila 9 PM", "Anguila 10 PM", "Americanas Florida Noche", "Americanas New York Noche"];
-const SWH={"La Primera Día":720,"La Suerte Día":750,"Real Día":780,"Loteka Día":810,"Nacional Gana Más":870,"La Suerte Tarde":1080,"La Primera Noche":1140,"Loteka Noche":1200,"Leidsa Quiniela":1255,"Nacional Noche":1250,"Americanas Florida Tarde":870,"Americanas New York Tarde":930,"Americanas Florida Noche":1350,"Americanas New York Noche":1410};
 const anH=k=>{const m=/^Anguila (\d+) (AM|PM)/.exec(k);return m?(+m[1]%12)*60+(m[2]==="PM"?720:0):null};
 // Menú «Quinielas» de la Lista: todas, solo Anguila, sin Anguila, y dos grupos (A y B) donde ninguna quiniela del mismo grupo sortea a la misma hora.
-// Las horas son las de la página de próximo sorteo (SWH y anH). Si dos quinielas sortean a la misma hora, cada una va a un grupo distinto.
-const QHM=k=>SWH[k]!==undefined?SWH[k]:anH(k)||0,QANG=k=>k.startsWith("Anguila");
-const QG=(()=>{const by={},g={A:[],B:[]};ORD.forEach(k=>(by[QHM(k)]=by[QHM(k)]||[]).push(k));
- Object.keys(by).map(Number).sort((a,b)=>a-b).forEach(t=>{const a=by[t].slice().sort((x,y)=>QANG(x)-QANG(y));
-  const mn=g.A.length<=g.B.length?"A":"B",ot=mn==="A"?"B":"A";a.forEach((k,i)=>g[i%2?ot:mn].push(k))});return g})();
+// Las horas salen de horas.js. Los grupos son fijos y sirven todos los días: también los domingos y con el horario de verano de Estados Unidos.
+const QHM=(k,d)=>QHLNHoras.min(k,d||DATE()),QANG=k=>k.startsWith("Anguila");
+const QGB=["Anguila 9 AM","Anguila 11 AM","Anguila 12 PM","Real Día","Loteka Día","Nacional Gana Más","Anguila 3 PM","Anguila 4 PM","La Suerte Tarde","La Primera Noche","Loteka Noche","Nacional Noche","Anguila 10 PM","Americanas Florida Noche"];
+const QG={A:ORD.filter(k=>!QGB.includes(k)),B:ORD.filter(k=>QGB.includes(k))};
 const QSEL={todas:()=>true,ang:QANG,sang:k=>!QANG(k),A:k=>QG.A.includes(k),B:k=>QG.B.includes(k)};
 const QV=()=>{const e=document.getElementById("lq");return e&&QSEL[e.value]?e.value:"todas"},inQ=k=>QSEL[QV()](k),QKS=()=>ORD.filter(inQ);
 const QN={todas:"Todas",ang:"Solo Anguila",sang:"Sin Anguila",A:"Sin choque de hora: grupo A",B:"Sin choque de hora: grupo B"};
@@ -419,7 +418,7 @@ const R=n=>"RD$"+Math.round(n).toLocaleString("es-DO");
 function initPg(){$("pg").innerHTML=ORD.filter(k=>D.s[k]).map(k=>`<div class="kp" style="margin:6px 0"><b style="align-self:center">${k}</b>${[0,1,2].map(j=>`<label>${j+1}.º<input type="number" value="${PG[k][j]}" oninput="PG['${k}'][${j}]=+this.value||0;plan()"></label>`).join("")}</div>`).join("")}
 function plan(){const mo=+$("mo").value||0,cn=Math.min(5,Math.max(1,Math.round(+$("cn").value)||1)),tp=+$("tp").value||0;
 let ac=0,inc=0,per=0,pr=0,gr=0,nr=0,rows="";const LQ={},d=DATE(),TP=TOPS(d).T;
-ORD.forEach(k=>{if(!D.s[k]){if(NV2[k])rows+=`<tr style="opacity:.55"><td></td><td>${k}</td><td colspan="4">Todavía sin números: lleva ${NV2[k].n} de los 120 sorteos que pide el método.</td></tr>`;return}const c=mo*cn,g=PG[k],on=ON[k],fu=on&&tp>0&&ac+c>tp,act=on&&!fu,nums=TP[k].slice(0,cn),r=resOf(d,k),J=jug(r,nums,mo,g);
+QHLNHoras.orden(ORD,d).forEach(k=>{if(!D.s[k]){if(NV2[k])rows+=`<tr style="opacity:.55"><td></td><td>${k}</td><td colspan="4">Todavía sin números: lleva ${NV2[k].n} de los 120 sorteos que pide el método.</td></tr>`;return}const c=mo*cn,g=PG[k],on=ON[k],fu=on&&tp>0&&ac+c>tp,act=on&&!fu,nums=TP[k].slice(0,cn),r=resOf(d,k),J=jug(r,nums,mo,g);
 if(act){ac+=c;inc++;per+=c*(1-(g[0]+g[1]+g[2])/100);if(J.e!=="pend"){pr+=J.p;gr+=c;nr++}if(mo)LQ[k]=J}
 // Los números que ya salieron se marcan con fondo y con la posición en que salieron
 const nh=nums.map(n=>{const ps=[0,1,2].filter(j=>r[j]===n).map(j=>(j+1)+".º").join(" y ");return ps?`<span class="pn hit">${n}<small>${ps}</small></span>`:n}).join(" · ");
@@ -477,7 +476,7 @@ function ayCmp(f,t){const ds=DRES.filter(d=>d<=DATE()&&resDia(prevDay(d))).slice
 let v=0,e=0,v1=0,e1=0;ds.forEach(d=>{const L=new Set(f(d)),p=L.size/100;Object.values(resDia(d)).forEach(r=>(r||[]).forEach((x,j)=>{if(!/^\d{2}$/.test(x))return;e+=p;if(L.has(x))v++;if(j===0){e1+=p;if(L.has(x))v1++}}))});
 $("ayc").innerHTML=`<div class="astc"><h3 style="margin:0 0 6px">¿Vuelven a salir los de ayer?</h3><p style="margin:0">En los últimos ${ds.length} días con resultados, ${t} salieron <b>${v} veces</b> en cualquier posición; con la misma cantidad de números al azar, lo normal serían unas <b>${Math.round(e)}</b>. En 1ra salieron <b>${v1} veces</b>; lo normal, unas <b>${Math.round(e1)}</b>.</p><p class="mu" style="margin:8px 0 0">Que un número haya salido ayer no cambia su probabilidad hoy: cada número tiene 1 % por posición, igual que su volteado y que cualquier otro.</p></div>`}
 let SEL=[],RS={},MN={};
-const HOY=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),KEY="capafy:v2",OLD="capafy:"+HOY;const LIM=25000,LIMS={};let AUTOF=null,GS=[],LASTJ="",GM="p",PY={},RG=7,SS=null,SSW="";
+const HOY=QHLNHoras.hoy(),KEY="capafy:v2",OLD="capafy:"+HOY;const LIM=25000,LIMS={};let AUTOF=null,GS=[],LASTJ="",GM="p",PY={},RG=7,SS=null,SSW="";
 const pad=n=>String(n).padStart(2,"0");
 function dayDate(o){const d=new Date(HOY+"T12:00:00");d.setDate(d.getDate()-o);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
 const DATE=()=>dayDate(DAY),RD=()=>RS[DATE()]||(RS[DATE()]={}),MD=()=>MN[DATE()]||(MN[DATE()]={});
@@ -539,12 +538,12 @@ function rs(k,j,v){v=v.replace(/\D/g,"").slice(0,2);if(v.length==1)v="0"+v;const
 function mu(k,v){MD()[k]=+v||0;cm()}
 function pj(k,on){MD()["j:"+k]=on?1:0;cm()}
 function cm(){pick();const b=+$("b0").value||0,tc=+$("tc").value||0,n=SEL.length,L=lsFor(DATE()),lv=$("ls").value,ls=listOf(DATE(),lv),fl=L.falta.length;
-const rp=Object.keys(L.ap).filter(x=>L.ap[x]>1).map(x=>x+"×"+L.ap[x]).join(", ");$("lnl").hidden=lv==="ay";const qv=QV(),qk=QKS();$("lqn").innerHTML=qv==="todas"?`Quinielas: las ${qk.length}.`:qv==="A"||qv==="B"?`<b>Grupo ${qv} (${qk.length} quinielas, ninguna comparte hora):</b> ${qk.map(k=>`${k} ${qhor(QHM(k))}`).join(" · ")}. Las otras ${ORD.length-qk.length} están en el grupo ${qv==="A"?"B":"A"}; si dos quinielas sortean a la misma hora, una va en cada grupo.`:`<b>${QN[qv]} (${qk.length} quinielas):</b> ${qk.join(" · ")}.`;
+const rp=Object.keys(L.ap).filter(x=>L.ap[x]>1).map(x=>x+"×"+L.ap[x]).join(", ");$("lnl").hidden=lv==="ay";const qv=QV(),qk=QKS();$("lqn").innerHTML=qv==="todas"?`Quinielas: las ${qk.length}.`:qv==="A"||qv==="B"?`<b>Grupo ${qv} (${qk.length} quinielas, ninguna comparte hora):</b> ${QHLNHoras.orden(qk,DATE()).map(k=>`${k} ${qhor(QHM(k))}`).join(" · ")}. Las otras ${ORD.length-qk.length} están en el grupo ${qv==="A"?"B":"A"}; si dos quinielas sortean a la misma hora, una va en cada grupo.`:`<b>${QN[qv]} (${qk.length} quinielas):</b> ${qk.join(" · ")}.`;
 if(lv==="ay"){const p=prevDay(DATE()),P=primeras(p);$("lm").innerHTML=P.length?`Salieron en 1ra el ${fdm(p)} (el día anterior al mostrado), con su volteado: ${P.map(([k,x])=>`<b>${x}</b>${vol(x)!==x?" y "+vol(x):""} (${k})`).join(" · ")}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayerL,"los ganadores de 1ra del día anterior y sus volteados")}else if(lv==="ay3"){const p=prevDay(DATE()),P=ayer3(p),fq={};P.forEach(([k,r])=>r.forEach(x=>fq[x]=(fq[x]||0)+1));const rp3=Object.keys(fq).filter(x=>fq[x]>1).map(x=>x+"×"+fq[x]).join(", "),fal=QKS().filter(k=>!P.some(([q])=>q===k));
 $("lm").innerHTML=P.length?`Salieron el ${fdm(p)} (el día anterior al mostrado): ${P.length} quiniela${P.length>1?"s":""} × 3 premios = ${P.length*3} números, <b>${ls.length} distintos</b>${rp3?` (se repitieron ${rp3})`:""}. ${P.map(([k,r])=>`${k}: ${r.join(" · ")}`).join(" | ")}.${fal.length?` Sin resultado de ${fal.join(", ")}.`:""} Van ordenados del mejor al peor puntaje del método${ls.length>(+$("ln").value||0)?`; se marcan los ${+$("ln").value||1} primeros (cámbialo en «Cuántos usar»)`:""}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayer3L,"los ganadores de 1ra, 2da y 3ra del día anterior")}else{$("ayc").innerHTML="";
 $("lm").innerHTML=`Lista del ${fdm(DATE())}: ${L.t.length} números distintos entre ${qv==="todas"?"las quinielas":"las "+qk.length+" quinielas elegidas"} · ${L.u.length} aparecen una sola vez · ${L.r.length} se repiten (${rp}).${L.u.length<NU?` Hay menos de ${NU} únicos: ${NU-L.u.length} se completan con ${L.rank?"los que se repiten":"los siguientes mejor puntuados"}.`:""} Son los números que el método sugería para ese día, con los datos hasta el día anterior; el puntaje no es probabilidad.${fl?` De ${fl} quiniela${fl>1?"s":""} no hay registro de ese día (${L.falta.join(", ")}): para ${fl>1?"esas":"esa"} se usan los números actuales.`:""}`}
 $("ch").innerHTML=ls.map(x=>`<span class="ball" role="button" tabindex="0" style="width:46px;height:46px;font-size:1.1rem;cursor:pointer;opacity:${SEL.includes(x)?1:.3}" onclick="tg('${x}')">${x}</span>`).join("");
-let ac=0,gr=0,pr=0,rows="",m=0,nx="",pst=null,pmo=null,pfirst=false,started=false;const LQ={};const incl=ORDX.filter(k=>inQ(k)&&(D.s[k]?ON[k]:NV[k]));
+let ac=0,gr=0,pr=0,rows="",m=0,nx="",pst=null,pmo=null,pfirst=false,started=false;const LQ={};const incl=QHLNHoras.orden(ORDX.filter(k=>inQ(k)&&(D.s[k]?ON[k]:NV[k])),DATE());
 // Las quinielas nuevas se pueden jugar con tu lista (vienen apagadas); solo les faltan sorteos para tener estadísticas
 $("nvq").innerHTML=NUEVASX.length?`Quinielas nuevas (Anguila y Americanas incluidas), solo resultados, apagadas por defecto: ${NUEVASX.map(k=>`<label class="nvl"><input type="checkbox" ${NV[k]?"checked":""} onchange="NV['${k}']=this.checked;save();cm()"> ${k}</label>`).join(" ")}`:"";
 incl.forEach((k,i)=>{m++;const mv=MD()[k],xm=Number.isInteger(mv)&&mv>=1&&mv<=99?mv:1,jug=MD()["j:"+k]!==0;
@@ -697,7 +696,14 @@ ${pal?"":`<div class="mu" style="margin-top:8px">3 aciertos: ${s3.size} · 2 aci
 if(!load())setLs();else cm();
 // Resultados de hoy: EnLotería (robot) y loteriadela1.com en vivo (vivo.js), cada 2 minutos mientras la página está a la vista
 function pull(){try{(window.QHLNVivo?QHLNVivo.cargar():fetch("hoy.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)).then(j=>{const t=JSON.stringify(j&&[j.fecha,j.r,j.pre]);if(t===LASTJ)return;LASTJ=t;AUTOF=j&&j.r?j:null;{const c=$("upd");if(AUTOF&&AUTOF.fecha){c.hidden=false;c.innerHTML=(AUTOF.fecha===HOY?"Resultados de hoy":"Últimos resultados")+": <b>"+FD(AUTOF.fecha)+"</b>"}else{c.hidden=false;c.textContent="No se pudieron cargar los resultados de hoy"}}draw()}).catch(()=>{})}catch(e){}}
-pull();setInterval(()=>{if(!document.hidden)pull()},120000);try{document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}catch(e){}
+// Si la página queda abierta al pasar la medianoche (hora de RD), se guarda y se recarga en el día nuevo, para no anotar jugadas en
+// la fecha de ayer. Si estás escribiendo o tocando algo, espera a que pases 2 minutos sin usarla.
+let UACT=0;["pointerdown","keydown","input"].forEach(e=>addEventListener(e,()=>{UACT=Date.now()},{passive:true,capture:true}));
+function nuevoDia(){if(QHLNHoras.hoy()===HOY||navigator.onLine===false||Date.now()-UACT<120000)return false;save();
+ try{const h=MODE==="q"?"quiniela="+encodeURIComponent(sel.value):Object.keys(TOOLS).find(k=>TOOLS[k]===sel2.value);if(h)history.replaceState(null,"","#"+h)}catch(e){}
+ location.reload();return true}
+setInterval(nuevoDia,30000);
+pull();setInterval(()=>{if(!document.hidden)pull()},120000);try{document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!nuevoDia())pull()})}catch(e){}
 const dias=["lun","mar","mié","jue","vie","sáb","dom"];
 function pv(p){return p>0.05?"lo normal por azar":"revisar datos"}
 function draw(){lab();const v=MODE==="t"?sel2.value:sel.value;const ia=MODE==="t"&&v==="__aci__";$("calw").hidden=ia;if(ia)calClose(false);$("rg").hidden=!ia;const tm=MODE==="t";sel.hidden=tm;sel2.hidden=!tm;tbq.setAttribute("aria-selected",!tm);tbt.setAttribute("aria-selected",tm);tbq.tabIndex=tm?-1:0;tbt.tabIndex=tm?0:-1;$("uno").hidden=v[0]=="_";$("plan").hidden=v!=="__todas__";$("comun").hidden=v!=="__comun__";$("comb").hidden=!(v==="__pale__"||v==="__trip__");GM=v==="__trip__"?"t":"p";$("aci").hidden=v!=="__aci__";$("sem").hidden=v!=="__sem__";$("bus").hidden=v!=="__bus__";if(v==="__pale__"||v==="__trip__"){gen();return}if(v==="__aci__"){vAci();return}if(v==="__sem__"){vSem();return}if(v==="__bus__"){vBus();return}if(v==="__todas__"){plan();return}if(v==="__comun__"){cm();return}const s=D.s[v]||NV2[v],mx=Math.max(...s.c),mn=Math.min(...s.c);
@@ -759,15 +765,20 @@ document.addEventListener("pointerdown",e=>{if(!$("calw").contains(e.target))cal
 // ───── Informe PDF (día, 7 días, mes): dibujado con jsPDF en vectores, con gráficas y bolitas ─────
 // Bolita ROJA y número en negrita = 1ra; bolita AZUL clara y número fino = 2da y 3ra. Un aro oscuro marca los que estaban entre los 5 números del método.
 // «Jugada posible» = una quiniela de un día jugando sus 5 números del método (SG). Solo cuentan las jugadas con resultado y con números del método.
+// El informe sigue el filtro de «Quinielas» que se ve en la pantalla (Lista, Plan, Palé…; en el Top 10, «Quinielas del tablero»)
+let INFF={ks:new Set(),nom:"Todas",n:0};
+function infFiltro(){const t=MODE==="t"?sel2.value:"";let ks,nom;if(t==="__sem__"){const f=SWF;ks=swQ(f);nom=f==="ang"?"Solo Anguila":f==="sin"?"Sin Anguila":"Todas"}else if(MODE==="t"){ks=QKS();nom=QN[QV()]||"Todas"}else{ks=ORDX.slice();nom="Todas"}
+ if(ks.length>=ORDX.length)nom="Todas";return{ks:new Set(ks),nom,n:ks.length}}
 const infFin=m=>m+"-"+pad(new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate());
 function infPeriodo(o){let a,b,tit,slug;
 if(o.tipo==="dia"){a=b=o.fecha||DATE();tit=cap(fLarga(a));slug=a}
 else if(o.tipo==="7"){b=o.fecha||DATE();a=dAdd(b,-6);tit="7 días: del "+fdm(a)+" al "+fdm(b);slug="7-dias-hasta-"+b}
 else{const m=o.tipo==="mesant"?mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7):(o.mes||HOY.slice(0,7));a=m+"-01";b=infFin(m);tit=cap(MESL[+m.slice(5)-1])+" de "+m.slice(0,4)+(o.tipo==="mesant"?" (mes anterior completo)":"");slug=m}
 if(a<CAL0)a=CAL0;if(b>HOY)b=HOY;
-const days=[];for(let d=a;d<=b;d=dAdd(d,1)){const rs=ORDX.map(k=>[k,RES(d,k)]).filter(x=>x[1]&&x[1].length);if(rs.length)days.push({d,rs})}
+const days=[];for(let d=a;d<=b;d=dAdd(d,1)){const rs=ORDX.filter(k=>INFF.ks.has(k)).map(k=>[k,RES(d,k)]).filter(x=>x[1]&&x[1].length);if(rs.length)days.push({d,rs})}
 return {days,tit,slug}}
 function infArma(o){const P=infPeriodo(o);if(!P.days.length)return null;
+const ORQ=ORD.filter(k=>INFF.ks.has(k)),FNOM=INFF.nom==="Todas"?"":" · "+INFF.nom+" ("+INFF.n+" quinielas)";
 const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"pt",format:"a4"}),W=595.28,H=841.89,M=36,CW=W-2*M,
  ROJO=[214,40,40],AZUL=[191,224,255],AZT=[11,61,115],NEG=[23,23,23],AM=[255,210,63],GR=[110,110,110],CL=[236,233,224];
 const fc=c=>pdf.setFillColor(c[0],c[1],c[2]),dc=c=>pdf.setDrawColor(c[0],c[1],c[2]),tc=c=>pdf.setTextColor(c[0],c[1],c[2]);
@@ -784,7 +795,7 @@ const Y={n:0,h:[0,0,0]},K={},DD={},nSort=P.days.reduce((a,x)=>a+x.rs.length,0);
 P.days.forEach(x=>{x.sg={};x.rs.forEach(([k,r])=>{const s=SG(x.d,k);x.sg[k]=s;if(!s)return;const f=[0,1,2].map(j=>s.includes(r[j]));
  Y.n++;f.forEach((v,j)=>{if(v)Y.h[j]++});const a=f[0]?1:0,b=!f[0]&&(f[1]||f[2])?1:0,q=K[k]||(K[k]={y:0,a:0,b:0}),z=DD[x.d]||(DD[x.d]={a:0,b:0});q.y++;q.a+=a;q.b+=b;z.a+=a;z.b+=b})});
 // Página 1: encabezado y gráficas
-fc(NEG);pdf.rect(0,0,W,74,"F");tx("QHLN · Que Hablen los Números",M,34,19,true,AM);tx("Informe: "+P.tit,M,56,11.5,false,[255,255,255]);
+fc(NEG);pdf.rect(0,0,W,74,"F");tx("QHLN · Que Hablen los Números",M,34,19,true,AM);tx("Informe: "+P.tit+FNOM,M,56,11.5,false,[255,255,255]);
 const hoyF=HOY.slice(8)+"/"+HOY.slice(5,7)+"/"+HOY.slice(0,4);
 tx(P.days.length+(P.days.length==1?" día":" días")+" con resultados · "+nSort+" sorteos · generado el "+hoyF,M,94,9,false,GR);
 tx("¿Cuántas veces salieron los números del método?",M,122,13,true);
@@ -797,7 +808,7 @@ cols.forEach(([t,c],j)=>{const cx=M+gw*(j+.5),cy=205,f=Y.n?Y.h[j]/Y.n:0;
 // Barras por quiniela
 let y=325;tx("Por quiniela",M,y,13,true);bola(M+86,y-3.5,"1",0,false,5.5);tx("1ra",M+95,y,8,false,GR);bola(M+122,y-3.5,"2",1,false,5.5);tx("2da o 3ra",M+131,y,8,false,GR);y+=14;
 const mx=Math.max(1,...Object.values(K).map(q=>q.a+q.b)),bx=M+112,bw=CW-112-92;
-ORD.forEach(k=>{const q=K[k];tx(k,M,y+9,8.5);if(q){const wa=bw*q.a/mx,wb=bw*q.b/mx;if(q.a){fc(ROJO);pdf.rect(bx,y,wa,11,"F")}if(q.b){fc([90,160,230]);pdf.rect(bx+wa,y,wb,11,"F")}
+ORQ.forEach(k=>{const q=K[k];tx(k,M,y+9,8.5);if(q){const wa=bw*q.a/mx,wb=bw*q.b/mx;if(q.a){fc(ROJO);pdf.rect(bx,y,wa,11,"F")}if(q.b){fc([90,160,230]);pdf.rect(bx+wa,y,wb,11,"F")}
  tx((q.a+q.b)+" de "+q.y,bx+wa+wb+5,y+9,8.5,true)}else tx("sin números del método",bx,y+9,8,false,GR);y+=15.5});
 // Barras por día
 if(P.days.length>1){y+=26;tx("Aciertos por día",M,y,13,true);y+=20;const ch=62,n=P.days.length,cw=Math.min(24,CW/n),mxd=Math.max(1,...Object.values(DD).map(z=>z.a+z.b)),x0=M;
@@ -813,10 +824,10 @@ const cw3=CW/3,rh=21,corto=k=>k.replace("Anguila ","Ang. ").replace("Americanas 
  fila=(x,k,i,y0,esAm)=>{const cx=M+(i%3)*cw3,cy=y0+Math.floor(i/3)*rh,r=(x.rs.find(z=>z[0]===k)||[])[1],s=x.sg[k];tx(esAm?corto(k):k,cx+5,cy+14,7.8);
   if(!r){tx("sin resultado",cx+94,cy+14,7.5,false,GR);return}
   r.forEach((v,j)=>{if(/^\d{2}$/.test(v))bola(cx+102+j*24,cy+10.5,v,j,!!(s&&s.includes(v)),8)})};
-P.days.forEach(x=>{const ex=EXQ.filter(k=>x.rs.some(z=>z[0]===k)),bh=18+Math.ceil(ORD.length/3)*rh+8+(ex.length?16+Math.ceil(ex.length/3)*rh:0);
+P.days.forEach(x=>{const ex=EXQ.filter(k=>x.rs.some(z=>z[0]===k)),bh=18+Math.ceil(ORQ.length/3)*rh+8+(ex.length?16+Math.ceil(ex.length/3)*rh:0);
  if(y+bh>H-M-14){pdf.addPage();y=M+4}
  fc(CL);pdf.rect(M,y,CW,16,"F");tx(cap(fLarga(x.d)),M+6,y+11.5,9.5,true);tx(x.rs.length+" sorteos",W-M-6,y+11.5,8.5,false,GR,"right");
- ORD.forEach((k,i)=>fila(x,k,i,y+18,false));let yy=y+18+Math.ceil(ORD.length/3)*rh;
+ ORQ.forEach((k,i)=>fila(x,k,i,y+18,false));let yy=y+18+Math.ceil(ORQ.length/3)*rh;
  if(ex.length){tx("Anguila y Americanas",M+6,yy+11,8.5,true,GR);dc([200,196,186]);pdf.setLineWidth(.5);pdf.line(M+6+pdf.getTextWidth("Anguila y Americanas")+6,yy+8.5,W-M,yy+8.5);yy+=16;ex.forEach((k,i)=>fila(x,k,i,yy,true))}
  y+=bh});
 // Pie de cada página
@@ -825,7 +836,7 @@ const np=pdf.getNumberOfPages();for(let i=1;i<=np;i++){pdf.setPage(i);dc([200,19
 return {pdf,slug:P.slug}}
 async function qhlnInforme(o,btn){const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Generando…"}
 try{await lib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",()=>window.jspdf&&window.jspdf.jsPDF);
-const R=infArma(o);if(!R)alert("No hay resultados en ese periodo.");else{R.pdf.save("qhln-informe-"+R.slug+".pdf");QL(u=>{u.uso.pdf=(u.uso.pdf||0)+1})}}
+INFF=infFiltro();const R=infArma(o);if(!R)alert("No hay resultados en ese periodo"+(INFF.nom==="Todas"?".":" para el filtro «"+INFF.nom+"».")); else{R.pdf.save("qhln-informe-"+R.slug+(INFF.nom==="Todas"?"":"-"+INFF.nom.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-+$/,""))+".pdf");QL(u=>{u.uso.pdf=(u.uso.pdf||0)+1})}}
 catch(e){alert("No se pudo generar el PDF. Revisa tu conexión a internet e inténtalo de nuevo.")}
 if(btn){btn.disabled=false;btn.textContent=old}}
 window.qhlnInforme=qhlnInforme;
@@ -835,30 +846,30 @@ window.qhlnInforme=qhlnInforme;
 // 2da y 3ra pagan igual que en la Lista, pero no reinician la fila. Color: cada lotería tiene el suyo, claro→oscuro de la mañana al mediodía,
 // y otro para la tarde y la noche.
 const SIGLAS={"La Primera Día":"LP·D","La Suerte Día":"LS·D","Real Día":"RE·D","Loteka Día":"LK·D","Nacional Gana Más":"GM","La Suerte Tarde":"LS·T","La Primera Noche":"LP·N","Loteka Noche":"LK·N","Leidsa Quiniela":"LEI","Nacional Noche":"NA·N","Americanas Florida Tarde":"FL·T","Americanas New York Tarde":"NY·T","Americanas Florida Noche":"FL·N","Americanas New York Noche":"NY·N"};
-// Hora aproximada de cada sorteo (minutos desde las 00:00, hora de RD) solo para ordenarlos dentro del día
-const swMin=k=>SWH[k]!==undefined?SWH[k]:anH(k)||0,swSig=k=>SIGLAS[k]||(anH(k)!==null?"A"+k.match(/\d+/)[0]+(k.includes("AM")?"a":"p"):k.slice(0,3));
+// Hora de lunes a sábado (minutos desde las 00:00), solo para repartir los colores: así no cambian de un día a otro
+const swMin=k=>QHLNHoras.min(k,"2026-12-23"),swSig=k=>SIGLAS[k]||(anH(k)!==null?"A"+k.match(/\d+/)[0]+(k.includes("AM")?"a":"p"):k.slice(0,3));
 // Familia (lotería) y periodo (mañana/día o tarde/noche) de cada sorteo → tono y claridad
 const SWF_H=[["La Primera",0,330],["La Suerte",42,24],["Real",215,235],["Loteka",268,290],["Nacional",178,198],["Leidsa",315,300],["Anguila",205,100],["Americanas Florida",52,30],["Americanas New York",258,280]];
 const SWCOL=(()=>{const o={},g={};ORDX.forEach(k=>{const f=SWF_H.find(x=>k.startsWith(x[0]))||[k,0,0];
  const per=anH(k)!==null?(anH(k)<=720?0:1):(/Tarde|Noche|Quiniela/.test(k)?1:0);(g[f[0]+per]=g[f[0]+per]||[]).push(k);o[k]={h:f[1+per],per,f:f[0]}});
  Object.values(g).forEach(a=>{a.sort((x,y)=>swMin(x)-swMin(y));a.forEach((k,i)=>{const L=a.length>1?80-35*i/(a.length-1):62;o[k].L=Math.round(L);o[k].bg=`hsl(${o[k].h} 70% ${o[k].L}%)`;o[k].fg=L>=58?"#171717":"#fff"})});return o})();
-const SWORD=[...ORDX].sort((a,b)=>swMin(a)-swMin(b)||ORDX.indexOf(a)-ORDX.indexOf(b));
-const swQ=f=>SWORD.filter(k=>f==="todas"||(f==="ang"?k.startsWith("Anguila"):!k.startsWith("Anguila")));
+// Quinielas del filtro en el orden en que sortean ese día (los domingos cambia)
+const swQ=(f,d)=>QHLNHoras.orden(ORDX,d).filter(k=>f==="todas"||(f==="ang"?k.startsWith("Anguila"):!k.startsWith("Anguila")));
 function swSet(){SWF=$("sf").value;SWM=+$("swm").value||1;save();vSem()}
 function swT(key){if(SWJ[key])delete SWJ[key];else SWJ[key]=1;save();vSem()}
 function swGrid(S,sel,k,past,mo){const box=$("swg");if(!box)return;$("sf").value=SWF;
- const mul=SWM,qs=swQ(SWF),days=[...Array(7)].map((_,i)=>dAdd(S.inicio,i));let a=mo,pend=false,pj=0,pc=0,pp=0;const I={},DT={};
- days.forEach(d=>{const t=DT[d]={j:0,c:0,p:0};qs.forEach(q=>{const key=S.inicio+"|"+d+"|"+q;if(!SWJ[key])return;const r=d>HOY?null:RES(d,q),full=r&&r.length===3&&r.every(x=>/^\d{2}$/.test(x)),c=a*k;t.j++;
+ const mul=SWM,days=[...Array(7)].map((_,i)=>dAdd(S.inicio,i));let a=mo,pend=false,pj=0,pc=0,pp=0;const I={},DT={};
+ days.forEach(d=>{const t=DT[d]={j:0,c:0,p:0};swQ(SWF,d).forEach(q=>{const key=S.inicio+"|"+d+"|"+q;if(!SWJ[key])return;const r=d>HOY?null:RES(d,q),full=r&&r.length===3&&r.every(x=>/^\d{2}$/.test(x)),c=a*k;t.j++;
   if(pend){I[key]={st:"pen",amt:null};return}
   if(!full){I[key]={st:"pen",amt:a};pend=true;return}
   const hit=r.map(x=>sel.includes(x));const prem=a*hit.reduce((s,h,j)=>s+(h?(PG[q]||[60,8,4])[j]:0),0);
   I[key]={st:hit[0]?"gan":"per",amt:a,c:c,p:prem,r:r,hit:hit.map((h,j)=>h?(j+1)+"º":"").filter(Boolean).join(" ")};t.c+=c;t.p+=prem;a=hit[0]?mo:a*mul});pj+=t.j;pc+=t.c;pp+=t.p});
  const R2=n=>R(n),fd=d=>{const t=du2(d);return cap(DSEM[t.getUTCDay()])+" "+t.getUTCDate()};
- const cols=days.map(d=>{const t=DT[d],fut=d>HOY;return `<div class="swc${d===HOY?" hoyc":""}"><h3>${fd(d)}${d===HOY?' <span class="chip">hoy</span>':""}</h3><div class="swb">${qs.map(q=>{const key=S.inicio+"|"+d+"|"+q,j=!!SWJ[key],i=I[key],c=SWCOL[q],r1=fut?null:RES(d,q),h1=!!(r1&&/^\d{2}$/.test(r1[0])&&sel.includes(r1[0]));
+ const cols=days.map(d=>{const t=DT[d],fut=d>HOY;return `<div class="swc${d===HOY?" hoyc":""}"><h3>${fd(d)}${d===HOY?' <span class="chip">hoy</span>':""}</h3><div class="swb">${swQ(SWF,d).map(q=>{const key=S.inicio+"|"+d+"|"+q,j=!!SWJ[key],i=I[key],c=SWCOL[q],r1=fut?null:RES(d,q),h1=!!(r1&&/^\d{2}$/.test(r1[0])&&sel.includes(r1[0]));
    const cl=(!j?"pas":i.st==="gan"?"jug gan":i.st==="per"?"jug per":"jug")+(h1?" hit1":""),lab=`${q}, ${fLarga(d)}${h1?" (la 1ra fue uno de tus números)":""}: ${j?"jugué"+(i.amt!==null?" a "+R(i.amt)+" por número":"")+(i.st==="gan"?", acerté en 1ra":i.st==="per"?(i.hit?", salió "+i.hit+" pero no 1ra":", sin acierto"):", resultado pendiente"):"dejé pasar"}`;
    return `<button type="button" class="swk ${cl}" style="background:${c.bg};color:${c.fg}" ${fut?"disabled ":""}aria-pressed="${j}" aria-label="${lab}" title="${lab}" onclick="swT('${key}')">${swSig(q)}${j&&i.amt!==null?`<small>${R(i.amt).replace("RD$","")}</small>`:""}${j&&i.hit?`<small>${i.hit}</small>`:""}</button>`}).join("")}</div>
   <div class="swf">${t.j?`<b>${t.j}</b> jugada${t.j==1?"":"s"}<br>Costo ${R2(t.c)}<br>Premio ${R2(t.p)}<br><b>${R2(t.p-t.c)}</b>`:"Sin jugadas"}</div>${t.j?`<button type="button" class="swo" aria-expanded="${!!SWO[d]}" onclick="swO('${d}')">${SWO[d]?"&gt;&gt;":"&lt;&lt;"} Tabla del día</button>`:""}</div>`}).join("");
- let tabs="";days.forEach(d=>{if(!SWO[d]||!DT[d].j)return;let ac=0;const fil=qs.filter(q=>I[S.inicio+"|"+d+"|"+q]).map(q=>{const i=I[S.inicio+"|"+d+"|"+q],ok=i.c!==undefined;if(ok)ac+=i.c;
+ let tabs="";days.forEach(d=>{if(!SWO[d]||!DT[d].j)return;let ac=0;const fil=swQ(SWF,d).filter(q=>I[S.inicio+"|"+d+"|"+q]).map(q=>{const i=I[S.inicio+"|"+d+"|"+q],ok=i.c!==undefined;if(ok)ac+=i.c;
   return `<tr><td>${q}</td><td>${ok?i.r.join(" · "):'<span class="mu">pendiente</span>'}</td><td>${i.amt!==null?R(i.amt):"—"}</td><td>${ok?R(i.c):"—"}</td><td>${ok?R(ac):"—"}</td><td>${ok?R(i.p):"—"}</td><td>${ok?R(i.p-i.c):"—"}</td></tr>`}).join("");
   tabs+=`<div class="swt"><h3>${fd(d)} · ${fLarga(d)}</h3><table><tr><th>Quiniela</th><th>Resultado 1.ª 2.ª 3.ª</th><th>Monto por número</th><th>Costo</th><th>Acumulado</th><th>Premio</th><th>Balance</th></tr>${fil}</table></div>`});
  const nx=pend?"esperando el resultado de la última jugada":R(a),legend=`<div class="swl"><span><i style="background:#eee;border-style:dashed;opacity:.5"></i>Dejé pasar</span><span><i style="background:#eee"></i>Jugué</span><span><i style="background:#eee;box-shadow:0 0 0 2px #1fa24a"></i>Salió en 1ra (vuelve al monto inicial)</span><span><i style="background:#eee;box-shadow:0 0 0 2px #555"></i>No salió en 1ra (sube)</span><span><i style="background:#eee;outline:3px solid #e60000;outline-offset:-1px"></i>La 1ra del día fue uno de tus números</span></div>`;

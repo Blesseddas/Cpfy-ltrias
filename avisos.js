@@ -6,8 +6,8 @@ const QHLN_AVISOS_URL = "";
 // IndexedDB, en este mismo teléfono, para que sw.js arme el texto de cada aviso.
 var QHLNAvisos = (function () {
   const K = "qhln:avisos";
-  // Los 29 sorteos: nombre, hora del sorteo y hora del domingo si cambia (las mismas de SCH en dashboard.html)
-  const SCH = [["Anguila 8 AM", "08:00", ""], ["Anguila 9 AM", "09:00", ""], ["Anguila 10 AM Mañanero", "10:00", ""], ["Anguila 11 AM", "11:00", ""], ["La Primera Día", "12:00", ""], ["Anguila 12 PM", "12:00", ""], ["La Suerte Día", "12:30", ""], ["Real Día", "12:55", ""], ["Anguila 1 PM", "13:00", ""], ["Loteka Día", "13:30", ""], ["Anguila 2 PM", "14:00", ""], ["Nacional Gana Más", "14:30", ""], ["Americanas Florida Tarde", "14:30", ""], ["Anguila 3 PM", "15:00", ""], ["Americanas New York Tarde", "15:30", ""], ["Anguila 4 PM", "16:00", ""], ["Anguila 5 PM", "17:00", ""], ["La Suerte Tarde", "18:00", ""], ["Anguila 6 PM", "18:00", ""], ["La Primera Noche", "19:00", ""], ["Anguila 7 PM", "19:00", ""], ["Loteka Noche", "19:55", ""], ["Anguila 8 PM", "20:00", ""], ["Nacional Noche", "21:00", "17:55"], ["Leidsa Quiniela", "20:55", "15:55"], ["Anguila 9 PM", "21:00", ""], ["Anguila 10 PM", "22:00", ""], ["Americanas Florida Noche", "22:30", ""], ["Americanas New York Noche", "23:30", ""]];
+  // Los 29 sorteos y sus horas: horas.js (se carga antes que este archivo)
+  const HR = QHLNHoras, SCH = HR.SCH;
   const ORD = SCH.map(r => r[0]);
   const M = {
     pronto: "Pronto podrás recibir avisos en este teléfono, aunque QHLN esté cerrada: los resultados al salir cada quiniela, si acertaste con tus jugadas, un recordatorio antes del cierre de los sorteos que elijas y tu lista del día. Todavía no están disponibles.",
@@ -56,8 +56,10 @@ var QHLNAvisos = (function () {
   // Horario de cada quiniela con los ajustes del dashboard (o.hor). Igual que su cuenta regresiva: el ajuste vale todos los días
   function horas(o) {
     const hor = (o || jl("qhln:v1") || {}).hor || {}, h = {}, d = {};
-    SCH.forEach(r => { const u = okH(hor[r[0]]) ? hor[r[0]] : ""; h[r[0]] = u || r[1]; d[r[0]] = u || r[2] || r[1]; });
-    return { h, d };
+    const c = {}, dia = n => new Date(Date.now() - 4 * 36e5 + n * 864e5), f = x => x.toISOString().slice(0, 10), s = dia(0).getUTCDay();
+    const sem = f(dia(s === 0 ? 1 : 0)), dom = f(dia((7 - s) % 7)); // el próximo día de lunes a sábado y el próximo domingo, contando hoy
+    SCH.forEach(r => { const u = okH(hor[r[0]]) ? hor[r[0]] : ""; if (u) c[r[0]] = u; h[r[0]] = u || HR.hora(r[0], sem); d[r[0]] = u || HR.hora(r[0], dom); });
+    return { h, d, c };
   }
   // Lo único que va al servidor: qué avisos pidió y, para "Antes del cierre", sus quinielas, minutos y horas
   function envio(p, hr) {
@@ -68,7 +70,7 @@ var QHLNAvisos = (function () {
   function estado() {
     const o = jl("qhln:v1") || {}, c = jl("capafy:v2") || {}, led = {}, hr = horas(o), n = Math.round(+c.n);
     [hoyRD(), hoyRD(1)].forEach(d => { if (o.led && o.led[d]) led[d] = o.led[d]; });
-    return { prefs: envio(prefs(o), hr), led, lista: { l: typeof c.l === "string" && c.l ? c.l : "um", n: c.n === undefined ? 25 : n >= 1 ? Math.min(100, n) : 1 }, horas: hr.h, horasDom: hr.d, url: url() };
+    return { prefs: envio(prefs(o), hr), led, lista: { l: typeof c.l === "string" && c.l ? c.l : "um", n: c.n === undefined ? 25 : n >= 1 ? Math.min(100, n) : 1 }, hor: hr.c, horas: hr.h, horasDom: hr.d, url: url() };
   }
 
   // IndexedDB "qhln-avisos" (la misma base que lee sw.js)

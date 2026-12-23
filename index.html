@@ -364,6 +364,7 @@ document.documentElement.classList.add("js");
 })();
 </script>
 
+<script src="horas.js"></script>
 <script src="vivo.js"></script>
 <script>
 // Resultados de hoy: EnLotería (robot) y loteriadela1.com en vivo (vivo.js), cada 2 minutos mientras la página está a la vista
@@ -372,7 +373,7 @@ var ORD=["Anguila 8 AM", "Anguila 9 AM", "Anguila 10 AM Mañanero", "Anguila 11 
 function pintar(){(window.QHLNVivo?QHLNVivo.cargar():fetch("hoy.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null})).then(function(j){if(!j||!j.r||!j.fecha){if($("hoyres").hidden){$("hoyd").textContent="No se pudieron cargar los resultados";$("hoyf").textContent="Revisa tu conexión. Se intenta de nuevo cada 2 minutos.";$("hoyres").hidden=false}return}
  var pre=j.pre||[];
  var hoy=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())===j.fecha,f=j.fecha.split("-");
- var items=ORD.filter(function(k){return j.r[k]||hoy});if(!items.length)return;
+ var items=QHLNHoras.orden(ORD.filter(function(k){return j.r[k]||hoy}),j.fecha);if(!items.length)return;
  $("t-hoy").textContent=hoy?"Resultados de hoy":"Últimos resultados";
  $("hoyd").textContent=new Date(+f[0],f[1]-1,+f[2],12).toLocaleDateString("es-DO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  $("hoyf").textContent="Fuente: "+(j.fuente||"EnLotería")+(j.actualizado?", actualizado a las "+j.actualizado+" (hora RD)":"")+"."+(pre.length?" «Preliminar»: falta que EnLotería lo confirme.":"")+" Confirma siempre en tu banca.";

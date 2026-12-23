@@ -28,7 +28,7 @@ Si la animación de la máquina no carga, se muestra la imagen maquina.webp. Con
 Dashboard: en la Lista de números comunes (y en palé/tripleta) toca "Registrar este día en mi dashboard". Solo los días registrados cuentan.
 Los datos quedan en el navegador (clave qhln:v1), no en el servidor. Sin datos, el dashboard muestra un ejemplo marcado como tal.
 
-Cuenta regresiva (dashboard): horarios por defecto en la lista SCH de dashboard.html; cada persona puede corregirlos en "Ajustar horarios" (se guardan en su navegador). Domingos: Leidsa 3:55 p. m. y Nacional Noche 5:55 p. m.
+Cuenta regresiva (dashboard): horarios por defecto en horas.js (los usan todas las páginas); cada persona puede corregirlos en "Ajustar horarios" (se guardan en su navegador). Domingos: Leidsa 3:55 p. m., Nacional Noche 6:00 p. m. y La Suerte Tarde 9:00 p. m. Nueva York y Florida cambian solas con el horario de verano de Estados Unidos.
 
 Historial: dashboard.html#historial (botón "Historial" del menú). Lista cada jugada registrada con números jugados, resultado, monto, gasto, premio, neto y estado; con filtros y "Mostrar más". Las jugadas registradas antes de esta versión no guardan números ni resultado.
 
