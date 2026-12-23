@@ -768,7 +768,12 @@ document.addEventListener("pointerdown",e=>{if(!$("calw").contains(e.target))cal
 // El informe sigue el filtro de «Quinielas» que se ve en la pantalla (Lista, Plan, Palé…; en el Top 10, «Quinielas del tablero»)
 let INFF={ks:new Set(),nom:"Todas",n:0};
 function infFiltro(){const t=MODE==="t"?sel2.value:"";let ks,nom;if(t==="__sem__"){const f=SWF;ks=swQ(f);nom=f==="ang"?"Solo Anguila":f==="sin"?"Sin Anguila":"Todas"}else if(MODE==="t"){ks=QKS();nom=QN[QV()]||"Todas"}else{ks=ORDX.slice();nom="Todas"}
- if(ks.length>=ORDX.length)nom="Todas";return{ks:new Set(ks),nom,n:ks.length}}
+ if(ks.length>=ORDX.length)nom="Todas";
+ let modo="metodo",lnom="";if(t==="__comun__"&&MODE==="t"){modo="lista";const o=$("ls").selectedOptions[0],v=$("ls").value;lnom=(o?o.textContent:"Lista")+(v==="ay"||v==="ay3"?"":" · "+(+$("ln").value||1)+" números por día")}else if(t==="__sem__"&&MODE==="t")modo="sem";
+ return{ks:new Set(ks),nom,n:ks.length,modo,lnom}}
+// Los números que se juegan cada día: igual que la pantalla (Lista: la lista elegida; Top 10: tus 10 de esa semana; lo demás: los 5 del método de cada quiniela)
+function semNums(d){const W=semanas().find(w=>w.inicio<=d&&d<=w.fin);if(!W)return null;const c=W===D.sem?SS:SSP[W.inicio];return W.numeros.filter(n=>!c||c.includes(n))}
+function SGX(d,k){if(INFF.modo==="lista"){try{const l=selFor(d);if(l&&l.length)return l}catch(e){}return null}if(INFF.modo==="sem"){try{return semNums(d)}catch(e){return null}}return SG(d,k)}
 const infFin=m=>m+"-"+pad(new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate());
 function infPeriodo(o){let a,b,tit,slug;
 if(o.tipo==="dia"){a=b=o.fecha||DATE();tit=cap(fLarga(a));slug=a}
@@ -791,24 +796,26 @@ function donut(cx,cy,R,f,col){fc([232,229,220]);pdf.circle(cx,cy,R,"F");
   fc(col);pdf.lines(p.slice(1).map((q,i)=>[q[0]-p[i][0],q[1]-p[i][1]]),p[0][0],p[0][1],[1,1],"F",true)}
  fc([255,255,255]);pdf.circle(cx,cy,R*.62,"F")}
 // Cuentas: Y jugadas posibles; en cada posición cuántas veces salió uno de los 5 del método
+const NM=INFF.modo==="lista"?"los números de la lista elegida":INFF.modo==="sem"?"los números elegidos del Top 10":"los 5 números del método";
 const Y={n:0,h:[0,0,0]},K={},DD={},nSort=P.days.reduce((a,x)=>a+x.rs.length,0);
-P.days.forEach(x=>{x.sg={};x.rs.forEach(([k,r])=>{const s=SG(x.d,k);x.sg[k]=s;if(!s)return;const f=[0,1,2].map(j=>s.includes(r[j]));
+P.days.forEach(x=>{x.sg={};x.rs.forEach(([k,r])=>{const s=SGX(x.d,k);x.sg[k]=s;if(!s)return;Y.ln=(Y.ln||0)+s.length;const f=[0,1,2].map(j=>s.includes(r[j]));
  Y.n++;f.forEach((v,j)=>{if(v)Y.h[j]++});const a=f[0]?1:0,b=!f[0]&&(f[1]||f[2])?1:0,q=K[k]||(K[k]={y:0,a:0,b:0}),z=DD[x.d]||(DD[x.d]={a:0,b:0});q.y++;q.a+=a;q.b+=b;z.a+=a;z.b+=b})});
 // Números del método que no se guardaron antes del sorteo sino que se reconstruyeron después (D.hist.rg = desde qué día se guardan)
 let nRec=0;P.days.forEach(x=>x.rs.forEach(([k])=>{const g=HIS&&HIS.rg&&k in HQ?HIS.rg[HQ[k]]:null;if(x.sg[k]&&g!==null&&(!g||x.d<g))nRec++}));
-const RECO=nRec?(nRec===Y.n?"Los":"Parte de los")+" números del método se "+(nRec===Y.n?"reconstruyeron":"reconstruyó")+" después, usando solo sorteos anteriores a cada día.":"";
+const RECO=nRec?(nRec===Y.n?"Los":"Parte de los")+(INFF.modo==="metodo"?" números del método":" números de la lista")+" se "+(nRec===Y.n?"reconstruyeron":"reconstruyó")+" después, usando solo sorteos anteriores a cada día.":"";
 // Página 1: encabezado y gráficas
 fc(NEG);pdf.rect(0,0,W,74,"F");tx("QHLN · Que Hablen los Números",M,34,19,true,AM);tx("Informe: "+P.tit+FNOM,M,56,11.5,false,[255,255,255]);
 const hoyF=HOY.slice(8)+"/"+HOY.slice(5,7)+"/"+HOY.slice(0,4);
 if(RECO)tx(RECO,M,101,7.5,false,GR);
 tx(P.days.length+(P.days.length==1?" día":" días")+" con resultados · "+nSort+" sorteos · generado el "+hoyF,M,RECO?90:94,9,false,GR);
-tx("¿Cuántas veces salieron los números del método?",M,122,13,true);
-tx("Jugada posible = una quiniela de un día jugando sus 5 números del método. Al azar se esperan unas 5 de cada 100 en cada posición.",M,137,8.2,false,GR);
+tx("¿Cuántas veces salieron "+(INFF.modo==="metodo"?"los números del método":"los números jugados")+"?",M,122,13,true);
+if(INFF.modo==="lista")tx("Lista usada: «"+INFF.lnom+"». Los mismos números en todas las quinielas de cada día.",M,110,7.8,true,GR);else if(INFF.modo==="sem")tx("Números usados: los del Top 10 de la semana que tenías elegidos, en cada quiniela.",M,110,7.8,true,GR);
+tx("Jugada posible = una quiniela de un día jugando "+NM+". Al azar se esperan unas "+Math.round(Y.n?Y.ln/Y.n:5)+" de cada 100 en cada posición.",M,137,8.2,false,GR);
 const cols=[["1ra",ROJO],["2da",AZUL],["3ra",AZUL]],gw=CW/3;
 cols.forEach(([t,c],j)=>{const cx=M+gw*(j+.5),cy=205,f=Y.n?Y.h[j]/Y.n:0;
  donut(cx,cy,44,f,j?[90,160,230]:c);tx(Y.n?Math.round(f*100)+" %":"—",cx,cy+5,15,true,NEG,"center");
  bola(cx-30,cy+66,t,j,false,11);tx("Salieron en "+t,cx-14,cy+70,10,true);
- tx(Y.n?Y.h[j]+" de "+Y.n+" jugadas posibles":"Sin números del método",cx,cy+86,9,false,GR,"center")});
+ tx(Y.n?Y.h[j]+" de "+Y.n+" jugadas posibles":"Sin números para ese periodo",cx,cy+86,9,false,GR,"center")});
 // Barras por quiniela
 let y=325;tx("Por quiniela",M,y,13,true);bola(M+86,y-3.5,"1",0,false,5.5);tx("1ra",M+95,y,8,false,GR);bola(M+122,y-3.5,"2",1,false,5.5);tx("2da o 3ra",M+131,y,8,false,GR);y+=14;
 const mx=Math.max(1,...Object.values(K).map(q=>q.a+q.b)),bx=M+112,bw=CW-112-92;
@@ -823,23 +830,23 @@ if(P.days.length>1){y+=26;tx("Aciertos por día",M,y,13,true);y+=20;const ch=62,
 // Calendario del mes (solo informes de un mes): página horizontal 16:9. Cada día lista los números del método que salieron en 1ra, con su hora.
 if(o.tipo==="mes"||o.tipo==="mesant"){const [cy,cmo]=[+P.slug.slice(0,4),+P.slug.slice(5,7)],PW=842,PH=473.6,cm=24,gx=cm,gw=(PW-2*cm)/7,ndm=new Date(Date.UTC(cy,cmo,0)).getUTCDate(),pr=(dow(P.slug+"-01")+6)%7,sem=Math.ceil((pr+ndm)/7),gy=58,rh=(PH-gy-34)/sem;
  pdf.addPage([PW,PH],"landscape");fc(NEG);pdf.rect(0,0,PW,36,"F");tx("QHLN · Calendario de "+MESL[cmo-1]+" de "+cy+FNOM,cm,23,13,true,AM);
- fc(AZUL);pdf.circle(PW-cm-262,19,5,"F");tx("1",PW-cm-262,21,6,true,AZT,"center");tx("= salió en 1ra y era uno de los 5 números del método (con su hora)",PW-cm-254,22,7.5,false,[255,255,255]);
+ fc(AZUL);pdf.circle(PW-cm-262,19,5,"F");tx("1",PW-cm-262,21,6,true,AZT,"center");tx("= salió en 1ra y estaba entre "+NM+" (con su hora)",PW-cm-254,22,7.5,false,[255,255,255]);
  if(RECO)tx(RECO,PW-cm,31,5.8,false,[200,196,186],"right");
  ["LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO","DOMINGO"].forEach((t,i)=>{fc([230,226,214]);pdf.rect(gx+i*gw,42,gw,14,"F");tx(t,gx+i*gw+gw/2,52,7.5,true,NEG,"center")});
- const hf=t=>{if(!t)return "";const h=+t.slice(0,2);return (h%12||12)+":"+t.slice(3,5)+" "+(h<12?"AM":"PM")},byD={};
+ const hf=(t,c3)=>{if(!t)return "";const h=+t.slice(0,2);return (h%12||12)+":"+t.slice(3,5)+(c3?(h<12?"a":"p"):" "+(h<12?"AM":"PM"))},byD={};
  P.days.forEach(x=>{const e=[];x.rs.forEach(([k,r])=>{const sg=x.sg[k];if(sg&&sg.includes(r[0]))e.push({n:r[0],t:(window.QHLNHoras?QHLNHoras.hora(k,x.d):"")||""})});e.sort((a,b)=>a.t.localeCompare(b.t));byD[x.d]={e,sn:Object.values(x.sg).filter(Boolean).length}});
  for(let i=1;i<=ndm;i++){const d=P.slug+"-"+pad(i),c=pr+i-1,cx=gx+(c%7)*gw,cy2=gy+Math.floor(c/7)*rh,z=byD[d];
   fc(z?[255,255,255]:[243,241,234]);dc([200,196,186]);pdf.setLineWidth(.6);pdf.rect(cx,cy2,gw,rh,"FD");
   if(d===HOY){dc(AM);pdf.setLineWidth(2);pdf.rect(cx+1,cy2+1,gw-2,rh-2,"S")}
   tx(i,cx+4,cy2+11,9,true,GR);if(!z)continue;if(!z.sn){tx("sin números del método",cx+gw/2,cy2+rh/2+3,6.8,false,GR,"center");continue}
-  const n=z.e.length,rws=Math.max(1,Math.floor((rh-34)/9.5)),cap2=rws*2,sh=n>cap2?cap2-1:n;
-  for(let j=0;j<sh;j++){const col=Math.floor(j/rws),ry=j%rws,ex=cx+5+col*(gw/2-1),ey=cy2+27+ry*9.5;fc(AZUL);pdf.circle(ex+5.5,ey-2.3,5.1,"F");tx(z.e[j].n,ex+5.5,ey-.2,6.2,true,AZT,"center");tx(hf(z.e[j].t),ex+13,ey,6.5,false,AZT)}
-  if(n>sh){const j=sh,col=Math.floor(j/rws),ry=j%rws;tx("+"+(n-sh)+" más",cx+5+col*(gw/2-1),cy2+27+ry*9.5,6.5,true,GR)}
+  const n=z.e.length,rws=Math.max(1,Math.floor((rh-30)/8.6)),ncol=n>rws*2?3:2,cap2=rws*ncol,sh=n>cap2?cap2-1:n,cwd=(gw-8)/ncol,fz=ncol===3?5.6:6.5;
+  for(let j=0;j<sh;j++){const col=Math.floor(j/rws),ry=j%rws,ex=cx+5+col*cwd,ey=cy2+22+ry*8.6;fc(AZUL);pdf.circle(ex+4.8,ey-2.1,4.6,"F");tx(z.e[j].n,ex+4.8,ey-.2,5.6,true,AZT,"center");tx(hf(z.e[j].t,ncol===3),ex+11.5,ey,fz,false,AZT)}
+  if(n>sh){const j=sh,col=Math.floor(j/rws),ry=j%rws;tx("+"+(n-sh)+" más",cx+5+col*cwd,cy2+22+ry*8.6,fz,true,GR)}
   tx(n+" en 1ra"+(d===HOY?" · hoy":""),cx+gw-4,cy2+rh-5,7.5,true,n?AZT:GR,"right")}}
 // Resultados día por día
 pdf.addPage([W,H],"portrait");y=M+8;tx("Resultados día por día",M,y,13,true);y+=16;
 bola(M+8,y-3,"1",0,false,6);tx("1ra (negrita)",M+18,y,8.5,true);bola(M+98,y-3,"2",1,false,6);tx("2da y 3ra",M+108,y,8.5);
-bola(M+170,y-3,"7",1,true,6);tx("con aro: era uno de los 5 números del método",M+184,y,8.5);y+=14;
+bola(M+170,y-3,"7",1,true,6);tx("con aro: estaba entre "+NM,M+184,y,8.5);y+=14;
 const cw3=CW/3,rh=21,corto=k=>k.replace("Anguila ","Ang. ").replace("Americanas ","").replace("Mañanero","Mañan."),
  fila=(x,k,i,y0,esAm)=>{const cx=M+(i%3)*cw3,cy=y0+Math.floor(i/3)*rh,r=(x.rs.find(z=>z[0]===k)||[])[1],s=x.sg[k];tx(esAm?corto(k):k,cx+5,cy+14,7.8);
   if(!r){tx("sin resultado",cx+94,cy+14,7.5,false,GR);return}
