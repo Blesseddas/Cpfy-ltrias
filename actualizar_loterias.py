@@ -356,6 +356,24 @@ def sincronizar_portada(D):
     print("Portada sincronizada:", vals)
 
 
+def alarmas(base, hoy):
+    """Fallos que la fecha más reciente no deja ver: una quiniela parada, una fuente caída o muchas contradicciones.
+    base: datos/quinielas.csv. Devuelve la lista de avisos (vacía si todo está bien)."""
+    b = base[base.Sorteo.isin(SORTEOS)]; con = b[b.Primero != ""]; out = []
+    dia = lambda n: (hoy - dt.timedelta(days=n)).isoformat()
+    ult = con.groupby("Sorteo").Fecha.max()
+    for s in ORD_29:
+        if ult.get(s, "") < dia(3):
+            out.append(f"{s}: sin resultados nuevos desde {ult.get(s, 'nunca')}")
+    rec = con[(con.Fecha >= dia(4)) & (con.Fecha < hoy.isoformat())]
+    for f in ("EnLotería", "Lotería de la 1"):
+        if not rec["Nombres de fuentes"].str.contains(f, regex=False).any():
+            out.append(f"La fuente {f} no ha traído nada en los últimos 4 días")
+    n = int(((b.Estado == "Discrepancia") & (b.Fecha >= dia(7))).sum())
+    if n >= 3:
+        out.append(f"{n} sorteos de los últimos 7 días tienen resultados distintos según la fuente")
+    return out
+
 if __name__ == "__main__":
     aplicar_correcciones()
     if "--solo-app" not in sys.argv:
@@ -368,3 +386,6 @@ if __name__ == "__main__":
     if atraso > 2:
         print(f"ALERTA: los datos llevan {atraso} días sin actualizarse (último: {ult}).")
         sys.exit(2)
+    avisos = alarmas(leer(BASE), (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=4)).date())
+    if avisos:   # los datos ya quedaron guardados: se marca en rojo solo para que GitHub avise por correo
+        print("ALERTA:\n- " + "\n- ".join(avisos)); sys.exit(2)

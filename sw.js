@@ -1,7 +1,7 @@
 // QHLN como app: siempre pide primero la versión nueva a internet y guarda una copia.
 // Sin señal, muestra la última copia guardada. Así nunca se ven resultados viejos teniendo conexión.
-const CACHE = "qhln-v4";
-const BASE = ["./", "index.html", "app.html", "dashboard.html", "terminos.html", "privacidad.html", "fuentes.css", "fuentes/geomini-var.woff2", "fuentes/bungee-400.woff2", "fuentes/anton-400.woff2", "favicon.svg", "icono-180.png", "icono-192.png", "icono-512.png", "maquina.webp", "bolas.webp"];
+const CACHE = "qhln-v5";
+const BASE = ["./", "index.html", "app.html", "dashboard.html", "terminos.html", "privacidad.html", "fuentes.css", "vivo.js", "avisos.js", "fuentes/geomini-var.woff2", "fuentes/bungee-400.woff2", "fuentes/anton-400.woff2", "favicon.svg", "icono-180.png", "icono-192.png", "icono-512.png", "maquina.webp", "bolas.webp"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();
@@ -81,8 +81,9 @@ self.QHLNAvisosSW = (() => {
     return Promise.all([w, v]).then(([W, V]) => juntar(W, V, d));
   }
   function juntar(W, V, d) {
-    const r = {};
-    [V, W].forEach(x => { if (x && x.fecha === d && x.r) Object.keys(x.r).forEach(k => { if (ORD.includes(k) && ok3(x.r[k])) r[k] = x.r[k].slice(0, 3); }); });
+    const r = {}, pre = {};
+    [V, W].forEach(x => { if (x && x.fecha === d && x.r) Object.keys(x.r).forEach(k => { if (ORD.includes(k) && ok3(x.r[k])) { r[k] = x.r[k].slice(0, 3); if ((x.pre || []).includes(k)) pre[k] = 1; else delete pre[k]; } }); });
+    Object.defineProperty(r, "pre", { value: pre }); // sorteos que EnLotería todavía no confirma
     return r;
   }
 
@@ -117,6 +118,7 @@ self.QHLNAvisosSW = (() => {
       let body;
       if (js.length) { const z = premio(js, r); body = z.p > 0 ? "Tu jugada: acierto en " + yLista(POS.filter((x, i) => z.h[i])) + ", ganas " + RD(z.p) + " (jugaste " + RD(z.c) + ")." : "Tu jugada: sin acierto (jugaste " + RD(z.c) + ")."; }
       else { const h = horaDe(E, q, n.dom); body = (h ? "Sorteo de las " + h + ". " : "") + "Confírmalo en tu banca."; }
+      if (R.pre && R.pre[q]) body += " Resultado preliminar.";
       out.push(nota(q + ": " + r.slice(0, 3).join(" · "), body, k, "app.html#lista"));
     });
     const C = P.cierre || {}, min = Math.round(+C.minutos);

@@ -23,9 +23,18 @@ def main(a):
     except Exception as e:
         print("AVISO:", e); return 1
     r = {s: [p, sg, t] for (_, s, p, sg, t) in filas}
+    if not r and not a:
+        # De madrugada el día nuevo está vacío: se termina de completar el anterior (Leidsa, Nacional Noche, Nueva York...)
+        fecha = (ahora.date() - dt.timedelta(days=1)).isoformat()
+        try:
+            r = {s: [p, sg, t] for (f, s, p, sg, t) in E.parsear(E.descargar(fecha)) if f == fecha}
+        except Exception as e:
+            print("AVISO:", e); return 1
     if not r:
         print("Aún no hay resultados de", fecha); return 0
     ant = json.load(open("hoy.json", encoding="utf-8")) if os.path.exists("hoy.json") else {}
+    if ant.get("fecha") == fecha:
+        r = {**ant.get("r", {}), **r}   # si la página viene incompleta, no se pierde lo que ya estaba
     if ant.get("fecha") == fecha and ant.get("r") == r:
         print("Sin cambios"); return 0
     json.dump({"fecha": fecha, "actualizado": ahora.strftime("%H:%M"), "fuente": "EnLotería", "r": r},

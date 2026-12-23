@@ -1,7 +1,7 @@
 name: Resultados de hoy (cada 30 minutos)
 on:
   schedule:
-    - cron: "*/30 12-23,0-3 * * *"
+    - cron: "13,43 12-23,0-5 * * *"    # de 8:13 am a 1:43 am, hora de Santo Domingo
   workflow_dispatch:
 permissions:
   contents: write

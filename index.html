@@ -366,17 +366,18 @@ document.documentElement.classList.add("js");
 
 <script src="vivo.js"></script>
 <script>
-// Resultados de hoy: hoy.json del robot, de EnLotería (vivo.js), cada 2 minutos mientras la página está a la vista
+// Resultados de hoy: EnLotería (robot) y loteriadela1.com en vivo (vivo.js), cada 2 minutos mientras la página está a la vista
 (function(){
 var ORD=["Anguila 8 AM", "Anguila 9 AM", "Anguila 10 AM Mañanero", "Anguila 11 AM", "La Primera Día", "Anguila 12 PM", "La Suerte Día", "Real Día", "Anguila 1 PM", "Loteka Día", "Anguila 2 PM", "Nacional Gana Más", "Americanas Florida Tarde", "Anguila 3 PM", "Americanas New York Tarde", "Anguila 4 PM", "Anguila 5 PM", "La Suerte Tarde", "Anguila 6 PM", "La Primera Noche", "Anguila 7 PM", "Loteka Noche", "Anguila 8 PM", "Nacional Noche", "Leidsa Quiniela", "Anguila 9 PM", "Anguila 10 PM", "Americanas Florida Noche", "Americanas New York Noche"],$=function(i){return document.getElementById(i)};
-function pintar(){(window.QHLNVivo?QHLNVivo.cargar():fetch("hoy.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null})).then(function(j){if(!j||!j.r||!j.fecha)return;
+function pintar(){(window.QHLNVivo?QHLNVivo.cargar():fetch("hoy.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null})).then(function(j){if(!j||!j.r||!j.fecha){if($("hoyres").hidden){$("hoyd").textContent="No se pudieron cargar los resultados";$("hoyf").textContent="Revisa tu conexión. Se intenta de nuevo cada 2 minutos.";$("hoyres").hidden=false}return}
+ var pre=j.pre||[];
  var hoy=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())===j.fecha,f=j.fecha.split("-");
  var items=ORD.filter(function(k){return j.r[k]||hoy});if(!items.length)return;
  $("t-hoy").textContent=hoy?"Resultados de hoy":"Últimos resultados";
  $("hoyd").textContent=new Date(+f[0],f[1]-1,+f[2],12).toLocaleDateString("es-DO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- $("hoyf").textContent="Fuente: "+(j.fuente||"EnLotería")+(j.actualizado?", actualizado a las "+j.actualizado+" (hora RD)":"")+". Confirma siempre en tu banca.";
+ $("hoyf").textContent="Fuente: "+(j.fuente||"EnLotería")+(j.actualizado?", actualizado a las "+j.actualizado+" (hora RD)":"")+"."+(pre.length?" «Preliminar»: falta que EnLotería lo confirme.":"")+" Confirma siempre en tu banca.";
  $("hoyl").classList.toggle("c5",items.length>8);
- $("hoyl").innerHTML=items.map(function(k){var r=j.r[k];return '<li><b>'+k+'</b>'+(r?'<span class="bs" aria-label="'+r.join(", ")+'">'+r.map(function(x){return '<span>'+x+'</span>'}).join("")+'</span>':'<span class="pend">Todavía no ha salido</span>')+'</li>'}).join("");
+ $("hoyl").innerHTML=items.map(function(k){var r=j.r[k];return '<li><b>'+k+'</b>'+(r?'<span class="bs" aria-label="'+r.join(", ")+'">'+r.map(function(x){return '<span>'+x+'</span>'}).join("")+'</span>'+(pre.indexOf(k)>=0?'<span class="pend">Preliminar</span>':''):'<span class="pend">Todavía no ha salido</span>')+'</li>'}).join("");
  $("hoyres").hidden=false}).catch(function(){})}
 pintar();setInterval(function(){if(!document.hidden)pintar()},120000);
 })();
