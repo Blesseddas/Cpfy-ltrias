@@ -15,7 +15,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python resultados_hoy.py
+      - name: Verificar los resultados del día
+        id: resultados
+        run: |
+          estado=0
+          python resultados_hoy.py || estado=$?
+          if [[ "$estado" != 0 && "$estado" != 2 ]]; then exit "$estado"; fi
+          echo "estado=$estado" >> "$GITHUB_OUTPUT"
       - name: Guardar si hay cambios
         run: |
           git config user.name "capafy-bot"
@@ -23,4 +29,15 @@ jobs:
           git add hoy.json
           git diff --cached --quiet && exit 0
           git commit -m "Resultados de hoy"
-          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
+          for i in 1 2 3; do
+            git pull --rebase origin main
+            if git push; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::No se pudo publicar tras tres intentos"
+          exit 1
+      - name: Señalar discrepancias en vivo
+        if: steps.resultados.outputs.estado == '2'
+        run: |
+          echo "::error::Se conservaron los premios anteriores en los sorteos con discrepancias"
+          exit 1
