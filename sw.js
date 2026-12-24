@@ -1,26 +1,56 @@
-// QHLN como app: siempre pide primero la versión nueva a internet y guarda una copia.
-// Sin señal, muestra la última copia guardada. Así nunca se ven resultados viejos teniendo conexión.
-const CACHE = "qhln-v6";
-const BASE = ["./", "index.html", "app.html", "dashboard.html", "terminos.html", "privacidad.html", "fuentes.css", "horas.js", "vivo.js", "avisos.js", "fuentes/geomini-var.woff2", "fuentes/bungee-400.woff2", "fuentes/anton-400.woff2", "favicon.svg", "icono-180.png", "icono-192.png", "icono-512.png", "maquina.webp", "bolas.webp"];
-
-self.addEventListener("install", e => {
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {}));
-});
-
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-
+// La caché sólo contiene los archivos de esta instalación. Los parámetros
+// de tiempo de la actualización no deben crear copias ilimitadas.
+const PREFIX = "qhln:" + self.registration.scope + ":";
+const CACHE = PREFIX + "8";
+const BASE = ["pie.js","pie.css","cuadre.js","resumen.js","cuadre.css","horarios.js","horarios.css","informes.js","vendor/jspdf.umd.min.js","corte-local.js",
+  "./","index.html","app.html","dashboard.html","terminos.html","privacidad.html",
+  "fuentes.css","qhln.css","interior.css","portada.css","portada.js","consulta.js","horas.js","vivo.js","avisos.js",
+  "fuentes/geomini-var.woff2","fuentes/bungee-400.woff2","fuentes/anton-400.woff2",
+  "favicon.svg","icono-180.png","icono-192.png","icono-512.png","maquina.webp","bolas.webp","manifest.webmanifest"];
+const DATOS = ["hoy.json","recientes.json","lista.json"];
+const archivos = new Set([...BASE,...DATOS].map(s => new URL(s,self.registration.scope).href));
+self.addEventListener("install", e => e.waitUntil((async () => {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(BASE);
+  await Promise.allSettled(DATOS.map(s => cache.add(s)));
+  await self.skipWaiting();
+})()));
+self.addEventListener("activate", e => e.waitUntil((async () => {
+  for (const key of await caches.keys()) {
+    if ((key.startsWith(PREFIX) && key !== CACHE) || /^qhln-v[1-6]$/.test(key)) await caches.delete(key);
+  }
+  await self.clients.claim();
+})()));
+function clave(url) {
+  const u = new URL(url);
+  u.search = ""; u.hash = "";
+  return archivos.has(u.href) ? u.href : null;
+}
 self.addEventListener("fetch", e => {
-  const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return; // fuentes y librerías externas: directo a internet
-  e.respondWith(
-    fetch(req).then(res => {
-      if (res.ok) { const copia = res.clone(); caches.open(CACHE).then(c => c.put(req, copia)); }
-      return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true }).then(m => m || (req.mode === "navigate" ? caches.match("index.html") : undefined)))
-  );
+  const req = e.request, key = clave(req.url);
+  if (req.method !== "GET" || !key) return;
+  const cache = caches.open(CACHE);
+  const red = fetch(req);
+  // Un fallo al guardar (por ejemplo, falta de espacio) no impide leer la respuesta.
+  e.waitUntil(red.then(async r => {
+    if (!r.ok || r.redirected) return;
+    const copy = r.clone();
+    if (key.endsWith(".json")) await copy.clone().json();
+    await (await cache).put(key, copy);
+  }).catch(()=>{}));
+  e.respondWith((async () => {
+    let r;
+    try {
+      r = await red;
+      if (r.ok || r.status < 500) return r;
+    } catch {}
+    const saved = await cache.then(c => c.match(key)).catch(()=>null);
+    if (!saved) return r || Response.error();
+    if (!key.endsWith(".json")) return saved;
+    const headers = new Headers(saved.headers);
+    headers.set("X-QHLN-Offline","1");
+    return new Response(saved.body, {status:saved.status,headers});
+  })());
 });
 
 // ===== Avisos en el teléfono =====
@@ -101,10 +131,14 @@ self.QHLNAvisosSW = (() => {
     const x = (led || {})[d] || {}, m = x.q || {};
     return Object.keys(m).filter(k => { const e = m[k]; return e && (e.q || k.split("|")[0]) === q && Array.isArray(e.n) && e.n.length && +e.m > 0; }).map(k => m[k]);
   }
-  // Premio con los pagos 60/8/4 por posición, igual que la herramienta (jug) y el dashboard (resolvePend)
+  // Usar los pagos de cada registro, con los originales como respaldo para entradas antiguas.
   function premio(js, r) {
     let c = 0, p = 0; const h = [0, 0, 0];
-    js.forEach(e => { c += +e.c || e.m * e.n.length; r.slice(0, 3).forEach((x, i) => { if (e.n.includes(x)) { p += e.m * PGD[i]; h[i] = 1; } }); });
+    js.forEach(e => {
+      const pagos = Array.isArray(e.pg) && e.pg.length === 3 && e.pg.every(Number.isFinite) ? e.pg : PGD;
+      c += +e.c || e.m * e.n.length;
+      r.slice(0, 3).forEach((x, i) => { if (e.n.includes(x)) { p += e.m * pagos[i]; h[i] = 1; } });
+    });
     return { c, p, h };
   }
   const nota = (t, body, tag, url, extra) => ({ k: tag, t, o: Object.assign({ body, tag, icon: ICONO, lang: "es-DO", data: { url } }, extra || {}) });
@@ -112,16 +146,16 @@ self.QHLNAvisosSW = (() => {
 
   // Decide qué avisos mostrar. E: copia de la página; V: claves ya vistas; n: hora RD; R: resultados de hoy; LJ: lista.json
   function armar(E, V, n, R, LJ) {
+    if (E && E.pausa > T.ahora()) return [];
     const out = [], P = (E && E.prefs) || {};
     if (P.resultados || P.jugadas) ORD.forEach(q => {
       const r = R && R[q], k = "r|" + n.d + "|" + q;
-      if (!ok3(r) || V.has(k)) return;
+      if (!ok3(r) || V.has(k) || (R.pre && R.pre[q])) return;
       const js = P.jugadas ? jugadas(E.led, n.d, q) : [];
       if (!P.resultados && !js.length) return; // solo "Mis jugadas": avisa solo donde hay jugada
       let body;
       if (js.length) { const z = premio(js, r); body = z.p > 0 ? "Tu jugada: acierto en " + yLista(POS.filter((x, i) => z.h[i])) + ", ganas " + RD(z.p) + " (jugaste " + RD(z.c) + ")." : "Tu jugada: sin acierto (jugaste " + RD(z.c) + ")."; }
       else { const h = horaDe(E, q, n); body = (h ? "Sorteo de las " + h + ". " : "") + "Confírmalo en tu banca."; }
-      if (R.pre && R.pre[q]) body += " Resultado preliminar.";
       out.push(nota(q + ": " + r.slice(0, 3).join(" · "), body, k, "app.html#lista"));
     });
     const C = P.cierre || {}, min = Math.round(+C.minutos);
@@ -148,15 +182,19 @@ self.QHLNAvisosSW = (() => {
     const p = cola.then(async () => {
       const n = rd(T.ahora()), [E, V] = await Promise.all([leerEstado(), leerVistos()]);
       let out = [];
+      // La sesión puede haberse pausado después de que el servidor enviara el evento.
+      if (E && E.pausa > T.ahora()) return [];
       if (E && E.prefs) {
         const [R, LJ] = await Promise.all([E.prefs.resultados || E.prefs.jugadas ? resultados(E.url, n.d) : {}, quiereLista(E, V, n) ? traer(abs("lista.json?t=" + T.ahora())) : null]);
-        out = armar(E, V, n, R, LJ);
+        const actual = await leerEstado();
+        if (!actual || actual.pausa > T.ahora()) return [];
+        out = armar(actual, V, n, R, LJ);
       }
       if (!out.length) out.push(generico(n.d));
       await Promise.all(out.map(a => self.registration.showNotification(a.t, a.o)));
       await marcar(out.filter(a => !a.k.startsWith("g|")).map(a => a.k), n.d);
       return out;
-    }).catch(() => { const g = generico(rd(T.ahora()).d); return self.registration.showNotification(g.t, g.o).then(() => [g]); });
+    }).catch(() => []);
     cola = p.catch(() => {});
     return p;
   }

@@ -1,9 +1,9 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mi dashboard QHLN</title>
+<!doctype html><html lang="es-DO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mi panel · QHLN</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Tu balance, gasto y premios registrados en las herramientas de QHLN. Los datos se guardan solo en tu navegador.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1022">
 <meta property="og:type" content="website"><meta property="og:site_name" content="QHLN"><meta property="og:locale" content="es_DO">
-<meta property="og:title" content="Mi dashboard · QHLN">
+<meta property="og:title" content="Mi panel · QHLN">
 <meta property="og:description" content="Tu cuaderno de cuentas: balance, gasto, premios, tope semanal e historial de jugadas. Se guarda solo en tu navegador. Solo para mayores de 18 años.">
 <meta property="og:url" content="https://blesseddas.github.io/Cpfy-ltrias/dashboard.html">
 <meta property="og:image" content="https://blesseddas.github.io/Cpfy-ltrias/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -152,24 +152,6 @@ td[data-l=Resultado]>span{white-space:nowrap}
 @media (max-width:700px){.rt thead{display:none}.rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}.rt tr{border:3px solid var(--ink);margin-bottom:10px;padding:6px 8px;background:var(--sf)}.rt td{border:0;text-align:left!important;display:flex;gap:10px;justify-content:space-between;padding:3px 0;min-width:0!important}.rt td::before{content:attr(data-l);font-size:12px;font-weight:700;text-transform:uppercase;color:var(--mu);flex:none}.rt td>span:not(.nb):not(.st){text-align:right}.rt .dgrp{border:0;padding:0}.rt .dgrp td{display:block}.rt .dgrp td::before{content:none}.rt td[data-l="Números jugados"]{flex-direction:column;gap:4px}.rt td[data-l="Números jugados"]>span.jg{text-align:left}}
 /* Por quiniela: en el teléfono, una tarjeta por quiniela (como el Historial) en vez de una tabla que se corta */
 @media (max-width:700px){.tpq thead{display:none}.tpq,.tpq tbody,.tpq tr,.tpq td{display:block;width:100%}.tpq tr{border:3px solid var(--ink);margin-bottom:10px;padding:6px 10px;background:var(--sf)}.tpq td{border:0;display:flex;justify-content:space-between;gap:10px;padding:3px 0}.tpq td:first-child{font-size:16px;padding-bottom:6px}.tpq td[data-l]::before{content:attr(data-l);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--mu)}.tpq td.empty{display:block;text-align:center}}
-.nx{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
-.nx .big{font-size:clamp(34px,6vw,56px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
-.nx .who{font-size:18px;line-height:26px}.nx .who b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--mu)}
-.cd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-@media (min-width:1300px){.cd{grid-template-columns:repeat(10,minmax(0,1fr))}}
-.cq{font:inherit;text-align:left;color:var(--ink);cursor:pointer;border:3px solid var(--ink);padding:10px;background:var(--bg);display:flex;flex-direction:column;gap:3px;min-width:0}
-.cq:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--sh)}
-.cq .n{font-weight:800;line-height:18px;font-size:15px}.cq .sn{display:none}.cq .h{font-size:12px;line-height:16px;color:var(--mu)}
-.cq .t{font-size:clamp(17px,2.1vw,24px);line-height:28px;font-weight:800;font-variant-numeric:tabular-nums}
-.cq{container-type:inline-size}.cq .t,.cq .tc{font-family:var(--f-num);font-weight:400;letter-spacing:.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip;font-variant-numeric:tabular-nums}.cq .t{font-size:clamp(14px,17cqi,26px)}.cq .tc{font-size:clamp(11px,17cqi,15px)}.cq .tc{display:none}
-.cq .m{height:8px;border:2px solid var(--ink);background:var(--sf)}.cq .m i{display:block;height:100%;background:var(--blue)}
-.cq.last{background:var(--red);color:var(--on-red)}.cq.last .h{color:var(--on-red)}.cq.last .m{background:var(--on-red)}.cq.last .m i{background:var(--ink)}
-.cq.done{opacity:.55}
-.cq .tag2{align-self:flex-start;font-size:10px;line-height:14px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:0 5px;border:2px solid currentColor}
-@keyframes pl{50%{box-shadow:0 0 0 6px rgba(215,38,30,.35)}}.cq.last{animation:pl 1.6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.cq.last{animation:none}}
-@media (max-width:700px){.cd{gap:6px}.cq{padding:6px 4px;text-align:center;align-items:center;border-width:2px}.cq .n,.cq .h,.cq .m,.cq .tag2{display:none}.cq .sn{display:block;font-weight:800;font-size:10px;line-height:12px;min-height:24px;overflow-wrap:normal;letter-spacing:-.2px}.cq .t{display:none}.cq .tc{display:block;font-weight:800;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}}
-@media (max-width:400px){.cd{grid-template-columns:repeat(4,minmax(0,1fr))}.cq .sn{font-size:clamp(7.5px,13.5cqi,10px);letter-spacing:-.4px;overflow:hidden;max-width:100%}.cq .tc{font-size:clamp(10px,17cqi,13px)}}
 .pop{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .pop .box{background:var(--sf);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--red);padding:20px;width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:8px}
 .pop .box.last{background:var(--red);color:var(--on-red)}.pop h3{font-size:22px}.pop .pt{font-size:clamp(40px,14vw,56px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
@@ -200,84 +182,26 @@ details summary{cursor:pointer;font-weight:700;margin-top:14px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 html,body{overflow-x:clip}
-/* ===== Pie de página (igual al de la portada) ===== */
-.sf{position:relative;z-index:1;width:100vw;margin-left:calc(50% - 50vw);background:#171717;color:#fff4dc;margin-top:48px;border-top:6px solid #d7261e;font-family:"Geomini",system-ui,sans-serif;font-size:15px;line-height:22px}
-.sf *{box-sizing:border-box}
-.sf .in{max-width:1008px;margin:0 auto;padding:48px 16px 24px}
-.sf .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px 40px}
-.sf h3{margin:0 0 14px;padding-bottom:10px;font-size:17px;line-height:24px;font-weight:800;color:#ffd23f;border-bottom:3px dotted rgba(255,210,63,.55)}
-.sf nav{display:block;margin:0;padding:0}.sf ul{list-style:none;margin:0;padding:0}.sf .two a{white-space:nowrap}
-.sf a{display:flex;align-items:center;min-height:44px;color:#fff4dc;text-decoration:none;font-weight:500}
-.sf a:hover{color:#ffd23f;text-decoration:underline;text-underline-offset:4px}
-.sf a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
-.sf .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.sf p{margin:0 0 12px;color:#e9ddc0}
-.sf .age{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:36px;padding:0 10px;background:#d7261e;color:#fff;border:3px solid #fff4dc;font-weight:800;transform:rotate(-3deg);margin-top:4px}
-.sf .legal{margin-top:36px;padding:16px;background:#fffdf4;color:#171717;border:3px solid #fff4dc;box-shadow:4px 4px 0 #d7261e;font-size:14px;line-height:20px}
-.sf .legal b{font-weight:800}
-.sf .bottom{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,244,220,.3);text-align:center;font-size:14px;color:#e9ddc0}
-.sf .bottom b{color:#fff4dc}
-@media (min-width:900px){.sf .cols{grid-template-columns:1fr 1.6fr 1.1fr 1fr}}@media (max-width:560px){.sf .two{grid-template-columns:1fr}.sf .two a{white-space:normal}}
-
-/* ===== Pie v2: cinta + máquina + columnas ===== */
-.sf{background-color:#171717;background-image:radial-gradient(rgba(255,210,63,.15) 1.4px,transparent 1.5px);background-size:22px 22px;border-top:0}
-.tk{background:#d7261e;color:#fff4dc;overflow:hidden;border-block:3px solid #171717}
-.tk .trk{display:flex;width:max-content;animation:tk 80s linear infinite;will-change:transform}
-.tk:hover .trk{animation-play-state:paused}
-.tk ul{display:flex;align-items:center;margin:0;padding:0;list-style:none;flex:none}
-.tk li{display:flex;align-items:center;gap:18px;padding:12px 18px 12px 0;font-weight:800;font-size:18px;line-height:24px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.tk li::after{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b0,#e2a92f 55%,#8a5a0c);border:2px solid #171717;flex:none}
-@keyframes tk{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.tk .trk{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.tk .trk ul[aria-hidden]{display:none}}
-.sf .in{max-width:1632px;padding:0 16px 24px}@media (min-width:1100px){.sf .in{max-width:1664px;padding:0 32px 24px}}
-.sf .hd2{margin:0;padding:44px 0 28px;text-align:center;text-transform:none;letter-spacing:0;font-family:"Geomini",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,3.7vw,50px);line-height:1.1;color:#fff;text-wrap:balance}@media (min-width:760px){.sf .hd2{white-space:nowrap}}
-.sf .hd2 span{color:#ffd23f}
-.sf .row1{display:grid;grid-template-columns:minmax(0,320px) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.6fr);align-items:stretch}
-.sf .row1>nav{padding:8px 24px 8px;border-left:2px dotted rgba(255,210,63,.7);min-width:0}
-.sf .row1>nav:nth-of-type(1){margin-left:0}
-.sf .row1 h3{font-size:clamp(20px,2vw,26px);line-height:1.2;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dotted #ffd23f}
-.sf .row1 a{font-size:16px;min-height:48px}.sf .row1 .two a{white-space:nowrap}
-.sf .row1 .two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:0 24px}
-
-.mq{display:flex;align-items:flex-end;padding:0}
-.mq .stage{position:relative;width:100%;max-width:340px;aspect-ratio:360/430}
-.mq canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mq .glow{position:absolute;left:50%;bottom:6%;width:90%;height:18%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,210,63,.35),transparent 70%);pointer-events:none}
-.sf .sep{border:0;border-top:2px dotted rgba(255,210,63,.7);margin:20px 0}
-.sf .calma{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:4px 8px}
-.sf .calma .age{margin:0;flex:none}
-.sf .calma h3{margin:0;padding:0 24px;border:0;border-inline:2px dotted rgba(255,210,63,.7);font-size:clamp(20px,2vw,26px);flex:none}
-.sf .calma p{margin:0;font-size:17px;line-height:26px;color:#fff4dc;flex:1 1 280px}
-.sf .legal{margin-top:20px;border:3px solid #ffd23f;box-shadow:none;font-size:15px;line-height:24px;padding:18px 20px}
-@media (max-width:1000px){.sf .row1{grid-template-columns:repeat(2,minmax(0,1fr))}.sf .row1>nav:nth-of-type(3){grid-column:1/-1;border-left:0;padding-left:0;margin-top:8px}.mq{grid-column:1/-1;justify-content:center;padding-bottom:16px}.sf .row1>nav:nth-of-type(1){border-left:0;padding-left:0}}
-@media (max-width:700px){.sf .row1{grid-template-columns:1fr}.sf .row1 .two a{white-space:normal}.sf .row1>nav:nth-of-type(2){border-left:0;padding-left:0}.sf .row1>nav{border-left:0;padding:8px 0 16px}.sf .calma h3{border-inline:0;padding:0}}
-
-.sf{background-image:radial-gradient(rgba(255,210,63,.05) 1px,transparent 1.1px)!important;background-size:16px 16px!important}
-.mq{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:8px 8px 0 0}
-.mq .frame{width:100%;max-width:340px;line-height:0;mix-blend-mode:screen}
-.mq qhln-machine{display:block;width:100%;max-width:none}
-.mq{position:relative}
-.sfp{position:absolute;left:10px;bottom:10px;width:48px;height:48px;border-radius:50%;padding:0;font:800 12px/1 "Geomini",system-ui,sans-serif;letter-spacing:.5px;color:#2a1a00;background:radial-gradient(circle at 35% 30%,#fff1a8,#ffd23f 45%,#b8860b);border:2px solid #7a5200;box-shadow:0 3px 0 #5a3c00,0 0 14px rgba(255,210,63,.45);cursor:pointer}
-.sfp:hover{animation:shk .45s ease-in-out infinite}
-.sfp:active{transform:translateY(2px);box-shadow:0 1px 0 #5a3c00}
-.sfp[aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#d9d2bd,#9b927a 50%,#5c553f);box-shadow:0 3px 0 #3a3526;color:#1b1810}
-.sfp:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@keyframes shk{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg) translateX(-1px)}40%{transform:rotate(10deg) translateX(1px)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
-@media(prefers-reduced-motion:reduce){.sfp:hover{animation:none}}
-.sf.paused .tk .trk,.tk.lejos .trk{animation-play-state:paused}
-@media (max-width:1000px){.mq{align-items:center}}
-/* ===== fin pie v2 ===== */
-</style><link rel="preload" href="fuentes/geomini-var.woff2" as="font" type="font/woff2" crossorigin>
+html,body{overflow-x:clip}
+</style>
 <link rel="stylesheet" href="fuentes.css">
-</head><body>
+<link rel="stylesheet" href="qhln.css">
+<link rel="stylesheet" href="interior.css">
+<link rel="stylesheet" href="horarios.css">
+<link rel="stylesheet" href="pie.css">
+</head><body class="interior dashboard">
 <a class="skip" href="#main">Ir al contenido</a>
+<header class="qhead"><div class="qwidth">
+ <a href="index.html" class="identity" aria-label="QHLN, inicio"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="19" r="15" stroke="#ffcf42" stroke-width="7" fill="none"/><path d="M20 20l16 16" stroke="#ffcf42" stroke-width="7.5"/><circle cx="16" cy="16" r="3.9" fill="#ffcf42"/></svg>QHLN</a>
+ <nav class="qnav" aria-label="Principal"><a href="index.html">Resultados</a><a href="app.html">Herramientas</a><a href="dashboard.html" aria-current="page">Mi panel</a></nav>
+ <div class="qside"><a href="index.html#t-faq" aria-label="Preguntas frecuentes"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v.01"/></svg><span>Ayuda</span></a><span class="qage">18+</span></div>
+</div></header>
 <div class="wrap">
-<header class="nav"><a class="logo" href="index.html" aria-label="QHLN, inicio">QHLN</a><nav class="gn" aria-label="Principal"><button class="gn-b" type="button" aria-expanded="false" aria-controls="gn-l" aria-label="Abrir menú"><i></i><i></i><i></i></button><ul id="gn-l"><li><a href="index.html">Inicio</a></li><li><a href="app.html">Herramientas</a></li><li><a href="dashboard.html" aria-current="page">Mi dashboard</a></li></ul></nav></header>
 <main id="main">
-<h1>Mi dashboard</h1>
-<p class="sub">Se llena solo con lo que registras en las herramientas: las jugadas que marcas como “Jugué”, los resultados y los montos. Es tu cuaderno de cuentas, no una predicción.</p>
-<div class="banner" id="emptyBar" hidden><span><b>VACÍO</b>Tus datos fueron borrados. Aquí todo está en cero hasta que registres una jugada.</span><button class="btn" type="button" id="verEj">Ver datos de ejemplo</button></div>
-<div class="banner" id="demoBar" hidden><span><b>EJEMPLO</b>Aún no hay jugadas registradas. Estás viendo datos inventados para que veas cómo se verá.</span><a class="btn" href="app.html#lista">Registrar mi primera jugada</a></div>
+<h1>Mi panel</h1>
+<p class="sub">Revisa tu balance, los resultados de tus jugadas y el gasto de cada período.</p>
+<div class="banner" id="emptyBar" hidden><span><b>MI REGISTRO</b>Aquí verás tus importes cuando guardes tu primera jugada.</span><button class="btn" type="button" id="verEj">Ver demostración</button></div>
+<div class="banner" id="demoBar" hidden><span><b>EJEMPLO</b>Estos importes son de demostración. Tu historial personal sigue vacío.</span><button type="button" class="btn" id="salirDemo">Salir de la demostración</button></div>
 <div class="ctl"><div class="dtabs" id="dtabs" role="tablist" aria-label="Secciones de mi dashboard"><a role="tab" id="tbR" href="#resumen" aria-controls="vDash" aria-selected="true">Resumen</a><a role="tab" id="tbH" href="#historial" aria-controls="vHist" aria-selected="false" tabindex="-1">Historial</a></div>
 <div class="rp" id="rp"><button class="rpb" id="rpb" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rpp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Período: </span><span id="rpl">Últimos 30 días</span></span><svg class="ch2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="rpp" id="rpp" role="dialog" aria-label="Elegir período" hidden><div class="rpq" id="rpq"><span class="rpt">Últimos</span><button type="button" data-p="1">Hoy</button><button type="button" data-p="7">7 días</button><button type="button" data-p="15">15 días</button><button type="button" data-p="30">30 días</button><button type="button" data-p="0">Todo</button></div>
@@ -285,19 +209,21 @@ html,body{overflow-x:clip}
 <p class="per" id="per"></p>
 
 <div id="vDash" role="tabpanel" aria-labelledby="tbR">
-<section id="sPend" aria-labelledby="h-pend" hidden><h2 id="h-pend">En juego ahora</h2><div class="pl" id="pl"></div></section>
 
+
+<nav class="jump" aria-label="Secciones del resumen"><a href="#h-bal">Balance</a><a href="#h-tope">Límite semanal</a><a href="#h-pausa">Descanso</a><a href="#h-cd">Horarios</a><a href="#h-av">Avisos</a><a href="#h-q">Por quiniela</a></nav>
 <section aria-labelledby="h-bal"><h2 id="h-bal">Balance</h2>
 <div class="card"><div class="kpis">
 <div class="kpi"><label class="l" for="ini">Balance inicial</label><input id="ini" type="number" min="0" inputmode="numeric" value="0"><span class="s">Lo que separaste para jugar. Edítalo.</span></div>
 <div class="kpi"><span class="l">Balance actual</span><span class="v" id="k-act">RD$0</span><span class="s" id="k-net"></span></div>
-<div class="kpi"><span class="l">Gastado</span><span class="v" id="k-gas">RD$0</span><span class="s" id="k-gasC"></span><span class="s" id="k-pen"></span></div>
+<div class="kpi"><span class="l">Gasto liquidado</span><span class="v" id="k-gas">RD$0</span><span class="s" id="k-gasC"></span><span class="s" id="k-pen"></span></div>
 <div class="kpi"><span class="l">Recuperado en premios</span><span class="v" id="k-pre">RD$0</span><span class="s" id="k-preC"></span></div>
 <div class="kpi"><span class="l">Neto del período</span><span class="v" id="k-per">RD$0</span><span class="s" id="k-perC"></span></div></div>
 <div class="rec"><div class="kpi"><span class="l">Recuperado de lo gastado en el período</span><span class="v" id="k-pct">0 %</span></div>
 <div class="bar" role="img" aria-label="Porcentaje recuperado de lo gastado" id="rbar"><i id="rfill" style="width:0"></i><u id="rref" style="left:72%"></u></div>
 <div class="cap"><span>0 %</span><span>La marca roja es 72 %: el retorno teórico promedio de la quiniela con pagos 60/8/4 a largo plazo.</span><span>100 %</span></div></div></div></section>
 
+<section id="sPend" aria-labelledby="h-pend" hidden><h2 id="h-pend">En juego ahora</h2><div class="pl" id="pl"></div></section>
 <section class="two" aria-label="Gráficos"><div class="card"><h2>Balance día a día</h2><div class="ch" id="ch1" role="group" aria-label="Balance día a día. Usa las flechas izquierda y derecha para ver cada día."></div><div class="leg"><span><i style="background:var(--blue)"></i>Balance</span><span><i style="background:var(--grid)"></i><span id="lg1">Balance inicial</span></span></div></div>
 <div class="card"><h2>Gasto y premios por día</h2><div class="ch" id="ch2" role="group" aria-label="Gasto y premios por día. Usa las flechas izquierda y derecha para ver cada día."></div><div class="leg"><span><i style="background:var(--red)"></i>Gasto <b id="lgG"></b></span><span><i style="background:var(--blue)"></i>Premios <b id="lgP"></b></span></div></div></section>
 
@@ -311,10 +237,8 @@ html,body{overflow-x:clip}
 <div class="tools" id="pzB" style="margin-top:14px"><button class="btn ghost" type="button" data-h="24">Pausar 24 horas</button><button class="btn ghost" type="button" data-h="168">Pausar 7 días</button><button class="btn ghost" type="button" data-h="720">Pausar 30 días</button></div>
 <p class="note" style="color:var(--mu)">Si el juego te está afectando, habla con alguien de confianza o busca ayuda profesional.</p></div></section>
 
-<section aria-labelledby="h-cd"><h2 id="h-cd">Cuenta regresiva para jugar</h2><div class="card">
-<div class="nx"><div class="who"><b>Próximo sorteo</b><span id="nxn">—</span></div><div class="big" id="nxt" aria-hidden="true">--:--:--</div></div>
-<div class="cd" id="cd"></div>
-<p class="note">Hora de República Dominicana. Es la cuenta hasta el sorteo, y la última hora se marca en rojo. Tu banca puede cerrar la venta antes: ponlo abajo y la cuenta se ajusta. Los horarios pueden cambiar en feriados.</p>
+<section aria-labelledby="h-cd"><h2 id="h-cd">Horarios de los sorteos</h2><div class="card">
+<div id="cd"></div>
 <details><summary>Ajustar horarios y cierre de mi banca</summary><div class="hrs" id="hrs"></div><label class="hrs" style="display:flex;margin-top:12px;max-width:420px">Mi banca cierra<span><input id="cie" type="number" min="0" max="120" value="0" style="width:64px"> min antes</span></label>
 <p class="note">Los horarios salen de las páginas de las loterías y de sitios de resultados, y no todos coinciden (por ejemplo en La Primera Noche). Si ves una diferencia con tu banca, corrígela aquí; se guarda en este navegador.</p></details></div></section>
 
@@ -333,21 +257,13 @@ html,body{overflow-x:clip}
 <section><div class="warn"><b>Importante:</b> esto es el registro de lo que tú marcaste, no una predicción ni una promesa de ganancia. Los resultados de pocos días no dicen nada sobre los siguientes: cada número tiene la misma probabilidad en cada sorteo. Tus datos se guardan solo en este navegador y en este dispositivo; si borras los datos del navegador, se pierden. Los premios usan los pagos 60/8/4 de la Resolución DM-782-2018 y no incluyen retenciones. Juega solo con dinero que puedas perder.</div>
 <div class="tools"><button class="btn ghost" id="pdf" type="button">Descargar PDF</button><button class="btn ghost" id="bkS" type="button">Guardar respaldo</button><button class="btn ghost" id="bkL" type="button">Cargar respaldo</button><input type="file" id="bkF" accept="application/json,.json" hidden><button class="btn ghost" id="clr" type="button">Borrar mis datos</button><span id="clrq" hidden>¿Seguro? <button class="btn" id="clry" type="button">Sí, borrar</button> <button class="btn ghost" id="clrn" type="button">Cancelar</button></span><span class="note" id="msg" role="status"></span></div></section>
 </main></div>
-<footer class="sf" id="aviso" aria-label="Pie de página"><div class="tk" role="region" aria-label="Quinielas que cubre QHLN"><div class="trk"><ul><li>Anguila 8 AM</li><li>Anguila 9 AM</li><li>Anguila 10 AM Mañanero</li><li>Anguila 11 AM</li><li>La Primera Día</li><li>Anguila 12 PM</li><li>La Suerte Día</li><li>Real Día</li><li>Anguila 1 PM</li><li>Loteka Día</li><li>Anguila 2 PM</li><li>Nacional Gana Más</li><li>Americanas Florida Tarde</li><li>Anguila 3 PM</li><li>Americanas New York Tarde</li><li>Anguila 4 PM</li><li>Anguila 5 PM</li><li>La Suerte Tarde</li><li>Anguila 6 PM</li><li>La Primera Noche</li><li>Anguila 7 PM</li><li>Loteka Noche</li><li>Anguila 8 PM</li><li>Nacional Noche</li><li>Leidsa Quiniela</li><li>Anguila 9 PM</li><li>Anguila 10 PM</li><li>Americanas Florida Noche</li><li>Americanas New York Noche</li></ul><ul aria-hidden="true"><li>Anguila 8 AM</li><li>Anguila 9 AM</li><li>Anguila 10 AM Mañanero</li><li>Anguila 11 AM</li><li>La Primera Día</li><li>Anguila 12 PM</li><li>La Suerte Día</li><li>Real Día</li><li>Anguila 1 PM</li><li>Loteka Día</li><li>Anguila 2 PM</li><li>Nacional Gana Más</li><li>Americanas Florida Tarde</li><li>Anguila 3 PM</li><li>Americanas New York Tarde</li><li>Anguila 4 PM</li><li>Anguila 5 PM</li><li>La Suerte Tarde</li><li>Anguila 6 PM</li><li>La Primera Noche</li><li>Anguila 7 PM</li><li>Loteka Noche</li><li>Anguila 8 PM</li><li>Nacional Noche</li><li>Leidsa Quiniela</li><li>Anguila 9 PM</li><li>Anguila 10 PM</li><li>Americanas Florida Noche</li><li>Americanas New York Noche</li></ul></div></div><div class="in">
-<h2 class="hd2"><span>Los números no mienten,</span> pero tampoco adivinan.</h2>
-<div class="row1">
-<div class="mq"><div class="frame"><qhln-machine id="machine"><img src="maquina.webp" alt="Máquina de lotería QHLN" width="1338" height="784" style="display:block;width:100%;height:auto;aspect-ratio:500/784;object-fit:cover;object-position:52.5% 0"></qhln-machine></div><button type="button" class="sfp" id="sfp" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación">ON</button></div>
-<nav aria-labelledby="sf1"><h3 id="sf1">Ayuda</h3><ul><li><a href="index.html#t-how">Cómo funciona</a></li><li><a href="index.html#t-faq">Preguntas frecuentes</a></li><li><a href="index.html#t-num">De dónde salen los datos</a></li><li><a href="#aviso">Aviso legal</a></li><li><a href="terminos.html">Términos de uso</a></li><li><a href="privacidad.html">Privacidad</a></li></ul></nav>
-<nav aria-labelledby="sf3"><h3 id="sf3">Herramientas</h3><ul><li><a href="app.html#lista">Lista de números comunes</a></li><li><a href="app.html#plan">Plan del día</a></li><li><a href="app.html#pale">Generador de palé</a></li><li><a href="app.html#tripleta">Generador de tripleta</a></li><li><a href="app.html#aciertos">Aciertos recientes</a></li><li><a href="app.html#semana">Top 10 de la semana</a></li><li><a href="app.html#buscar">Buscar un número</a></li><li><a href="app.html#pdf">Descargar PDF</a></li><li><a href="dashboard.html">Mi dashboard</a></li></ul></nav>
-<nav aria-labelledby="sf2"><h3 id="sf2">Quinielas</h3><ul class="two"><li><a href="app.html#quiniela=Anguila%208%20AM">Anguila 8 AM</a></li><li><a href="app.html#quiniela=Anguila%209%20AM">Anguila 9 AM</a></li><li><a href="app.html#quiniela=Anguila%2010%20AM%20Ma%C3%B1anero">Anguila 10 AM Mañanero</a></li><li><a href="app.html#quiniela=Anguila%2011%20AM">Anguila 11 AM</a></li><li><a href="app.html#quiniela=La%20Primera%20D%C3%ADa">La Primera Día</a></li><li><a href="app.html#quiniela=Anguila%2012%20PM">Anguila 12 PM</a></li><li><a href="app.html#quiniela=La%20Suerte%20D%C3%ADa">La Suerte Día</a></li><li><a href="app.html#quiniela=Real%20D%C3%ADa">Real Día</a></li><li><a href="app.html#quiniela=Anguila%201%20PM">Anguila 1 PM</a></li><li><a href="app.html#quiniela=Loteka%20D%C3%ADa">Loteka Día</a></li><li><a href="app.html#quiniela=Anguila%202%20PM">Anguila 2 PM</a></li><li><a href="app.html#quiniela=Nacional%20Gana%20M%C3%A1s">Nacional Gana Más</a></li><li><a href="app.html#quiniela=Americanas%20Florida%20Tarde">Americanas Florida Tarde</a></li><li><a href="app.html#quiniela=Anguila%203%20PM">Anguila 3 PM</a></li><li><a href="app.html#quiniela=Americanas%20New%20York%20Tarde">Americanas New York Tarde</a></li><li><a href="app.html#quiniela=Anguila%204%20PM">Anguila 4 PM</a></li><li><a href="app.html#quiniela=Anguila%205%20PM">Anguila 5 PM</a></li><li><a href="app.html#quiniela=La%20Suerte%20Tarde">La Suerte Tarde</a></li><li><a href="app.html#quiniela=Anguila%206%20PM">Anguila 6 PM</a></li><li><a href="app.html#quiniela=La%20Primera%20Noche">La Primera Noche</a></li><li><a href="app.html#quiniela=Anguila%207%20PM">Anguila 7 PM</a></li><li><a href="app.html#quiniela=Loteka%20Noche">Loteka Noche</a></li><li><a href="app.html#quiniela=Anguila%208%20PM">Anguila 8 PM</a></li><li><a href="app.html#quiniela=Nacional%20Noche">Nacional Noche</a></li><li><a href="app.html#quiniela=Leidsa%20Quiniela">Leidsa Quiniela</a></li><li><a href="app.html#quiniela=Anguila%209%20PM">Anguila 9 PM</a></li><li><a href="app.html#quiniela=Anguila%2010%20PM">Anguila 10 PM</a></li><li><a href="app.html#quiniela=Americanas%20Florida%20Noche">Americanas Florida Noche</a></li><li><a href="app.html#quiniela=Americanas%20New%20York%20Noche">Americanas New York Noche</a></li></ul></nav>
-</div>
-<hr class="sep">
-<div class="calma"><span class="age" aria-label="Solo para mayores de 18 años">+18</span><h3>Juega con calma</h3><p>Juega solo con dinero que puedas perder. Si el juego te afecta, busca ayuda profesional.</p></div>
-<div class="legal"><b>Aviso:</b> QHLN es un portal informativo y de entretenimiento para mayores de 18 años. No predice resultados, no garantiza premios y no vende jugadas. Cada sorteo es aleatorio e independiente. Las cifras de pagos siguen la Resolución DM-782-2018 y conviene confirmarlas con tu banca.</div>
-<div class="bottom">© 2026 <b>QHLN</b> · Que Hablen los Números<br>Los números no mienten, pero tampoco adivinan.</div>
-</div></footer>
+<footer class="pie-q" id="aviso" aria-label="Pie de página"><a href="index.html">QHLN · Resultados</a></footer>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div class="box" id="pbox"><h3 id="pn"></h3><span class="s" id="ph"></span><span class="pt" id="pt2" role="timer" aria-live="off"></span><div class="m"><i id="pm" style="width:0"></i></div><span class="s" id="ps"></span><button class="btn" id="px" type="button">Cerrar</button></div></div>
 <script src="horas.js"></script>
+<script src="corte-local.js"></script>
+<script src="informes.js"></script>
+<script src="pie.js"></script>
+<script src="horarios.js"></script>
 <script src="vivo.js"></script>
 <script src="avisos.js"></script>
 <script>
@@ -363,7 +279,7 @@ function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&ty
 // Después de guardar, avisos.js copia lo necesario para los avisos del teléfono
 function espejo(){if(window.QHLNAvisos)QHLNAvisos.espejo()}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));espejo();return true}catch(e){return false}}
-var R=function(n){return (n<0?"−":"")+"RD$"+Math.abs(Math.round(n)).toLocaleString("es-DO")};
+var R=function(n){return (n<0?"−":"")+"RD$"+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2})};
 var FD=function(d){return d.slice(8)+"/"+d.slice(5,7)};
 var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DSEM=["lu","ma","mi","ju","vi","sá","do"],DIA=["dom","lun","mar","mié","jue","vie","sáb"];
 function dAdd(d,n){var t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
@@ -372,7 +288,8 @@ function fC(d,y){var a=d.split("-");return +a[2]+" "+MES[+a[1]-1]+(y?" "+a[0]:""
 function fRange(f,t){return f===t?fC(f,1):fC(f,f.slice(0,4)!==t.slice(0,4))+" – "+fC(t,1)}
 function fDia(d){return DIA[new Date(d+"T12:00:00Z").getUTCDay()]+" "+FD(d)}
 function hasData(o){return Object.keys(o.led).some(function(d){var x=o.led[d];return Object.keys(x.q||{}).length||x.p||x.t})}
-function noDemo(){try{return localStorage.getItem("qhln:nodemo")==="1"}catch(e){return false}}
+let mostrandoEjemplo=false;
+function noDemo(){return !mostrandoEjemplo}
 function demo(){var s=7,rnd=function(){s=(s*9301+49297)%233280;return s/233280},led={},t=new Date();t.setHours(12);
 for(var i=17;i>=0;i--){var d=new Date(t);d.setDate(d.getDate()-i);var k=d.toISOString().slice(0,10),q={},n=3+Math.floor(rnd()*4);
 for(var j=0;j<n;j++){var name=ORD[(j*3+i)%ORD.length],mo=[5,5,10,15][Math.floor(rnd()*4)]*3,hit=rnd()<.08,pos=Math.floor(rnd()*3),pay=[60,8,4][pos]*mo/3,h=[0,0,0];if(hit)h[pos]=1;var nums=[],pool=["14","42","35","79","00","99","10","21","65","41"];for(var z=0;z<3;z++)nums.push(pool[(z*3+i+j)%10]);
@@ -386,10 +303,10 @@ function getRange(cfg,data){var t=rdNow().date,r=cfg.rng||{p:30};
  var p=r.p===undefined?30:+r.p;
  if(!p){var ds=Object.keys(data.led).sort();return {f:ds[0]||t,t:t,n:0,lab:"Todo",prev:"",key:"0"}}
  return {f:dAdd(t,1-p),t:t,n:p,lab:p===1?"Hoy":"Últimos "+p+" días",prev:p===1?"ayer":"los "+p+" días anteriores",key:String(p)}}
-function compute(o,f,t){var all=Object.keys(o.led).sort(),T={gas:0,pre:0,pen:0},hits=[0,0,0],pq={},seq=[],idx={},pt={p:{c:0,p:0},t:{c:0,p:0}},before=0;
+function compute(o,f,t){var all=Object.keys(o.led).sort(),T={gas:0,pre:0,pen:0,faltan:0},hits=[0,0,0],pq={},seq=[],idx={},pt={p:{c:0,p:0},t:{c:0,p:0}},before=0;
 all.forEach(function(d){var x=o.led[d];
  if(d<f){Object.keys(x.q||{}).forEach(function(k){var e=x.q[k];if(e.e!=="pend")before+=e.p-e.c});["p","t"].forEach(function(m){var e=x[m];if(e)before+=(e.p||0)-(e.c||0)});return}
- if(d>t)return;var c=0,p=0,pe=0;
+ if(d>t)return;T.faltan+=(x.sinMonto||[]).length;var c=0,p=0,pe=0;
  Object.keys(x.q||{}).forEach(function(key){var e=x.q[key],k=qn(key,e);if(e.e==="pend"){pe+=e.c;return}c+=e.c;p+=e.p;var a=pq[k]||(pq[k]={j:0,a:0,c:0,p:0});a.j++;a.c+=e.c;a.p+=e.p;var any=false;(e.h||[]).forEach(function(v,i){if(v){hits[i]++;any=true}});if(any)a.a++;seq.push(any)});
  ["p","t"].forEach(function(m){var e=x[m];if(e){c+=e.c||0;p+=e.p||0;pe+=e.pend||0;pt[m].c+=e.c||0;pt[m].p+=e.p||0}});
  T.gas+=c;T.pre+=p;T.pen+=pe;idx[d]={d:d,c:c,p:p}});
@@ -447,27 +364,7 @@ function pad2(n){return n<10?"0"+n:""+n}
 function clock(s){s=Math.max(0,s);return pad2(Math.floor(s/3600))+":"+pad2(Math.floor(s%3600/60))+":"+pad2(s%60)}
 function fh(t){var a=t.split(":"),h=+a[0];return (h%12||12)+":"+a[1]+(h>=12?" p. m.":" a. m.")}
 function dur(s){return s>=3600?Math.floor(s/3600)+" h "+pad2(Math.floor(s%3600/60))+" min":Math.max(1,Math.ceil(s/60))+" min"}
-var DIA0="";
-function tick(){var o=load(),n=rdNow(),cie=(+o.cierre||0)*60,mq=((o.led[n.date]||{}).q)||{},mine={};Object.keys(mq).forEach(function(k){mine[qn(k,mq[k])]=1});
-var rows=SCH.map(function(r){var h=(o.hor||{})[r[0]]||QHLNHoras.hora(r[0],n.date),at=hm(h)-cie,left=at-n.sec;return {n:r[0],h:h,left:left}});
-var nxt=rows.filter(function(r){return r.left>0}).sort(function(a,b){return a.left-b.left})[0];
-$("nxn").textContent=nxt?nxt.n+" · "+fh(nxt.h):"Hoy ya sortearon todas";$("nxt").textContent=nxt?clock(nxt.left):"--:--:--";
-if(!CD||CD.k!==JSON.stringify([o.hor,cie,n.date]))cdBuild(rows,o,cie);
-rows.forEach(function(r){var e=CD.el[r.n];if(!e)return;var done=r.left<=0,last=!done&&r.left<=3600,pct=done?100:Math.min(100,(1-Math.min(r.left,3600)/3600)*100),c=clock(r.left),sh=r.left>=3600?Math.floor(r.left/3600)+" h "+pad2(Math.floor(r.left%3600/60)):Math.floor(r.left/60)+" min";
-e.b.className="cq"+(last?" last":"")+(done?" done":"");e.t.textContent=done?"Ya sorteó":c;e.tc.textContent=done?"Listo":sh;e.m.style.width=pct+"%";e.m.parentNode.hidden=done;e.tag.textContent=last?"Última hora":mine[r.n]?"Tu jugada de hoy":"";e.tag.hidden=!(last||mine[r.n]);e.r=r;e.done=done;e.last=last;e.pct=pct;e.c=c;e.mine=!!mine[r.n]});
-if(OP&&CD.el[OP])popFill(CD.el[OP]);tickPend(o,n);
-// Al pasar la medianoche (hora de RD) se redibuja con la fecha y las horas del día nuevo
-var nd=DIA0&&DIA0!==n.date;DIA0=n.date;if(nd){render();hrsUI()}}
-// Jugadas de hoy en juego: cuánto falta para su sorteo (hora del sorteo, no del cierre de la banca)
-function tickPend(o,n){[].forEach.call(document.querySelectorAll(".pst[data-q]"),function(s){var q=s.getAttribute("data-q"),r=null;for(var i=0;i<SCH.length;i++)if(SCH[i][0]===q)r=SCH[i];if(!r)return;var h=(o.hor||{})[q]||QHLNHoras.hora(r[0],n.date),left=hm(h)-n.sec;s.textContent=left>0?"Sortea en "+dur(left):"Ya sorteó: esperando el resultado"})}
-var CD=null,OP=null,SN={"Anguila 8 AM":"Anguila 8 AM","Anguila 9 AM":"Anguila 9 AM","Anguila 10 AM Mañanero":"Anguila 10 AM Mañanero","Anguila 11 AM":"Anguila 11 AM","La Primera Día":"Primera Día","Anguila 12 PM":"Anguila 12 PM","La Suerte Día":"Suerte Día","Real Día":"Real Día","Anguila 1 PM":"Anguila 1 PM","Loteka Día":"Loteka Día","Anguila 2 PM":"Anguila 2 PM","Nacional Gana Más":"Gana Más","Americanas Florida Tarde":"Americanas Florida Tarde","Anguila 3 PM":"Anguila 3 PM","Americanas New York Tarde":"Americanas New York Tarde","Anguila 4 PM":"Anguila 4 PM","Anguila 5 PM":"Anguila 5 PM","La Suerte Tarde":"Suerte Tarde","Anguila 6 PM":"Anguila 6 PM","La Primera Noche":"Primera Noche","Anguila 7 PM":"Anguila 7 PM","Loteka Noche":"Loteka Noche","Anguila 8 PM":"Anguila 8 PM","Nacional Noche":"Nacional","Leidsa Quiniela":"Leidsa","Anguila 9 PM":"Anguila 9 PM","Anguila 10 PM":"Anguila 10 PM","Americanas Florida Noche":"Americanas Florida Noche","Americanas New York Noche":"Americanas New York Noche"};
-function cdBuild(rows,o,cie){CD={k:JSON.stringify([o.hor,cie,rdNow().date]),el:{}};var box=$("cd");box.innerHTML="";rows.slice().sort(function(a,b){return hm(a.h)-hm(b.h)}).forEach(function(r){var b=document.createElement("button");b.type="button";b.className="cq";b.setAttribute("aria-label",r.n+", sorteo "+fh(r.h)+". Toca para ver el tiempo que queda");
-b.innerHTML='<span class="n"></span><span class="sn"></span><span class="h"></span><span class="t"></span><span class="tc"></span><div class="m"><i></i></div><span class="tag2"></span>';
-b.querySelector(".n").textContent=r.n;b.querySelector(".sn").textContent=SN[r.n]||r.n;b.querySelector(".h").textContent="Sorteo "+fh(r.h)+(cie?" · cierre "+o.cierre+" min antes":"");
-var e={b:b,t:b.querySelector(".t"),tc:b.querySelector(".tc"),m:b.querySelector(".m i"),tag:b.querySelector(".tag2"),r:r};CD.el[r.n]=e;b.addEventListener("click",function(){OP=r.n;popFill(CD.el[r.n]);$("pop").hidden=false;$("px").focus()});box.appendChild(b)})}
-function popFill(e){var r=e.r;$("pn").textContent=r.n;$("ph").textContent="Sorteo a las "+fh(r.h);$("pt2").textContent=e.done?"Ya sorteó":e.c;$("pm").style.width=e.pct+"%";$("pm").parentNode.hidden=e.done;$("pbox").className="box"+(e.last?" last":"");
-$("ps").textContent=e.done?"El próximo sorteo de esta quiniela es mañana.":e.last?"Es la última hora para jugar.":e.mine?"Tienes una jugada registrada hoy.":"Falta para que empiece su última hora."}
-function popClose(){OP=null;$("pop").hidden=true}
+const {tick,popClose,tickPend}=QHLNHorarios.crear({$,load,rdNow,hm,pad2,clock,fh,dur,SCH,qn,render,hrsUI});
 function hrsUI(){var o=load(),n=rdNow();$("cie").value=o.cierre||0;$("hrs").innerHTML=SCH.map(function(r,i){var v=(o.hor||{})[r[0]]||QHLNHoras.hora(r[0],n.date);return '<label>'+r[0]+'<input type="time" data-i="'+i+'" value="'+v+'"></label>'}).join("")}
 function pendRender(o){var t=rdNow().date,items=[];Object.keys(o.led).sort().forEach(function(d){if(d>t)return;var x=o.led[d];
  qkeys(x).forEach(function(key){var e=x.q[key];if(e.e==="pend")items.push({d:d,k:qn(key,e),src:e.s,e:e})});
@@ -494,7 +391,7 @@ var HL=40;
 function histRender(){var real=load(),o=(hasData(real)||noDemo())?real:demo(),rg=getRange(real,o),rows=hrows(o),ft=$("fT").value,fq=$("fQ").value,fe=$("fE").value;
 rows=rows.filter(function(r){return r.d>=rg.f&&r.d<=rg.t&&(!ft||r.t===ft)&&(!fq||r.k===fq)&&(!fe||r.e===fe)});
 var c=0,p=0,ac=0;rows.forEach(function(r){if(r.e!=="pend"){c+=r.c;p+=r.p}if(r.e==="ac")ac++});
-$("hSum").innerHTML='<div class="kpi"><span class="l">Jugadas</span><span class="v">'+rows.length+'</span></div><div class="kpi"><span class="l">Gastado</span><span class="v">'+R(c)+'</span></div><div class="kpi"><span class="l">Premios</span><span class="v">'+R(p)+'</span></div><div class="kpi"><span class="l">Neto</span><span class="v '+(p-c>=0?"pos":"neg")+'">'+R(p-c)+'</span></div><div class="kpi"><span class="l">Con acierto</span><span class="v">'+ac+'</span></div>';
+$("hSum").innerHTML='<div class="kpi"><span class="l">Jugadas</span><span class="v">'+rows.length+'</span></div><div class="kpi"><span class="l">Gasto liquidado</span><span class="v">'+R(c)+'</span></div><div class="kpi"><span class="l">Premios</span><span class="v">'+R(p)+'</span></div><div class="kpi"><span class="l">'+(rows.some(r=>r.e==="pend"||r.pend)?"Neto parcial":"Neto")+'</span><span class="v '+(p-c>=0?"pos":"neg")+'">'+R(p-c)+'</span></div><div class="kpi"><span class="l">Con acierto</span><span class="v">'+ac+'</span></div>';
 var tot=rows.length,h="",last="";rows.slice(0,HL).forEach(function(r){if(r.d!==last){last=r.d;h+='<tr class="dgrp"><td colspan="9">'+fdate(r.d)+'</td></tr>'}
 var hit=r.r?r.r.filter(function(x){return r.n&&r.n.indexOf(x)>=0}):[],pend=r.e==="pend",neto=pend?"—":R(r.p-r.c);
 h+='<tr><td data-l="Tipo"><span>'+(r.t==="q"?"Quiniela":r.t==="p"?"Palé":"Tripleta")+'</span></td><td data-l="Quiniela"><span>'+r.k+(SRCN[r.src]?' <small>· '+SRCN[r.src]+'</small>':'')+'</span></td><td data-l="Números jugados"><span class="jg">'+nbs(r.n,hit)+(r.kk?' <small>('+r.kk+' combinaciones)</small>':"")+'</span></td><td data-l="Resultado"><span>'+(r.r&&r.r.some(function(x){return x!==""})?nbs(r.r,r.n):"Sin resultado")+'</span></td><td data-l="Monto por número"><span>'+(r.m?R(r.m):"—")+'</span></td><td data-l="Gasto"><span>'+R(r.c)+(pend?" (en juego)":"")+'</span></td><td data-l="Premio"><span>'+(pend?"—":R(r.p))+'</span></td><td data-l="Neto"><span class="'+(pend?"":(r.p-r.c>=0?"pos":"neg"))+'">'+neto+'</span></td><td data-l="Estado"><span class="st'+(r.e==="ac"?" ac":"")+'">'+(r.e==="ac"?"Acierto":pend?"Pendiente":"Sin acierto")+'</span></td></tr>'});
@@ -535,23 +432,84 @@ $("rp").addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("rpp").hi
 document.addEventListener("click",function(e){if(!$("rpp").hidden&&!$("rp").contains(e.target))rpClose(false)});
 var PGD=[60,8,4],RESMSG="";
 // Los resultados preliminares (H.pre) no cierran jugadas: se espera a que EnLotería o la base los confirmen
-function resolvePend(){var o=load(),pend=[];Object.keys(o.led).forEach(function(d){var q=o.led[d].q||{};Object.keys(q).forEach(function(k){if(q[k].e==="pend")pend.push([d,k])})});if(!pend.length)return Promise.resolve();
-var get=function(u){return fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
-return Promise.all([window.QHLNVivo?QHLNVivo.cargar():get("hoy.json"),get("recientes.json")]).then(function(a){var H=a[0],Rc=a[1]||{},ch=0,sinN=0;
-pend.forEach(function(p){var d=p[0],e=o.led[d].q[p[1]],k=qn(p[1],e),r=null;if(!e.n||!e.m){sinN++;return}
-if(H&&H.fecha===d&&H.r&&H.r[k]&&(H.pre||[]).indexOf(k)<0)r=H.r[k];else if(Rc[d]&&Rc[d][k])r=Rc[d][k];
-if(!r||r.length<3||!r.every(function(x){return /^\d{2}$/.test(x)}))return;
-var h=r.map(function(x){return e.n.indexOf(x)>=0?1:0}),pr=0;h.forEach(function(v,i){if(v)pr+=e.m*PGD[i]});e.h=h;e.p=pr;e.e=pr>0?"ac":"sin";e.r=r.slice(0,3);ch++});
-if(ch){save(o);RESMSG=ch+" resultado"+(ch>1?"s":"")+" cargado"+(ch>1?"s":"")+" automáticamente"+(H&&H.actualizado?" ("+(H.fuente||"hoy.json")+", "+H.actualizado+")":"");render();if(!$("vHist").hidden)histRender()}
-var m=$("rmsg");if(m)m.textContent=RESMSG||(sinN?sinN+" jugada"+(sinN>1?"s":"")+" pendiente"+(sinN>1?"s":"")+" sin números guardados: abre la herramienta para cargar su resultado.":"")})}
-function render(){var real=load(),isDemo=!hasData(real)&&!noDemo(),o=isDemo?demo():real;$("demoBar").hidden=!isDemo;$("emptyBar").hidden=!(!hasData(real)&&noDemo());
+// Solo se modifican entradas pendientes que no hayan cambiado durante la descarga.
+function pendientes(o){
+ const a=[];
+ Object.entries(o.led).forEach(([d,x])=>{
+  Object.entries(x.q||{}).forEach(([k,e])=>{if(e.e==="pend")a.push({d,k,t:"q",antes:JSON.stringify(e)})});
+  ["p","t"].forEach(t=>{const e=x[t];if(e&&e.pend>0&&e.abiertas)a.push({d,t,antes:JSON.stringify(e)})});
+ });
+ return a;
+}
+function confirmado(d,k,H,Rc){
+ const r=H&&H.fecha===d&&H.r&&H.r[k]&&!(H.pre||[]).includes(k)?H.r[k]:(Rc[d]||{})[k];
+ return Array.isArray(r)&&r.length===3&&r.every(x=>typeof x==="string"&&/^\d{2}$/.test(x))?r:null;
+}
+// Las combinaciones son de números distintos. Las posiciones se cuentan como en gres().
+function premioCombinado(t,e,r){
+ const pos=e.n.map(n=>r.indexOf(n)).filter(i=>i>=0).sort();
+ if(pos.length<2)return 0;
+ if(t==="p"){
+  let pago=0;
+  pos.forEach((a,i)=>pos.slice(i+1).forEach(b=>{pago+=+e.tarifas[[a,b].join(",")]||0}));
+  return pago;
+ }
+ const tres=pos.length===3;
+ return (tres?+e.tarifas.t3:0)+(tres?3:1)*(e.n.length-pos.length)*e.tarifas.t2;
+}
+function liquidar(o,pend,H,Rc){
+ let ch=0,sinN=0;
+ pend.forEach(({d,k,t,antes})=>{
+  const x=o.led[d],e=x&&(t==="q"?(x.q||{})[k]:x[t]);
+  if(!e||JSON.stringify(e)!==antes)return;
+  if(!Array.isArray(e.n)||!e.n.length){sinN++;return}
+  if(t==="q"){
+   if(!e.m){sinN++;return}
+   const r=confirmado(d,qn(k,e),H,Rc);if(!r)return;
+   const pagos=Array.isArray(e.pg)&&e.pg.length===3&&e.pg.every(Number.isFinite)?e.pg:PGD;
+   e.h=r.map(n=>e.n.includes(n)?1:0);
+   e.p=e.h.reduce((s,v,i)=>s+v*e.m*pagos[i],0);
+   e.e=e.p>0?"ac":"sin";e.r=r.slice();ch++;return;
+  }
+  if(!e.tarifas)return;
+  Object.entries(e.abiertas).forEach(([q,m])=>{
+   const r=confirmado(d,q,H,Rc);if(!r)return;
+   e.c+=e.k*m;e.p+=m*premioCombinado(t,e,r);
+   delete e.abiertas[q];ch++;
+  });
+  e.pend=Object.values(e.abiertas).reduce((s,m)=>s+e.k*m,0);
+ });
+ return {ch,sinN};
+}
+function resolvePend(){
+ const pend=pendientes(load());if(!pend.length)return Promise.resolve();
+ const get=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+ return Promise.all([window.QHLNVivo?QHLNVivo.cargar():get("hoy.json"),location.protocol==="file:"?Promise.resolve(window.QHLNCorte||{}):get("recientes.json")]).then(([H,Rc])=>{
+  const o=load(),{ch,sinN}=liquidar(o,pend,H,Rc||{});
+  if(ch){
+   RESMSG=save(o)?ch+" resultado"+(ch>1?"s":"")+" actualizado"+(ch>1?"s":"")+" automáticamente.":"No se pudieron guardar los resultados. Revisa el espacio disponible.";
+   render();if(!$("vHist").hidden)histRender();
+  }
+  const m=$("rmsg");if(m)m.textContent=RESMSG||(sinN?sinN+" jugadas pendientes sin números o monto. Revisa el registro en Herramientas.":"");
+ }).catch(()=>{const m=$("rmsg");if(m)m.textContent="No se pudieron actualizar los resultados. Tus jugadas siguen pendientes."});
+}
+
+
+
+
+
+
+
+
+function render(){var real=load(),isDemo=!hasData(real)&&!noDemo(),o=isDemo?demo():real;document.body.classList.toggle("muestra",isDemo);$("demoBar").hidden=!isDemo;$("emptyBar").hidden=!(!hasData(real)&&noDemo());
 var rg=getRange(real,o),c=compute(o,rg.f,rg.t),pv=rg.n?compute(o,dAdd(rg.f,-rg.n),dAdd(rg.f,-1)):null,all=compute(o,"0000-01-01","9999-12-31"),ini=isDemo?o.inicial:real.inicial;
 if(document.activeElement!==$("ini"))$("ini").value=ini;
 $("rpl").textContent=rg.lab;
 $("per").textContent=rg.n?(fRange(rg.f,rg.t)+" · se compara con "+fRange(dAdd(rg.f,-rg.n),dAdd(rg.f,-1))):"Todas tus jugadas registradas"+(rg.f<rg.t?", desde el "+fC(rg.f,1):"");
-var net=all.T.pre-all.T.gas,ka=$("k-act");ka.textContent=R(ini+net);ka.className="v "+(net>=0?"pos":"neg");$("k-net").textContent=(net>=0?"Ganancia ":"Pérdida ")+R(Math.abs(net))+" desde el inicio";
+var net=all.T.pre-all.T.gas,ka=$("k-act");ka.textContent=R(ini+net);ka.className="v "+(net>=0?"pos":"neg");$("k-net").textContent=(all.T.pen||all.T.faltan?"Balance parcial "+(net<0?"−":""):net===0?"Balance ":net>0?"Ganancia ":"Pérdida ")+R(Math.abs(net))+" desde el inicio";
 var T=c.T,pn=T.pre-T.gas,kp=$("k-per");$("k-gas").textContent=R(T.gas);$("k-pre").textContent=R(T.pre);kp.textContent=R(pn);kp.className="v "+(pn>=0?"pos":"neg");
-$("k-pen").textContent=T.pen?R(T.pen)+" en juego, sin resultado aún":"";
+kp.previousElementSibling.textContent=T.pen||T.faltan?"Neto parcial del período":"Neto del período";
+$("k-pen").textContent=(T.pen?R(T.pen)+" pendientes. ":"")+(T.faltan?T.faltan+" sin monto. Revisa y actualiza la lista.":"");
 $("k-gasC").innerHTML=pv?cmpTxt(T.gas,pv.T.gas,rg.prev,"g"):"";$("k-preC").innerHTML=pv?cmpTxt(T.pre,pv.T.pre,rg.prev,"p"):"";$("k-perC").innerHTML=pv?cmpTxt(pn,pv.T.pre-pv.T.gas,rg.prev,"n"):"";
 var pct=T.gas?T.pre/T.gas*100:0;$("k-pct").textContent=Math.round(pct)+" %";$("rfill").style.width=Math.min(100,pct)+"%";$("rbar").setAttribute("aria-label","Recuperado "+Math.round(pct)+" % de lo gastado en el período; el retorno teórico es 72 %");
 lineChart($("ch1"),c.days,ini+c.before,ini);barChart($("ch2"),c.days);
@@ -567,23 +525,17 @@ $("cie").addEventListener("change",function(){var o=load();o.cierre=Math.max(0,M
 $("px").addEventListener("click",popClose);$("pop").addEventListener("click",function(e){if(e.target===this)popClose()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("pop").hidden)popClose()});
 $("ini").addEventListener("change",function(){var o=load();o.inicial=Math.max(0,+this.value||0);save(o);render()});
 $("tope").addEventListener("change",function(){var o=load();o.tope=Math.max(0,+this.value||0);save(o);render()});
-// PDF del dashboard: una foto de lo que estás viendo (Resumen o Historial) con tus datos. A propósito sin menú,
-// sin logo y sin el nombre ni la dirección de la página, por si el archivo circula. Se parte en hojas A4.
-function lib(u,t){return new Promise(function(ok,no){if(t())return ok();var s=document.createElement("script");s.src=u;s.onload=function(){t()?ok():no()};s.onerror=no;document.head.appendChild(s)})}
-function pdfDash(){var main=$("main"),bg=getComputedStyle(document.body).backgroundColor,hist=!$("vHist").hidden,ww=Math.max(1060,main.offsetWidth),cortes=[];
-return window.html2canvas(main,{backgroundColor:bg,scale:2,useCORS:true,windowWidth:ww+40,onclone:function(doc){
- doc.querySelectorAll(".nav,#demoBar,.ctl,.sub,#rpp,section[aria-labelledby=h-cd],section[aria-labelledby=h-pausa],.tools,.flt,#hm,.sf,#pop").forEach(function(e){e.style.display="none"});
- doc.querySelector("main h1").textContent=hist?"Historial de jugadas":"Registro de jugadas";doc.getElementById("main").style.width=ww+"px";
- // Las cajas de texto salen torcidas en la foto: las cambio por su valor escrito
- doc.querySelectorAll("#main input").forEach(function(i){var s=doc.createElement("b");s.textContent=i.value?R(+i.value||0):(i.placeholder||"");s.style.cssText="display:block;font-size:1.5rem;padding:4px 0";i.replaceWith(s)});
- doc.querySelectorAll("td[data-l=Gasto] span").forEach(function(s){s.style.whiteSpace="nowrap"});
- // Dónde se puede cortar la hoja sin partir nada: el borde de arriba de cada sección, tarjeta o fila
- var t=doc.getElementById("main").getBoundingClientRect().top;
- doc.querySelectorAll("#main section,#main .card,#main tr").forEach(function(e){var p=e.previousElementSibling;if(p&&/^H[23]$/.test(p.tagName))e=p;if(e.offsetParent)cortes.push(Math.round((e.getBoundingClientRect().top-t-8)*2))})}}).then(function(cv){
- var J=new window.jspdf.jsPDF({unit:"pt",format:"a4"}),PW=595,PH=842,M=24,w=PW-2*M,k=w/cv.width,alto=Math.floor((PH-2*M)/k),y0=0,rgb=(bg.match(/\d+/g)||[255,210,63]).slice(0,3).map(Number);
- while(y0<cv.height){var h=Math.min(alto,cv.height-y0),ok=cortes.filter(function(y){return y>y0+alto*.5&&y<y0+alto});if(cv.height-y0>alto&&ok.length)h=Math.max.apply(null,ok)-y0;var c=document.createElement("canvas");c.width=cv.width;c.height=h;c.getContext("2d").drawImage(cv,0,y0,cv.width,h,0,0,cv.width,h);
-  if(y0)J.addPage();J.setFillColor(rgb[0],rgb[1],rgb[2]);J.rect(0,0,PW,PH,"F");J.addImage(c.toDataURL("image/jpeg",.85),"JPEG",M,M,w,h*k);y0+=h}
- J.save((hist?"historial-jugadas-":"registro-jugadas-")+rdNow().date+".pdf")})}
+// Las filas del documento se obtienen del registro filtrado, al margen de la paginación visual.
+async function pdfDash(o,hist){
+ const d=rdNow().date,rg=getRange(o,o);
+ const ft=$("fT").value,fq=$("fQ").value,fe=$("fE").value;
+ const filas=hrows(o).filter(r=>r.d>=rg.f&&r.d<=rg.t&&(!hist||((!ft||r.t===ft)&&(!fq||r.k===fq)&&(!fe||r.e===fe))));
+ const filtros=hist?["fT","fQ","fE"].map(k=>$(k).selectedOptions[0]?.textContent||"").join(" · "):"";
+ const c=compute(o,rg.f,rg.t);
+ await QHLNInformes.preparar();
+ const doc=QHLNInformes.panel({hist,d,rg,filas,c,filtros});
+ doc.save((hist?"historial-jugadas-":"registro-jugadas-")+d+".pdf");
+}
 // Respaldo: un archivo .json con tus jugadas y tu configuración, para recuperarlas en otro teléfono o navegador
 $("bkS").addEventListener("click",function(){var o={tipo:"respaldo-jugadas",version:1,creado:new Date().toISOString(),datos:{}};["qhln:v1","capafy:v2"].forEach(function(k){try{var v=localStorage.getItem(k);if(v)o.datos[k]=JSON.parse(v)}catch(e){}});
 if(!o.datos["qhln:v1"]){$("msg").textContent="No hay datos para guardar todavía.";return}
@@ -591,7 +543,10 @@ var b=new Blob([JSON.stringify(o)],{type:"application/json"}),a=document.createE
 $("bkL").addEventListener("click",function(){$("bkF").click()});
 $("bkF").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result),q=o&&o.datos&&o.datos["qhln:v1"];if(!o||o.tipo!=="respaldo-jugadas"||!q||typeof q.led!=="object")throw 0;
  var n=Object.keys(q.led).length;if(!confirm("¿Reemplazar los datos de este navegador por el respaldo del "+fdate((o.creado||"").slice(0,10)||rdNow().date)+"? Tiene "+n+" días con jugadas. Lo que tienes ahora en este navegador se perderá."))return;
- ["qhln:v1","capafy:v2"].forEach(function(k){if(o.datos[k])localStorage.setItem(k,JSON.stringify(o.datos[k]))});espejo();$("msg").textContent="Respaldo cargado: "+n+" días con jugadas.";render();hrsUI();tick();if(!$("vHist").hidden)histRender()}
+ const pausa=Math.max(+load().pausa||0,+q.pausa||0);if(pausa>Date.now())q.pausa=pausa;
+ localStorage.setItem("qhln:registro-rev",String(Date.now()));
+ if(!o.datos["capafy:v2"])localStorage.removeItem("capafy:v2");
+ ["qhln:v1","capafy:v2"].forEach(function(k){if(o.datos[k])localStorage.setItem(k,JSON.stringify(o.datos[k]))});pausaUI();espejo();$("msg").textContent="Respaldo cargado: "+n+" días con jugadas.";render();hrsUI();tick();if(!$("vHist").hidden)histRender()}
  catch(e){$("msg").textContent="Ese archivo no es un respaldo válido. Elige el archivo .json que guardaste con «Guardar respaldo»."}};rd.readAsText(f)});
 // Tomarme un descanso: pausa las herramientas durante 24 horas, 7 días o 30 días (no se quita antes de tiempo)
 function pausaUI(){var o=load(),act=(+o.pausa||0)>Date.now(),f=new Date(+o.pausa||0);$("pzB").hidden=act;
@@ -600,50 +555,32 @@ $("pzB").addEventListener("click",function(e){var b=e.target.closest("button");i
  if(!confirm("¿Pausar las herramientas por "+t+"? No se puede quitar antes de que termine."))return;var o=load();o.pausa=Date.now()+h*36e5;save(o);pausaUI()});
 pausaUI();
 $("pdf").addEventListener("click",function(){var o=load(),b=this,hist=!$("vHist").hidden;if(!hasData(o)){$("msg").textContent="No hay jugadas registradas para descargar todavía.";return}
-var old=b.textContent;b.disabled=true;b.textContent="Generando…";if(hist){HL=1e9;histRender()}
-lib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",function(){return window.html2canvas})
-.then(function(){return lib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",function(){return window.jspdf&&window.jspdf.jsPDF})})
-.then(pdfDash).then(function(){$("msg").textContent="PDF listo."}).catch(function(){$("msg").textContent="No se pudo generar el PDF. Revisa tu conexión a internet e inténtalo de nuevo."})
-.then(function(){b.disabled=false;b.textContent=old;if(hist){HL=40;histRender()}})});
+var old=b.textContent;b.disabled=true;b.textContent="Generando…";
+pdfDash(o,hist).then(()=>{$("msg").textContent="PDF listo."}).catch(e=>{console.error(e);$("msg").textContent="No se pudo preparar el PDF. Revisa los archivos de la aplicación."})
+.finally(()=>{b.disabled=false;b.textContent=old})});
 $("clr").addEventListener("click",function(){$("clrq").hidden=false;$("clr").hidden=true});
 $("clrn").addEventListener("click",function(){$("clrq").hidden=true;$("clr").hidden=false});
-$("clry").addEventListener("click",function(){try{localStorage.removeItem(KEY);localStorage.setItem("qhln:nodemo","1")}catch(e){}espejo();$("clrq").hidden=true;$("clr").hidden=false;$("msg").textContent="Datos borrados. El dashboard quedó en cero.";render();hrsUI();tick();if(!$("vHist").hidden)histRender();window.scrollTo(0,0)});
-$("verEj").addEventListener("click",function(){try{localStorage.removeItem("qhln:nodemo")}catch(e){}render();if(!$("vHist").hidden)histRender()});
-var RZ=0,RW=innerWidth;addEventListener("resize",function(){if(innerWidth===RW)return;RW=innerWidth;clearTimeout(RZ);RZ=setTimeout(function(){render();if(!$("rpp").hidden)rpBuild()},150)});
-histInit();render();hrsUI();tick();route();resolvePend();setInterval(resolvePend,120000);window.addEventListener("hashchange",route);setInterval(tick,1000);window.addEventListener("storage",function(){render();hrsUI();tick()});
-})();
-</script><script>class QhlnMachine extends HTMLElement {
- connectedCallback(){
- if(this.shadowRoot)return;
- const shadow=this.attachShadow({mode:'open'});
- shadow.innerHTML=`<style>:host{display:block;width:100%;max-width:400px;aspect-ratio:500/784}svg{display:block;width:100%;height:100%}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="440 0 500 784" role="img" aria-label="Máquina de lotería QHLN con bolitas doradas en movimiento"><defs><clipPath id="chamber"><path d="M538 210H833V575Q685 609 538 575Z"/></clipPath><radialGradient id="ball"><stop stop-color="#fffbd4" offset="0"/><stop stop-color="#efd37a" offset=".27"/><stop stop-color="#b58127" offset=".6"/><stop stop-color="#654014" offset=".82"/><stop stop-color="#dec16c" offset="1"/></radialGradient><clipPath id="sphere"><circle cx="0" cy="0" r="15"/></clipPath></defs><image href="maquina.webp" x="0" y="0" width="1338" height="784"/><g clip-path="url(#chamber)" id="balls"></g></svg>`;
- const group=shadow.getElementById('balls');
- const ns='http://www.w3.org/2000/svg';
- this.balls=Array.from({length:90},(_,i)=>{
- const g=document.createElementNS(ns,'g');
- g.innerHTML=`<circle r="15" fill="url(#ball)"/><g clip-path="url(#sphere)"><image href="bolas.webp" x="-630" y="-322" width="1338" height="784"/></g>`;
- group.append(g);return {g,phase:i*2.39996,speed:.65+(i%7)*.09,rx:66+(i%5)*13,scale:.78+(i%4)*.085};
- });
- this.time=0;this.last=0;this.raf=0;this.visible=false;this.running=true;
- this.reduce=matchMedia('(prefers-reduced-motion: reduce)');
- this.draw=()=>{for(const p of this.balls){const t=this.time*p.speed+p.phase;
- const x=686+p.rx*Math.sin(t)*(.85+.15*Math.cos(t*.5+p.phase));
- const y=394+165*Math.sin(t*1.37+p.phase*.61);
- p.g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${p.scale})`);}};
- // Solo pide cuadros mientras se ve, está encendida y la pestaña está abierta; si no, queda quieta y no gasta batería.
- this.kick=()=>{if(this.raf)return;if(this.visible&&this.running&&!this.reduce.matches&&!document.hidden)this.raf=requestAnimationFrame(this.frame);else this.last=0;};
- this.frame=(now)=>{this.raf=0;const dt=this.last?Math.min((now-this.last)/1000,.05):0;this.last=now;this.time+=dt*2;this.draw();this.kick();};
- this.observer=new IntersectionObserver(([entry])=>{this.visible=entry.isIntersecting;this.kick();});this.observer.observe(this);
- document.addEventListener('visibilitychange',this.kick);this.reduce.addEventListener?.('change',this.kick);
- this.draw();
- }
- pause(){this.running=false;} play(){this.running=true;this.kick();}
- disconnectedCallback(){cancelAnimationFrame(this.raf);this.raf=0;this.observer?.disconnect();document.removeEventListener('visibilitychange',this.kick);this.reduce.removeEventListener?.('change',this.kick);}
+function borrarRegistro(){
+ const pausa=+load().pausa||0;
+ localStorage.setItem("qhln:registro-rev",String(Date.now()));
+ localStorage.removeItem("capafy:v2");
+ localStorage.removeItem("qhln:favoritos");
+ localStorage.removeItem("capafy:"+rdNow().date);
+ if(pausa>Date.now())localStorage.setItem(KEY,JSON.stringify({pausa,led:{}}));
+ else localStorage.removeItem(KEY);
+ localStorage.setItem("qhln:nodemo","1");
 }
-if(!customElements.get('qhln-machine'))customElements.define('qhln-machine',QhlnMachine);
-
-(function(){var k=document.querySelector(".tk");if(k&&"IntersectionObserver" in window)new IntersectionObserver(function(es){k.classList.toggle("lejos",!es[0].isIntersecting)}).observe(k)})();
-(function(){var b=document.getElementById("sfp"),m=document.getElementById("machine"),f=document.querySelector(".sf");if(!b||!m)return;
-b.addEventListener("click",function(){var p=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",p?"true":"false");b.textContent=p?"OFF":"ON";b.setAttribute("aria-label",p?"Reanudar animación":"Pausar animación");b.title=p?"Reanudar animación":"Pausar animación";f.classList.toggle("paused",p);if(m.pause){p?m.pause():m.play()}})})();
+$("clry").addEventListener("click",function(){
+ mostrandoEjemplo=false;try{borrarRegistro()}catch(e){$("msg").textContent="No se pudo completar el borrado en este navegador.";return}
+ RESMSG="";$("rmsg").textContent="";espejo();pausaUI();$("clrq").hidden=true;$("clr").hidden=false;
+ $("msg").textContent="Jugadas borradas. El dashboard quedó en cero.";render();hrsUI();tick();
+ if(!$("vHist").hidden)histRender();window.scrollTo(0,0);
+});
+$("salirDemo").addEventListener("click",function(){mostrandoEjemplo=false;render();if(!$("vHist").hidden)histRender()});
+$("verEj").addEventListener("click",function(){mostrandoEjemplo=true;render();if(!$("vHist").hidden)histRender()});
+var RZ=0,RW=innerWidth;addEventListener("resize",function(){if(innerWidth===RW)return;RW=innerWidth;clearTimeout(RZ);RZ=setTimeout(function(){render();if(!$("rpp").hidden)rpBuild()},150)});
+histInit();render();hrsUI();tick();route();resolvePend();setInterval(resolvePend,120000);window.addEventListener("hashchange",route);setInterval(tick,1000);window.addEventListener("storage",function(){pausaUI();render();hrsUI();tick()});
+})();
+</script><script>
 </script><script>(function(){var n=document.querySelector(".gn");if(!n)return;var b=n.querySelector(".gn-b");function c(){n.classList.remove("open");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(e){e.stopPropagation();var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});document.addEventListener("click",function(e){if(!n.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 </body></html>

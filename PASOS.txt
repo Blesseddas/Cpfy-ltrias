@@ -1,16 +1,8 @@
-PUNTO 4 + 19 LOTERIAS  -  NO SUBIR TODAVIA: mira la vista_previa y di "dale"
+QHLN · Antes de publicar
 
-Este paquete trae TODO lo pendiente junto (las 19 loterias nuevas ya estan dentro).
-Subir a GitHub (3 archivos, carpeta principal):
-  1. plantilla_app.html
-  2. actualizar_loterias.py
-  3. recolectar_loteriadela1.py
-NO subir app.html (lo genera el robot).
-
-Pasos:
-  1. https://github.com/Blesseddas/Cpfy-ltrias -> Add file -> Upload files, arrastra los 3 archivos.
-  2. Espera que termine la barra. Commit changes.
-  3. Espera que el robot termine (pestana Actions, circulo verde).
-  4. Abre Herramientas y pulsa Ctrl+F5.
-
-OPCIONAL (solo si no aparecen Anguila y Americanas despues del paso 3): carpeta "datos" de GitHub -> Add file -> Upload files, arrastra datos/extra.csv.
+1. Compara la rama de trabajo con main y conserva las actualizaciones de datos posteriores.
+2. Ejecuta las pruebas de README.md y revisa las alertas de las fuentes.
+3. Si cambia plantilla_app.html o cambian los datos, regenera los archivos derivados y comprueba los cortes de portada y estadísticas.
+4. Revisa Resultados, Herramientas y Mi panel en móvil y escritorio. Comprueba también el PDF con conexión y la primera carga sin caché.
+5. Revisa el conjunto completo de cambios, incluidos estilos, scripts, archivos de datos y pruebas. Publica cuando el responsable lo apruebe.
+6. Tras desplegar, comprueba el sitio y cada flujo en GitHub Actions. Conserva el identificador de la versión anterior para poder recuperarla.

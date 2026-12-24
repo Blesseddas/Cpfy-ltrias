@@ -70,7 +70,7 @@ var QHLNAvisos = (function () {
   function estado() {
     const o = jl("qhln:v1") || {}, c = jl("capafy:v2") || {}, led = {}, hr = horas(o), n = Math.round(+c.n);
     [hoyRD(), hoyRD(1)].forEach(d => { if (o.led && o.led[d]) led[d] = o.led[d]; });
-    return { prefs: envio(prefs(o), hr), led, lista: { l: typeof c.l === "string" && c.l ? c.l : "um", n: c.n === undefined ? 25 : n >= 1 ? Math.min(100, n) : 1 }, hor: hr.c, horas: hr.h, horasDom: hr.d, url: url() };
+    return { pausa: +o.pausa || 0, prefs: envio(prefs(o), hr), led, lista: { l: typeof c.l === "string" && c.l ? c.l : "um", n: c.n === undefined ? 25 : n >= 1 ? Math.min(100, n) : 1 }, hor: hr.c, horas: hr.h, horasDom: hr.d, url: url() };
   }
 
   // IndexedDB "qhln-avisos" (la misma base que lee sw.js)

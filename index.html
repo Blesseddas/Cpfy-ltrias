@@ -1,7 +1,8 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QHLN</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="es-DO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resultados de quinielas · QHLN</title>
+
 <meta name="description" content="Estadísticas descriptivas de 29 sorteos de quinielas: dominicanas, Anguila y Americanas. Sin predicciones.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c1126">
 <meta property="og:type" content="website"><meta property="og:site_name" content="QHLN"><meta property="og:locale" content="es_DO">
 <meta property="og:title" content="QHLN · Las quinielas del día, explicadas con datos reales">
 <meta property="og:description" content="Estadísticas de 29 sorteos: quinielas dominicanas, de Anguila y Americanas: qué números salen más, cuáles llevan más sin salir y cuánto cuesta jugarlos. Sin predicciones. Solo para mayores de 18 años.">
@@ -9,491 +10,117 @@
 <meta property="og:image" content="https://blesseddas.github.io/Cpfy-ltrias/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="QHLN: Las quinielas del día, explicadas con datos reales. Los números no mienten, pero tampoco adivinan. +18">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-/* Concepto: letrero de colmado dominicano. Fondo amarillo punteado, rótulo rojo inclinado, contornos negros y sombras duras. */
-:root{
-  --bg:#ffd23f; --dot:#f0bd1c; --sf:#ffffff; --ink:#171717; --mu:#4a4a4a;
-  --red:#d7261e; --blue:#1b5fd1; --on-red:#fff; --on-blue:#fff; --btn:#171717; --btn-fg:#ffd23f; --sh:#171717;
-  --font:"Geomini",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --ease:cubic-bezier(0.23,1,0.32,1);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#171717; --dot:#171717; --sf:#262626; --ink:#fff6d6; --mu:#c9c2a5;
-  --red:#ff4b3e; --blue:#6aa2ff; --on-red:#171717; --on-blue:#171717; --btn:#ffd23f; --btn-fg:#171717; --sh:#000; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#171717; --dot:#171717; --sf:#262626; --ink:#fff6d6; --mu:#c9c2a5;
-  --red:#ff4b3e; --blue:#6aa2ff; --on-red:#171717; --on-blue:#171717; --btn:#ffd23f; --btn-fg:#171717; --sh:#000; color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:24px;
-  background-image:radial-gradient(var(--dot) 2px,transparent 2px);background-size:18px 18px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1600px;margin:0 auto}
-@media (min-width:1100px){body{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{text-wrap:balance;font-weight:800;line-height:1.05}
-p{text-wrap:pretty}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--sf);padding:8px 12px;border:3px solid var(--ink)}
-.skip:focus{left:8px;z-index:20}
 
-/* barra */
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:24px}
-.logo{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:24px;line-height:32px;letter-spacing:2px;
-  padding:4px 12px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);transform:rotate(-2deg);text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btn-fg);font:700 16px/24px var(--font);
-  padding:12px 24px;border:3px solid var(--btn);box-shadow:4px 4px 0 var(--red);text-decoration:none;cursor:pointer;
-  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
-.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--red)}
-.btn.sm{font-size:14px;line-height:20px;padding:8px 16px}
 
-.gn{--gi:#171717;--gh:#d7261e;--gp:#fff;--gs:#171717;--gf:#1b5fd1;position:relative;display:flex;justify-content:flex-end;align-items:center;font-family:"Geomini",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gn{--gi:#fff6d6;--gh:#ff4b3e;--gp:#262626;--gs:#000;--gf:#6aa2ff}}
-:root[data-theme="dark"] .gn{--gi:#fff6d6;--gh:#ff4b3e;--gp:#262626;--gs:#000;--gf:#6aa2ff}
-.gn ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-.gn a{font-weight:800;font-size:16px;line-height:24px;color:var(--gi);text-decoration:none;padding:4px 0;border-bottom:3px solid transparent}
-.gn a:hover{border-bottom-color:var(--gh)}.gn a[aria-current=page]{border-bottom-color:var(--gi)}
-.gn a:focus-visible,.gn-b:focus-visible{outline:3px solid var(--gf);outline-offset:3px}
-.gn-b{display:none;background:none;border:0;padding:10px;cursor:pointer;flex-direction:column;gap:5px}
-.gn-b i{display:block;width:26px;height:3px;background:var(--gi)}
-@media (max-width:700px){.gn-b{display:flex}.gn ul{display:none;position:absolute;right:0;top:100%;z-index:40;flex-direction:column;gap:0;background:var(--gp);border:3px solid var(--gi);box-shadow:4px 4px 0 var(--gs);min-width:180px}.gn.open ul{display:flex}.gn li a{display:block;padding:12px 16px;border-bottom:0}.gn li a[aria-current=page]{background:#ffd23f;color:#171717}.gn li+li{border-top:2px dashed #bdbdbd}}
-/* hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:48px 96px}
-.hero h1{font-size:clamp(36px,5vw,76px);max-width:820px}
-.hero>.card{justify-self:end;width:100%;max-width:520px}
-.hero .sub{font-size:20px;line-height:28px;max-width:680px;margin-top:24px}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
-.proof{font-size:14px;line-height:20px;font-weight:500;color:var(--mu)}
-.card{background:var(--sf);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--sh);padding:24px;min-width:0}
-.balls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-.ball{aspect-ratio:1;max-width:64px;border-radius:50%;background:var(--red);color:var(--on-red);border:3px solid var(--ink);
-  display:grid;place-items:center;font-weight:800;font-size:20px;line-height:28px}
-.ball.b{background:var(--blue);color:var(--on-blue)}
-.card .k{font-size:16px;line-height:24px;font-weight:700;color:var(--ink)}
-.card .row{display:flex;justify-content:space-between;gap:16px;border-top:2px dashed #bdbdbd;margin-top:16px;padding-top:12px;font-weight:700}
-.tag{display:inline-block;background:var(--bg);color:var(--ink);border:2px solid var(--ink);padding:0 8px;font-size:12px;line-height:16px;font-weight:800;margin-left:8px;vertical-align:middle}
-
-/* secciones */
-section{padding-block:0 96px}
-h2{font-size:clamp(30px,4.6vw,36px);line-height:40px;max-width:680px}
-.lead{margin-top:16px;max-width:680px;color:var(--mu);font-size:18px;line-height:28px}
-.grid{display:grid;gap:24px;margin-top:40px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.card h3,.item h3{font-size:20px;line-height:28px}.item p{margin-top:8px;color:var(--mu)}.item{min-width:0}.grid.g3 .item:nth-child(-n+2) h3{font-size:24px;line-height:32px}.grid.g3 .item{padding-block:8px}
-.card p{margin-top:8px;color:var(--mu)}
-.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--ink);margin-right:8px}
-
-@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-.balls .ball{animation:pop .4s var(--ease) both}
-.balls .ball:nth-child(1){animation-delay:.25s}.balls .ball:nth-child(2){animation-delay:.3s}.balls .ball:nth-child(3){animation-delay:.35s}.balls .ball:nth-child(4){animation-delay:.4s}
-.balls .ball:nth-child(5){animation-delay:.45s}.balls .ball:nth-child(6){animation-delay:.5s}.balls .ball:nth-child(7){animation-delay:.55s}.balls .ball:nth-child(8){animation-delay:.6s}
-/* tagline */
-.tagline{padding-block:32px 64px}
-.tagline p{font-size:clamp(26px,4vw,40px);line-height:1.1;font-weight:800;max-width:560px;text-wrap:balance;color:var(--ink)}
-.tagline .w{transition:color .5s var(--ease)}
-.js .tagline .w{color:var(--ink)}
-.js .tagline .w.on{color:var(--ink)}
-
-/* pasos */
-.steps{counter-reset:s;list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.steps li{counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
-  background:var(--red);color:var(--on-red);border:3px solid var(--ink);font-weight:800;margin-bottom:16px}
-
-/* faq */
-details{background:var(--sf);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);padding:16px 24px;min-width:0}
-details+details{margin-top:16px}
-summary{cursor:pointer;font-weight:700;font-size:18px;line-height:28px;min-height:44px;display:flex;align-items:center}
-details p{margin-top:12px;color:var(--mu)}
-.faq{margin-top:40px;max-width:680px}
-@media (min-width:1100px){.faq{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;align-items:start}.faq details+details{margin-top:0}}
-
-/* cierre */
-.final{text-align:left}
-.final .card{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-footer{padding-block:0 48px;font-size:14px;line-height:20px;color:var(--ink)}
-footer .warn{background:var(--sf);border:3px solid var(--ink);padding:16px;margin-bottom:24px;box-shadow:4px 4px 0 var(--sh)}
-footer nav{display:flex;flex-wrap:wrap;gap:16px;font-weight:700;align-items:center}footer nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
-
-/* entradas */
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .rv{transform:none;transition:opacity .3s linear}
-  .btn,.tagline .w{transition:opacity .3s linear}.balls .ball{animation:none}
-  .btn:hover{transform:none}
-}
-@media (max-width:760px){
-  .hero{grid-template-columns:1fr;gap:40px;padding-block:24px 80px}
-  .g3,.steps{grid-template-columns:1fr}
-  section{padding-block:0 80px}
-}
-
-/* ===== Dinero 3D al pasar el cursor ===== */
-html,body{overflow-x:clip}.wrap{position:relative;z-index:1}.hero>*{min-width:0}.hero h1,.hero .sub{overflow-wrap:break-word}#m3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-.fx3{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;background:var(--sf);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);padding:10px 14px;font-size:13px;line-height:18px;max-width:280px}
-.fx3 button{margin-top:8px;font:700 14px/20px var(--font);min-height:44px;padding:8px 14px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);cursor:pointer;width:100%}
-.fx3 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media (hover:none){.fx3{display:none}}
-
-.sf{position:relative;z-index:1;width:100vw;margin-left:calc(50% - 50vw);background:#171717;color:#fff4dc;margin-top:48px;border-top:6px solid #d7261e;font-family:"Geomini",system-ui,sans-serif;font-size:15px;line-height:22px}
-.sf *{box-sizing:border-box}
-.sf .in{max-width:1008px;margin:0 auto;padding:48px 16px 24px}
-.sf .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px 40px}
-.sf h3{margin:0 0 14px;padding-bottom:10px;font-size:17px;line-height:24px;font-weight:800;color:#ffd23f;border-bottom:3px dotted rgba(255,210,63,.55)}
-.sf nav{display:block;margin:0;padding:0}.sf ul{list-style:none;margin:0;padding:0}.sf .two a{white-space:nowrap}
-.sf a{display:flex;align-items:center;min-height:44px;color:#fff4dc;text-decoration:none;font-weight:500}
-.sf a:hover{color:#ffd23f;text-decoration:underline;text-underline-offset:4px}
-.sf a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
-.sf .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.sf p{margin:0 0 12px;color:#e9ddc0}
-.sf .age{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:36px;padding:0 10px;background:#d7261e;color:#fff;border:3px solid #fff4dc;font-weight:800;transform:rotate(-3deg);margin-top:4px}
-.sf .legal{margin-top:36px;padding:16px;background:#fffdf4;color:#171717;border:3px solid #fff4dc;box-shadow:4px 4px 0 #d7261e;font-size:14px;line-height:20px}
-.sf .legal b{font-weight:800}
-.sf .bottom{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,244,220,.3);text-align:center;font-size:14px;color:#e9ddc0}
-.sf .bottom b{color:#fff4dc}
-@media (min-width:900px){.sf .cols{grid-template-columns:1fr 1.6fr 1.1fr 1fr}}@media (max-width:560px){.sf .two{grid-template-columns:1fr}.sf .two a{white-space:normal}}
-
-/* ===== Pie v2: cinta + máquina + columnas ===== */
-.sf{background-color:#171717;background-image:radial-gradient(rgba(255,210,63,.15) 1.4px,transparent 1.5px);background-size:22px 22px;border-top:0}
-.tk{background:#d7261e;color:#fff4dc;overflow:hidden;border-block:3px solid #171717}
-.tk .trk{display:flex;width:max-content;animation:tk 80s linear infinite;will-change:transform}
-.tk:hover .trk{animation-play-state:paused}
-.tk ul{display:flex;align-items:center;margin:0;padding:0;list-style:none;flex:none}
-.tk li{display:flex;align-items:center;gap:18px;padding:12px 18px 12px 0;font-weight:800;font-size:18px;line-height:24px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.tk li::after{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b0,#e2a92f 55%,#8a5a0c);border:2px solid #171717;flex:none}
-@keyframes tk{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.tk .trk{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.tk .trk ul[aria-hidden]{display:none}}
-.sf .in{max-width:1632px;padding:0 16px 24px}@media (min-width:1100px){.sf .in{max-width:1664px;padding:0 32px 24px}}
-.sf .hd2{margin:0;padding:44px 0 28px;text-align:center;text-transform:none;letter-spacing:0;font-family:"Geomini",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,3.7vw,50px);line-height:1.1;color:#fff;text-wrap:balance}@media (min-width:760px){.sf .hd2{white-space:nowrap}}
-.sf .hd2 span{color:#ffd23f}
-.sf .row1{display:grid;grid-template-columns:minmax(0,320px) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.6fr);align-items:stretch}
-.sf .row1>nav{padding:8px 24px 8px;border-left:2px dotted rgba(255,210,63,.7);min-width:0}
-.sf .row1>nav:nth-of-type(1){margin-left:0}
-.sf .row1 h3{font-size:clamp(20px,2vw,26px);line-height:1.2;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dotted #ffd23f}
-.sf .row1 a{font-size:16px;min-height:48px}.sf .row1 .two a{white-space:nowrap}
-.sf .row1 .two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:0 24px}
-
-.mq{display:flex;align-items:flex-end;padding:0}
-.mq .stage{position:relative;width:100%;max-width:340px;aspect-ratio:360/430}
-.mq canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mq .glow{position:absolute;left:50%;bottom:6%;width:90%;height:18%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,210,63,.35),transparent 70%);pointer-events:none}
-.sf .sep{border:0;border-top:2px dotted rgba(255,210,63,.7);margin:20px 0}
-.sf .calma{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:4px 8px}
-.sf .calma .age{margin:0;flex:none}
-.sf .calma h3{margin:0;padding:0 24px;border:0;border-inline:2px dotted rgba(255,210,63,.7);font-size:clamp(20px,2vw,26px);flex:none}
-.sf .calma p{margin:0;font-size:17px;line-height:26px;color:#fff4dc;flex:1 1 280px}
-.sf .legal{margin-top:20px;border:3px solid #ffd23f;box-shadow:none;font-size:15px;line-height:24px;padding:18px 20px}
-@media (max-width:1000px){.sf .row1{grid-template-columns:repeat(2,minmax(0,1fr))}.sf .row1>nav:nth-of-type(3){grid-column:1/-1;border-left:0;padding-left:0;margin-top:8px}.mq{grid-column:1/-1;justify-content:center;padding-bottom:16px}.sf .row1>nav:nth-of-type(1){border-left:0;padding-left:0}}
-@media (max-width:700px){.sf .row1{grid-template-columns:1fr}.sf .row1 .two a{white-space:normal}.sf .row1>nav:nth-of-type(2){border-left:0;padding-left:0}.sf .row1>nav{border-left:0;padding:8px 0 16px}.sf .calma h3{border-inline:0;padding:0}}
-
-.sf{background-image:radial-gradient(rgba(255,210,63,.05) 1px,transparent 1.1px)!important;background-size:16px 16px!important}
-.mq{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:8px 8px 0 0}
-.mq .frame{width:100%;max-width:340px;line-height:0;mix-blend-mode:screen}
-.mq qhln-machine{display:block;width:100%;max-width:none}
-.mq{position:relative}
-.sfp{position:absolute;left:10px;bottom:10px;width:48px;height:48px;border-radius:50%;padding:0;font:800 12px/1 "Geomini",system-ui,sans-serif;letter-spacing:.5px;color:#2a1a00;background:radial-gradient(circle at 35% 30%,#fff1a8,#ffd23f 45%,#b8860b);border:2px solid #7a5200;box-shadow:0 3px 0 #5a3c00,0 0 14px rgba(255,210,63,.45);cursor:pointer}
-.sfp:hover{animation:shk .45s ease-in-out infinite}
-.sfp:active{transform:translateY(2px);box-shadow:0 1px 0 #5a3c00}
-.sfp[aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#d9d2bd,#9b927a 50%,#5c553f);box-shadow:0 3px 0 #3a3526;color:#1b1810}
-.sfp:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@keyframes shk{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg) translateX(-1px)}40%{transform:rotate(10deg) translateX(1px)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
-@media(prefers-reduced-motion:reduce){.sfp:hover{animation:none}}
-.sf.paused .tk .trk,.tk.lejos .trk{animation-play-state:paused}
-@media (max-width:1000px){.mq{align-items:center}}
-/* ===== fin pie v2 ===== */
-.card .stat{margin:0;font-size:36px;line-height:40px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-/* Resultados de hoy (de hoy.json, el mismo archivo que usa la herramienta) */
-.hoyd{margin-top:12px;font-size:20px;line-height:28px;font-weight:700}.hoyd::first-letter{text-transform:uppercase}
-#hoyres .lead{margin-top:4px;font-size:16px;line-height:24px}#hoyres .sxi .btn{margin-top:20px}
-.hw{container-type:inline-size;margin-top:24px}
-.hres{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-@container (min-width:676px){.hres{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@container (min-width:808px){.hres.c5{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.hres li{background:var(--sf);border:3px solid var(--ink);padding:12px 10px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.hres b{font-size:15px;line-height:20px}.hres .bs{display:flex;gap:6px}
-.hres .bs span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--red);color:var(--on-red);border:3px solid var(--ink);font-variant-numeric:tabular-nums}
-.hres .pend{color:var(--mu);font-size:14px;line-height:20px}
-/* Secciones en dos columnas: el título a la izquierda y el contenido a la derecha, todo alineado al mismo borde,
-   para no dejar media pantalla vacía. Debajo de 1100 px vuelven a una sola columna. */
-@media (min-width:1100px){
-  .sx{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);column-gap:48px;align-items:start}
-  .sx[hidden]{display:none}
-  .sx>.sxi{grid-column:1;grid-row:1/span 4;position:sticky;top:24px}
-  .sx>:not(.sxi){grid-column:2}
-  .sx>.grid,.sx>.steps,.sx>.faq,.sx>.hw{margin-top:0}
-  .sx .g3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-  .sx .faq{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
-}
-.tagline p{max-width:none}
-</style><link rel="preload" href="fuentes/geomini-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fuentes.css">
-</head><body>
-
+<link rel="stylesheet" href="fuentes.css"><link rel="stylesheet" href="qhln.css"><link rel="stylesheet" href="portada.css">
+<link rel="stylesheet" href="pie.css">
+</head><body class="home">
 <a class="skip" href="#main">Ir al contenido</a>
-<div class="wrap">
-  <header class="nav">
-    <a class="logo" href="#main" aria-label="QHLN, inicio">QHLN</a>
-    <nav class="gn" aria-label="Principal"><button class="gn-b" type="button" aria-expanded="false" aria-controls="gn-l" aria-label="Abrir menú"><i></i><i></i><i></i></button><ul id="gn-l"><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="app.html">Herramientas</a></li><li><a href="dashboard.html">Mi dashboard</a></li></ul></nav>
-  </header>
-
-  <main id="main">
-    <div class="hero">
-      <div class="rv">
-        <h1>Las quinielas del día, explicadas con datos reales.</h1>
-        <p class="sub">QHLN reúne cerca de <span data-q="redondo">21,400</span> sorteos de 29 quinielas (dominicanas, Anguila y Americanas) y te muestra qué números salen más, cuáles llevan más tiempo sin salir y cuánto te costaría jugarlos.</p>
-        <div class="cta">
-          <a class="btn" href="app.html">Ver las estadísticas de hoy</a>
-          <span class="proof">Gratis. Solo para mayores de 18 años.</span>
-        </div>
-      </div>
-      <div class="card rv" role="group" aria-label="Ejemplo de la lista de números comunes">
-        <div class="k">Lista de números comunes · ejemplo</div>
-        <div class="balls" aria-hidden="true">
-          <div class="ball">14</div><div class="ball b">28</div><div class="ball">43</div><div class="ball b">19</div>
-          <div class="ball">16</div><div class="ball b">64</div><div class="ball">37</div><div class="ball b">53</div>
-        </div>
-        <div class="row"><span>La Primera Día ×1</span><span>RD$5</span></div>
-        <div class="row"><span>La Suerte Día ×3 <span class="tag">2DA</span></span><span>RD$15</span></div>
-        <div class="row"><span>Costo del día</span><span>RD$330</span></div>
-      </div>
+<header class="qhead"><div class="qwidth">
+ <a href="index.html" class="identity" aria-label="QHLN, inicio"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="19" r="15" stroke="#ffcf42" stroke-width="7" fill="none"/><path d="M20 20l16 16" stroke="#ffcf42" stroke-width="7.5"/><circle cx="16" cy="16" r="3.9" fill="#ffcf42"/></svg>QHLN</a>
+ <nav class="qnav" aria-label="Principal"><a href="index.html" aria-current="page">Resultados</a><a href="app.html">Herramientas</a><a href="dashboard.html">Mi panel</a></nav>
+ <div class="qside"><a href="index.html#t-faq" aria-label="Preguntas frecuentes"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v.01"/></svg><span>Ayuda</span></a><span class="qage">18+</span></div>
+</div></header>
+<main id="main">
+<section class="hero">
+ <div class="sky" aria-hidden="true"></div>
+ <div class="qwidth stage">
+  <div class="story">
+   <div class="geo"><span class="flag" aria-hidden="true"></span> República Dominicana</div>
+   <h1>Resultados de<br><em>quinielas</em></h1>
+   <p>Consulta los premios de <strong id="coverage">29 sorteos</strong> de República Dominicana, Anguila y Estados Unidos.</p>
+   <div class="actions"><a class="primary" href="#sorteos">Ver resultados <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="plain" href="app.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V4m0 16h18M8 15V9m5 6V4m5 11v-4"/></svg> Estadísticas</a></div>
+  </div>
+  <div class="showcase" aria-label="Sorteo destacado" role="group">
+   <div class="constellation" aria-hidden="true">
+    <svg viewBox="0 0 680 376" fill="none">
+     <defs><linearGradient id="light"><stop stop-color="#f7c05a" stop-opacity="0"/><stop offset=".47" stop-color="#edd487" stop-opacity=".78"/><stop offset="1" stop-color="#aeafff" stop-opacity=".08"/></linearGradient></defs>
+     <g transform="rotate(-16 340 188)" stroke="url(#light)">
+     <ellipse cx="340" cy="188" rx="329" ry="121"/><ellipse cx="340" cy="188" rx="360" ry="132" opacity=".4"/>
+     <ellipse cx="340" cy="188" rx="401" ry="146" opacity=".3" stroke-dasharray="2 6"/>
+     <circle cx="99" cy="273" r="3.7" fill="#ffe39a"/><circle cx="583" cy="107" r="3" fill="#fff"/></g>
+     <path fill="#fff6d4" d="M96 78q0 12 11 12-11 0-11 12 0-12-11-12 11 0 11-12M593 210q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9"/>
+    </svg>
+   </div>
+   <div class="feature">
+    <div class="feature-meta" id="feature-meta">Último resultado</div>
+    <div class="prizes" id="prizes" aria-live="polite" aria-atomic="true">
+    <div class="p0"><div class="orb"><b>–</b></div><span>Primer premio</span></div>
+<div class="p1"><div class="orb"><b>–</b></div><span>Segundo premio</span></div>
+<div class="p2"><div class="orb"><b>–</b></div><span>Tercer premio</span></div>
     </div>
-
-    <section id="hoyres" class="sx" aria-labelledby="t-hoy" hidden>
-      <div class="sxi">
-        <h2 id="t-hoy">Resultados de hoy</h2>
-        <p class="hoyd" id="hoyd"></p>
-        <p class="lead" id="hoyf"></p>
-        <a class="btn sm" href="app.html">Ver las estadísticas</a>
-      </div>
-      <div class="hw"><ul class="hres" id="hoyl"></ul></div>
-    </section>
-
-    <section class="sx" aria-labelledby="t-ben">
-      <div class="rv sxi">
-        <h2 id="t-ben">Todo lo que miras antes de jugar, en una sola página.</h2>
-        <p class="lead">Datos de tres fuentes reunidos en un solo lugar: cada quiniela, cada número y cada costo.</p>
-      </div>
-      <div class="grid g3">
-        <article class="item rv"><h3><span class="dot"></span>Plan del día</h3><p>Cada quiniela con los números mejor puntuados y el gasto total antes de que juegues.</p></article>
-        <article class="item rv"><h3><span class="dot"></span>Generador de palé y tripleta</h3><p>Elige hasta 25 números y mira cuántas combinaciones han salido, con la quiniela y la posición de cada una.</p></article>
-        <article class="item rv"><h3><span class="dot"></span>Aciertos recientes</h3><p>Compara 3, 7, 15 o 30 días y ve cuánto gastaste, cuánto ganaste y cuál fue la ganancia neta.</p></article>
-        <article class="item rv"><h3><span class="dot"></span>Top 10 de la semana</h3><p>Los diez números mejor puntuados para jugar toda la semana, con los que ya salieron y las semanas anteriores.</p></article>
-        <article class="item rv"><h3><span class="dot"></span>Multiplicador y control</h3><p>Multiplica de ×1 a ×99 y marca cada quiniela como jugada o no jugada. Un aviso salta al pasar de RD$25,000.</p></article>
-        <article class="item rv"><h3><span class="dot"></span>Descarga en PDF</h3><p>Baja tu lista de números comunes en tres tarjetas y llévala contigo a la banca.</p></article>
-      </div>
-      <p class="lead rv" style="margin-top:18px">“Calientes” o “mejor puntuados” describen lo que pasó en el historial. No significan que ese número tenga más probabilidad de salir: cada número tiene la misma en cada sorteo.</p>
-    </section>
-
-    <div class="tagline" id="tagline">
-      <p>Los números no mienten, pero tampoco adivinan.</p>
+    <div class="rotator"><button id="older" type="button" aria-label="Sorteo anterior"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+     <div><a id="featured" href="#sorteos">Consultando resultados</a><span id="stamp"></span></div>
+     <button id="newer" type="button" aria-label="Sorteo siguiente"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
-
-    <section class="sx" aria-labelledby="t-how">
-      <h2 id="t-how" class="rv sxi">Tres pasos y ya sabes qué dicen los datos.</h2>
-      <ol class="steps">
-        <li class="rv"><h3>Escoge la quiniela</h3><p class="lead" style="margin-top:8px;font-size:16px;line-height:24px">Desde Anguila 8 AM hasta Americanas New York Noche, con el historial de cada una.</p></li>
-        <li class="rv"><h3>Mira el ranking</h3><p class="lead" style="margin-top:8px;font-size:16px;line-height:24px">Combinamos qué tan seguido sale un número y cuánto lleva sin salir.</p></li>
-        <li class="rv"><h3>Decide con calma</h3><p class="lead" style="margin-top:8px;font-size:16px;line-height:24px">Ves el costo y el posible premio antes de tocar un peso.</p></li>
-      </ol>
-    </section>
-
-    <section class="sx" aria-labelledby="t-num">
-      <h2 id="t-num" class="rv sxi">Datos de dos años completos.</h2>
-      <div class="grid g3">
-        <div class="card rv"><p class="stat" data-q="total">21,419</p><p>sorteos analizados entre el <span data-q="desde">31/10/2024</span> y el <span data-q="hasta">23/12/2026</span>.</p></div>
-        <div class="card rv"><p class="stat">29</p><p>sorteos: 10 dominicanas, 15 de Anguila y 4 de Americanas, todos con su historial desde octubre de 2024.</p></div>
-        <div class="card rv"><p class="stat">72 %</p><p>es el retorno teórico promedio: por cada RD$1 jugado a un número se esperan RD$0.72 en premios a largo plazo, con pagos 60/8/4 (Resolución DM-782-2018). No es una devolución garantizada: puedes perder todo lo jugado, y no incluye retenciones.</p></div>
-      </div>
-    </section>
-
-    <section class="sx" aria-labelledby="t-faq">
-      <h2 id="t-faq" class="rv sxi">Preguntas frecuentes</h2>
-      <div class="faq">
-        <details open><summary>¿QHLN me dice qué número va a salir?</summary><p>No. Nadie puede saberlo. Cada sorteo es aleatorio e independiente, y todos los números tienen la misma probabilidad. QHLN describe lo que ya pasó.</p></details>
-        <details><summary>¿Entonces para qué sirve?</summary><p>Para ordenar la información y ver el costo real de jugar. Puedes comparar lo que gastas con lo que pagan las quinielas antes de decidir.</p></details>
-        <details><summary>¿Los datos son oficiales?</summary><p>Vienen de EnLotería, Lotería de la 1 y Datos Abiertos RD, y se verifican parcialmente con otras fuentes. No están certificados por actas notariales.</p></details>
-        <details><summary>¿Cuánto paga cada jugada?</summary><p>Usamos la escala de la Resolución DM-782-2018: quiniela 60, 8 y 4; palé 1000, 1000 y 100; tripleta 20000 y 100, por cada RD$1. Confirma los premios en tu banca.</p></details>
-        <details><summary>¿Cuesta algo?</summary><p>No. La página es gratis y no pide registro.</p></details>
-        <details><summary>¿Puedo jugar con esto y ganar siempre?</summary><p>No. En promedio se pierde dinero, y subir el monto después de perder aumenta la pérdida. Juega solo lo que puedas permitirte perder.</p></details>
-      </div>
-    </section>
-
-    <section class="final" aria-labelledby="t-end">
-      <div class="card rv">
-        <div>
-          <h2 id="t-end">Mira lo que dicen los números hoy.</h2>
-          <p class="lead">Sin registro, sin costo y sin promesas.</p>
-        </div>
-        <a class="btn" href="app.html">Ver las estadísticas de hoy</a>
-      </div>
-    </section>
-  </main>
-</div>
-<footer class="sf" id="aviso" aria-label="Pie de página"><div class="tk" role="region" aria-label="Quinielas que cubre QHLN"><div class="trk"><ul><li>Anguila 8 AM</li><li>Anguila 9 AM</li><li>Anguila 10 AM Mañanero</li><li>Anguila 11 AM</li><li>La Primera Día</li><li>Anguila 12 PM</li><li>La Suerte Día</li><li>Real Día</li><li>Anguila 1 PM</li><li>Loteka Día</li><li>Anguila 2 PM</li><li>Nacional Gana Más</li><li>Americanas Florida Tarde</li><li>Anguila 3 PM</li><li>Americanas New York Tarde</li><li>Anguila 4 PM</li><li>Anguila 5 PM</li><li>La Suerte Tarde</li><li>Anguila 6 PM</li><li>La Primera Noche</li><li>Anguila 7 PM</li><li>Loteka Noche</li><li>Anguila 8 PM</li><li>Nacional Noche</li><li>Leidsa Quiniela</li><li>Anguila 9 PM</li><li>Anguila 10 PM</li><li>Americanas Florida Noche</li><li>Americanas New York Noche</li></ul><ul aria-hidden="true"><li>Anguila 8 AM</li><li>Anguila 9 AM</li><li>Anguila 10 AM Mañanero</li><li>Anguila 11 AM</li><li>La Primera Día</li><li>Anguila 12 PM</li><li>La Suerte Día</li><li>Real Día</li><li>Anguila 1 PM</li><li>Loteka Día</li><li>Anguila 2 PM</li><li>Nacional Gana Más</li><li>Americanas Florida Tarde</li><li>Anguila 3 PM</li><li>Americanas New York Tarde</li><li>Anguila 4 PM</li><li>Anguila 5 PM</li><li>La Suerte Tarde</li><li>Anguila 6 PM</li><li>La Primera Noche</li><li>Anguila 7 PM</li><li>Loteka Noche</li><li>Anguila 8 PM</li><li>Nacional Noche</li><li>Leidsa Quiniela</li><li>Anguila 9 PM</li><li>Anguila 10 PM</li><li>Americanas Florida Noche</li><li>Americanas New York Noche</li></ul></div></div><div class="in">
-<h2 class="hd2"><span>Los números no mienten,</span> pero tampoco adivinan.</h2>
-<div class="row1">
-<div class="mq"><div class="frame"><qhln-machine id="machine"><img src="maquina.webp" alt="Máquina de lotería QHLN" width="1338" height="784" style="display:block;width:100%;height:auto;aspect-ratio:500/784;object-fit:cover;object-position:52.5% 0"></qhln-machine></div><button type="button" class="sfp" id="sfp" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación">ON</button></div>
-<nav aria-labelledby="sf1"><h3 id="sf1">Ayuda</h3><ul><li><a href="index.html#t-how">Cómo funciona</a></li><li><a href="index.html#t-faq">Preguntas frecuentes</a></li><li><a href="index.html#t-num">De dónde salen los datos</a></li><li><a href="#aviso">Aviso legal</a></li><li><a href="terminos.html">Términos de uso</a></li><li><a href="privacidad.html">Privacidad</a></li></ul></nav>
-<nav aria-labelledby="sf3"><h3 id="sf3">Herramientas</h3><ul><li><a href="app.html#lista">Lista de números comunes</a></li><li><a href="app.html#plan">Plan del día</a></li><li><a href="app.html#pale">Generador de palé</a></li><li><a href="app.html#tripleta">Generador de tripleta</a></li><li><a href="app.html#aciertos">Aciertos recientes</a></li><li><a href="app.html#semana">Top 10 de la semana</a></li><li><a href="app.html#buscar">Buscar un número</a></li><li><a href="app.html#pdf">Descargar PDF</a></li><li><a href="dashboard.html">Mi dashboard</a></li></ul></nav>
-<nav aria-labelledby="sf2"><h3 id="sf2">Quinielas</h3><ul class="two"><li><a href="app.html#quiniela=Anguila%208%20AM">Anguila 8 AM</a></li><li><a href="app.html#quiniela=Anguila%209%20AM">Anguila 9 AM</a></li><li><a href="app.html#quiniela=Anguila%2010%20AM%20Ma%C3%B1anero">Anguila 10 AM Mañanero</a></li><li><a href="app.html#quiniela=Anguila%2011%20AM">Anguila 11 AM</a></li><li><a href="app.html#quiniela=La%20Primera%20D%C3%ADa">La Primera Día</a></li><li><a href="app.html#quiniela=Anguila%2012%20PM">Anguila 12 PM</a></li><li><a href="app.html#quiniela=La%20Suerte%20D%C3%ADa">La Suerte Día</a></li><li><a href="app.html#quiniela=Real%20D%C3%ADa">Real Día</a></li><li><a href="app.html#quiniela=Anguila%201%20PM">Anguila 1 PM</a></li><li><a href="app.html#quiniela=Loteka%20D%C3%ADa">Loteka Día</a></li><li><a href="app.html#quiniela=Anguila%202%20PM">Anguila 2 PM</a></li><li><a href="app.html#quiniela=Nacional%20Gana%20M%C3%A1s">Nacional Gana Más</a></li><li><a href="app.html#quiniela=Americanas%20Florida%20Tarde">Americanas Florida Tarde</a></li><li><a href="app.html#quiniela=Anguila%203%20PM">Anguila 3 PM</a></li><li><a href="app.html#quiniela=Americanas%20New%20York%20Tarde">Americanas New York Tarde</a></li><li><a href="app.html#quiniela=Anguila%204%20PM">Anguila 4 PM</a></li><li><a href="app.html#quiniela=Anguila%205%20PM">Anguila 5 PM</a></li><li><a href="app.html#quiniela=La%20Suerte%20Tarde">La Suerte Tarde</a></li><li><a href="app.html#quiniela=Anguila%206%20PM">Anguila 6 PM</a></li><li><a href="app.html#quiniela=La%20Primera%20Noche">La Primera Noche</a></li><li><a href="app.html#quiniela=Anguila%207%20PM">Anguila 7 PM</a></li><li><a href="app.html#quiniela=Loteka%20Noche">Loteka Noche</a></li><li><a href="app.html#quiniela=Anguila%208%20PM">Anguila 8 PM</a></li><li><a href="app.html#quiniela=Nacional%20Noche">Nacional Noche</a></li><li><a href="app.html#quiniela=Leidsa%20Quiniela">Leidsa Quiniela</a></li><li><a href="app.html#quiniela=Anguila%209%20PM">Anguila 9 PM</a></li><li><a href="app.html#quiniela=Anguila%2010%20PM">Anguila 10 PM</a></li><li><a href="app.html#quiniela=Americanas%20Florida%20Noche">Americanas Florida Noche</a></li><li><a href="app.html#quiniela=Americanas%20New%20York%20Noche">Americanas New York Noche</a></li></ul></nav>
-</div>
-<hr class="sep">
-<div class="calma"><span class="age" aria-label="Solo para mayores de 18 años">+18</span><h3>Juega con calma</h3><p>Juega solo con dinero que puedas perder. Si el juego te afecta, busca ayuda profesional.</p></div>
-<div class="legal"><b>Aviso:</b> QHLN es un portal informativo y de entretenimiento para mayores de 18 años. No predice resultados, no garantiza premios y no vende jugadas. Cada sorteo es aleatorio e independiente. Las cifras de pagos siguen la Resolución DM-782-2018 y conviene confirmarlas con tu banca.</div>
-<div class="bottom">© 2026 <b>QHLN</b> · Que Hablen los Números<br>Los números no mienten, pero tampoco adivinan.</div>
-</div></footer>
-
-<script>
-document.documentElement.classList.add("js");
-(function(){
-  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var p=document.querySelector("#tagline p"),words=p.textContent.trim().split(/\s+/);
-  p.innerHTML=words.map(function(w){return '<span class="w">'+w+'</span>'}).join(" ");
-  var ws=p.querySelectorAll(".w");
-  if(!("IntersectionObserver" in window)||reduce){ws.forEach(function(w){w.classList.add("on")});
-    document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});return}
-  var wo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
-    var i=[].indexOf.call(ws,e.target);setTimeout(function(){e.target.classList.add("on")},i*60);wo.unobserve(e.target)}})},{rootMargin:"0px 0px -35% 0px"});
-  ws.forEach(function(w){wo.observe(w)});
-  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
-  document.querySelectorAll(".rv").forEach(function(e,i){e.style.transitionDelay=(i%3)*60+"ms";ro.observe(e)});
-})();
-</script>
-
+   </div>
+  </div>
+ </div>
+</section>
+<section class="qwidth results" id="sorteos" aria-labelledby="t-hoy">
+ <div class="rhead">
+  <div><h2 id="t-hoy">Resultados por sorteo</h2>
+   <div class="update"><span id="source" role="status">Cargando el historial…</span><button id="refresh" type="button" aria-label="Actualizar resultados" title="Actualizar resultados"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button></div>
+  </div>
+  <div class="dates" role="group" aria-label="Día de consulta">
+   <button id="prev-day" aria-label="Día anterior"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+   <label><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m2 0h1M7 17h2m3 0h2"/></svg><span id="today"></span><input type="date" id="calendar" aria-label="Cambiar la fecha"></label>
+   <button id="next-day" aria-label="Día siguiente"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+ </div>
+ <div class="toolbar">
+  <div class="filters" role="group" aria-label="Filtrar resultados">
+   <button data-kind="all" aria-pressed="true">Todos</button>
+   <button data-kind="rd" aria-pressed="false">Dominicanas</button>
+   <button data-kind="ai" aria-pressed="false">Anguila</button>
+   <button data-kind="us" aria-pressed="false">Americanas</button>
+   <button data-kind="fav" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 15 9 21.8 10 17 14.6 18 21 12 17.9 6 21 7 14.6 2.2 10 9 9Z"/></svg> Favoritos</button>
+  </div>
+  <label class="finder"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 10.5A8 8 0 1 1 2.5 10.5a8 8 0 0 1 16 0ZM16 16l5 5"/></svg><input type="search" id="look" aria-label="Buscar sorteo o número" placeholder="Buscar sorteo o número" autocomplete="off"><kbd>/</kbd></label>
+ </div>
+ <p class="sr" aria-live="polite" id="how-many"></p>
+ <p id="notice" hidden></p>
+ <div id="grid"></div>
+ <div id="empty" hidden><h3></h3><p></p><button type="button">Ver todos</button></div>
+ <button class="more" type="button" id="more" hidden>Mostrar más</button>
+ <template id="card">
+  <article class="draw">
+   <div class="draw-head"><span class="seal" aria-hidden="true"></span>
+    <div class="names"><h3></h3><div class="meta"></div></div>
+    <button type="button" aria-pressed="false" class="fav"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 15 9 21.8 10 17 14.6 18 21 12 17.9 6 21 7 14.6 2.2 10 9 9Z"/></svg></button></div>
+   <div class="numbers"></div>
+   <a class="details">Ver estadísticas <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </article>
+ </template>
+ <noscript>Activa JavaScript para filtrar los sorteos. También puedes <a href="datos/quinielas.csv">descargar el historial</a>.</noscript>
+</section>
+<section class="utilities" id="t-how">
+ <div class="qwidth">
+  <h2>Explora el historial</h2>
+  <p>Consulta <strong data-q="total">21,419</strong> sorteos entre el <span data-q="desde">31/10/2024</span> y el <span data-q="hasta">23/12/2026</span>.</p>
+  <div class="paths">
+  <a href="app.html#buscar"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 10.5A8 8 0 1 1 2.5 10.5a8 8 0 0 1 16 0ZM16 16l5 5"/></svg><strong>Buscar un número <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong><span>Consulta cuándo salió y en qué posición.</span></a>
+<a href="app.html#lista"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg><strong>Comparar quinielas <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong><span>Revisa las listas y el costo de cada combinación.</span></a>
+<a href="dashboard.html#historial"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V4m0 16h18M8 15V9m5 6V4m5 11v-4"/></svg><strong>Mi historial <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong><span>Consulta los gastos y premios que registraste.</span></a>
+  </div>
+  <nav aria-label="Otras herramientas"><a href="app.html#plan">Plan del día</a><a href="app.html#pale">Palé</a><a href="app.html#tripleta">Tripleta</a><a href="app.html#semana">Top semanal</a><a href="app.html#aciertos">Aciertos recientes</a><a href="app.html#pdf">Informe PDF</a></nav>
+ </div>
+</section>
+<section id="t-faq" class="qwidth faq">
+ <h2>Preguntas frecuentes</h2>
+ <div>
+ <details><summary>¿Cómo consulto otra fecha?</summary><p>Usa las flechas junto a la fecha o abre el calendario. Para explorar más allá del último mes, visita <a href="app.html">Herramientas</a>.</p></details>
+ <details id="t-num"><summary>¿De dónde vienen los resultados?</summary><p>El historial reúne datos de EnLotería, <a href="https://loteriadela1.com/datos-abiertos">Lotería de la 1</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) y Datos Abiertos RD. QHLN organiza y compara esas fuentes. Para cobrar un premio, confirma el resultado con el operador.</p></details>
+ <details><summary>¿Qué significa «Preliminar»?</summary><p>Hemos recibido esos números de Lotería de la 1 y falta contrastarlos. Pueden cambiar antes de la revisión diaria.</p></details>
+ <details><summary>¿Qué se guarda en mi dispositivo?</summary><p>Los favoritos y los registros del panel quedan en este navegador. No necesitas una cuenta. <a href="privacidad.html">Ver privacidad</a>.</p></details>
+ <details><summary>¿El historial permite predecir el próximo resultado?</summary><p>No. Cada sorteo es independiente. Las estadísticas describen resultados anteriores y no garantizan premios.</p></details>
+ </div>
+</section>
+</main>
+<footer class="pie-q" id="aviso" aria-label="Pie de página"><a href="index.html">QHLN · Resultados</a></footer>
+<script id="portada-base" type="application/json">{"2026-11-22":{"Anguila 8 PM":["81","91","02"],"Anguila 9 AM":["29","01","13"],"Anguila 9 PM":["28","31","36"],"La Primera D\u00eda":["47","28","52"],"La Primera Noche":["16","60","60"],"La Suerte D\u00eda":["09","12","05"],"Loteka D\u00eda":["76","05","72"],"Leidsa Quiniela":["01","54","78"],"Loteka Noche":["27","82","61"],"Nacional Gana M\u00e1s":["32","33","22"],"Nacional Noche":["46","42","94"],"Anguila 8 AM":["72","45","81"],"La Suerte Tarde":["04","69","71"],"Anguila 7 PM":["21","66","31"],"Real D\u00eda":["77","59","13"],"Anguila 5 PM":["77","86","71"],"Americanas Florida Noche":["14","58","96"],"Americanas Florida Tarde":["82","11","90"],"Americanas New York Noche":["13","15","28"],"Americanas New York Tarde":["24","14","20"],"Anguila 1 PM":["46","32","38"],"Anguila 10 AM Ma\u00f1anero":["36","41","14"],"Anguila 6 PM":["75","27","27"],"Anguila 11 AM":["23","41","05"],"Anguila 12 PM":["83","63","08"],"Anguila 2 PM":["79","07","21"],"Anguila 3 PM":["92","79","93"],"Anguila 4 PM":["83","77","18"],"Anguila 10 PM":["51","58","04"]},"2026-11-23":{"Anguila 8 PM":["96","73","75"],"Anguila 9 AM":["35","46","98"],"Anguila 9 PM":["99","66","19"],"La Primera D\u00eda":["84","13","03"],"La Primera Noche":["54","14","64"],"La Suerte D\u00eda":["39","14","18"],"Loteka D\u00eda":["41","83","97"],"Leidsa Quiniela":["59","03","88"],"Loteka Noche":["63","33","13"],"Nacional Gana M\u00e1s":["77","61","45"],"Nacional Noche":["74","38","14"],"Anguila 8 AM":["10","47","07"],"La Suerte Tarde":["52","13","37"],"Real D\u00eda":["37","28","33"],"Anguila 7 PM":["03","81","10"],"Anguila 5 PM":["59","31","98"],"Anguila 6 PM":["87","93","61"],"Americanas Florida Noche":["66","28","56"],"Americanas Florida Tarde":["72","44","87"],"Americanas New York Noche":["00","04","65"],"Anguila 1 PM":["46","28","65"],"Anguila 10 AM Ma\u00f1anero":["94","26","73"],"Americanas New York Tarde":["97","20","50"],"Anguila 11 AM":["47","67","67"],"Anguila 12 PM":["45","32","65"],"Anguila 2 PM":["86","77","55"],"Anguila 3 PM":["57","80","49"],"Anguila 4 PM":["47","65","67"],"Anguila 10 PM":["06","12","19"]},"2026-11-24":{"La Primera Noche":["42","60","32"],"Anguila 8 PM":["70","76","46"],"Anguila 9 AM":["04","77","33"],"Anguila 9 PM":["38","83","27"],"La Primera D\u00eda":["98","21","09"],"La Suerte D\u00eda":["90","57","08"],"Real D\u00eda":["18","83","31"],"Leidsa Quiniela":["62","93","96"],"Loteka D\u00eda":["28","67","12"],"Loteka Noche":["81","05","16"],"Nacional Gana M\u00e1s":["84","12","17"],"Nacional Noche":["76","39","40"],"La Suerte Tarde":["04","26","27"],"Anguila 8 AM":["49","77","96"],"Anguila 7 PM":["66","84","05"],"Anguila 5 PM":["33","65","37"],"Americanas Florida Noche":["31","54","59"],"Americanas Florida Tarde":["03","08","06"],"Americanas New York Noche":["33","51","25"],"Americanas New York Tarde":["44","29","24"],"Anguila 1 PM":["65","22","26"],"Anguila 10 AM Ma\u00f1anero":["33","27","17"],"Anguila 6 PM":["94","41","80"],"Anguila 11 AM":["47","53","03"],"Anguila 12 PM":["22","19","43"],"Anguila 2 PM":["41","50","33"],"Anguila 3 PM":["71","99","88"],"Anguila 4 PM":["06","18","83"],"Anguila 10 PM":["51","85","33"]},"2026-11-25":{"Anguila 8 PM":["16","21","03"],"Anguila 9 AM":["04","02","03"],"Anguila 9 PM":["74","66","81"],"La Primera D\u00eda":["93","96","61"],"La Primera Noche":["03","04","37"],"La Suerte D\u00eda":["21","46","32"],"Loteka D\u00eda":["26","77","33"],"Leidsa Quiniela":["94","02","25"],"Anguila 8 AM":["32","02","87"],"Loteka Noche":["15","87","68"],"Nacional Gana M\u00e1s":["39","59","25"],"Nacional Noche":["24","02","96"],"La Suerte Tarde":["41","61","40"],"Anguila 7 PM":["67","92","06"],"Real D\u00eda":["68","19","43"],"Anguila 5 PM":["51","32","65"],"Americanas Florida Noche":["41","72","14"],"Americanas Florida Tarde":["94","40","69"],"Americanas New York Noche":["08","96","10"],"Americanas New York Tarde":["06","32","39"],"Anguila 1 PM":["95","62","76"],"Anguila 10 AM Ma\u00f1anero":["11","16","44"],"Anguila 6 PM":["19","06","34"],"Anguila 11 AM":["83","98","25"],"Anguila 12 PM":["88","09","99"],"Anguila 2 PM":["23","41","55"],"Anguila 3 PM":["74","50","15"],"Anguila 4 PM":["04","59","82"],"Anguila 10 PM":["56","52","83"]},"2026-11-26":{"Anguila 8 PM":["59","37","66"],"Anguila 9 AM":["77","29","53"],"Anguila 9 PM":["18","31","78"],"La Primera D\u00eda":["24","64","99"],"La Primera Noche":["88","06","29"],"La Suerte D\u00eda":["23","71","00"],"Loteka D\u00eda":["28","67","06"],"Leidsa Quiniela":["56","97","40"],"Loteka Noche":["58","53","85"],"Nacional Gana M\u00e1s":["31","88","01"],"Nacional Noche":["53","94","70"],"Anguila 8 AM":["01","87","21"],"La Suerte Tarde":["84","70","93"],"Real D\u00eda":["92","42","95"],"Anguila 7 PM":["40","90","01"],"Anguila 5 PM":["95","50","53"],"Anguila 6 PM":["77","87","68"],"Americanas Florida Noche":["19","38","36"],"Americanas Florida Tarde":["88","68","29"],"Americanas New York Noche":["67","36","36"],"Anguila 1 PM":["20","70","98"],"Anguila 10 AM Ma\u00f1anero":["09","86","53"],"Americanas New York Tarde":["11","75","86"],"Anguila 11 AM":["54","74","97"],"Anguila 12 PM":["38","45","12"],"Anguila 2 PM":["80","71","14"],"Anguila 3 PM":["58","07","30"],"Anguila 4 PM":["29","23","14"],"Anguila 10 PM":["17","08","59"]},"2026-11-27":{"Anguila 8 PM":["20","27","43"],"Anguila 9 AM":["33","89","17"],"Anguila 9 PM":["59","34","18"],"La Primera D\u00eda":["76","02","95"],"La Primera Noche":["89","30","65"],"La Suerte D\u00eda":["93","72","51"],"Loteka D\u00eda":["18","88","22"],"Leidsa Quiniela":["50","71","49"],"Loteka Noche":["27","17","90"],"Nacional Gana M\u00e1s":["97","46","76"],"Nacional Noche":["91","11","26"],"Real D\u00eda":["28","23","27"],"La Suerte Tarde":["92","41","01"],"Anguila 8 AM":["77","07","10"],"Anguila 7 PM":["02","14","77"],"Anguila 5 PM":["61","00","79"],"Americanas Florida Noche":["39","94","08"],"Americanas Florida Tarde":["51","95","67"],"Americanas New York Noche":["96","81","37"],"Americanas New York Tarde":["40","07","47"],"Anguila 1 PM":["44","40","27"],"Anguila 10 AM Ma\u00f1anero":["16","41","22"],"Anguila 6 PM":["07","12","47"],"Anguila 11 AM":["06","81","60"],"Anguila 12 PM":["36","27","45"],"Anguila 2 PM":["60","53","10"],"Anguila 3 PM":["18","23","38"],"Anguila 4 PM":["15","46","39"],"Anguila 10 PM":["56","36","99"]},"2026-11-28":{"Anguila 8 PM":["50","77","17"],"Anguila 9 AM":["84","30","33"],"Anguila 9 PM":["99","09","77"],"La Primera D\u00eda":["78","60","86"],"La Primera Noche":["09","86","57"],"La Suerte D\u00eda":["29","78","97"],"Loteka D\u00eda":["36","82","41"],"Leidsa Quiniela":["88","94","04"],"Loteka Noche":["92","38","92"],"Nacional Gana M\u00e1s":["20","96","41"],"Nacional Noche":["14","81","94"],"Anguila 8 AM":["18","18","77"],"La Suerte Tarde":["66","18","82"],"Anguila 7 PM":["31","02","09"],"Real D\u00eda":["83","44","18"],"Anguila 5 PM":["20","91","26"],"Americanas Florida Noche":["17","03","92"],"Americanas Florida Tarde":["77","99","96"],"Americanas New York Noche":["50","39","30"],"Americanas New York Tarde":["57","68","12"],"Anguila 1 PM":["59","71","68"],"Anguila 10 AM Ma\u00f1anero":["50","94","70"],"Anguila 6 PM":["27","92","74"],"Anguila 11 AM":["27","82","53"],"Anguila 12 PM":["93","98","24"],"Anguila 2 PM":["97","79","39"],"Anguila 3 PM":["66","10","12"],"Anguila 4 PM":["04","75","55"],"Anguila 10 PM":["02","20","65"]},"2026-11-29":{"Anguila 8 PM":["76","32","74"],"Anguila 9 AM":["63","55","56"],"Anguila 9 PM":["54","68","30"],"La Primera D\u00eda":["39","67","80"],"La Primera Noche":["30","40","78"],"La Suerte D\u00eda":["10","30","03"],"Loteka D\u00eda":["45","44","04"],"Leidsa Quiniela":["06","77","01"],"Loteka Noche":["50","68","47"],"Nacional Gana M\u00e1s":["86","60","96"],"Nacional Noche":["76","60","03"],"Anguila 8 AM":["19","31","23"],"La Suerte Tarde":["02","70","34"],"Real D\u00eda":["36","92","28"],"Anguila 7 PM":["40","95","60"],"Anguila 5 PM":["08","39","09"],"Anguila 6 PM":["27","26","53"],"Americanas Florida Noche":["78","10","74"],"Americanas Florida Tarde":["13","64","60"],"Americanas New York Noche":["52","54","40"],"Anguila 1 PM":["75","21","73"],"Anguila 10 AM Ma\u00f1anero":["56","32","43"],"Americanas New York Tarde":["44","55","95"],"Anguila 11 AM":["47","45","79"],"Anguila 12 PM":["34","08","72"],"Anguila 2 PM":["39","39","82"],"Anguila 3 PM":["13","18","82"],"Anguila 4 PM":["35","48","94"],"Anguila 10 PM":["78","41","65"]},"2026-11-30":{"La Primera Noche":["09","80","73"],"Anguila 8 PM":["58","05","43"],"Anguila 9 AM":["14","86","43"],"Anguila 9 PM":["49","83","15"],"La Primera D\u00eda":["93","86","98"],"Real D\u00eda":["78","26","42"],"Anguila 8 AM":["46","52","81"],"Leidsa Quiniela":["23","14","52"],"Loteka D\u00eda":["17","60","96"],"Loteka Noche":["73","39","19"],"Nacional Gana M\u00e1s":["73","05","79"],"Nacional Noche":["19","05","85"],"La Suerte Tarde":["65","92","83"],"Anguila 7 PM":["50","78","67"],"La Suerte D\u00eda":["32","02","62"],"Anguila 5 PM":["92","55","11"],"Americanas Florida Noche":["23","91","87"],"Americanas Florida Tarde":["24","46","29"],"Americanas New York Noche":["71","26","64"],"Americanas New York Tarde":["13","60","84"],"Anguila 1 PM":["58","68","71"],"Anguila 10 AM Ma\u00f1anero":["47","90","22"],"Anguila 6 PM":["10","68","15"],"Anguila 11 AM":["45","80","96"],"Anguila 12 PM":["09","69","86"],"Anguila 2 PM":["33","10","14"],"Anguila 3 PM":["47","97","59"],"Anguila 4 PM":["18","52","91"],"Anguila 10 PM":["68","17","99"]},"2026-12-01":{"Anguila 8 PM":["48","56","44"],"Anguila 9 AM":["47","87","11"],"Anguila 9 PM":["39","55","83"],"La Primera D\u00eda":["99","52","88"],"La Primera Noche":["82","57","89"],"La Suerte D\u00eda":["80","63","61"],"Loteka D\u00eda":["55","78","54"],"Leidsa Quiniela":["61","02","24"],"Loteka Noche":["58","95","29"],"Nacional Gana M\u00e1s":["91","25","92"],"Nacional Noche":["77","80","87"],"Anguila 8 AM":["46","41","12"],"La Suerte Tarde":["58","50","19"],"Anguila 7 PM":["51","95","97"],"Real D\u00eda":["97","34","65"],"Anguila 5 PM":["76","56","36"],"Americanas Florida Noche":["13","71","04"],"Americanas Florida Tarde":["03","38","54"],"Americanas New York Noche":["69","19","53"],"Americanas New York Tarde":["11","45","67"],"Anguila 1 PM":["75","63","61"],"Anguila 10 AM Ma\u00f1anero":["57","90","63"],"Anguila 6 PM":["44","78","67"],"Anguila 11 AM":["54","44","16"],"Anguila 12 PM":["75","26","15"],"Anguila 2 PM":["55","75","39"],"Anguila 3 PM":["65","16","84"],"Anguila 4 PM":["76","74","77"],"Anguila 10 PM":["70","09","68"]},"2026-12-02":{"Anguila 8 PM":["74","88","96"],"Anguila 9 AM":["15","72","69"],"Anguila 9 PM":["42","64","83"],"La Primera D\u00eda":["34","74","49"],"La Primera Noche":["34","84","35"],"La Suerte D\u00eda":["41","87","24"],"Loteka D\u00eda":["04","66","39"],"Leidsa Quiniela":["19","65","69"],"Loteka Noche":["86","43","39"],"Nacional Gana M\u00e1s":["85","57","47"],"Nacional Noche":["25","29","66"],"Anguila 8 AM":["56","11","82"],"La Suerte Tarde":["77","17","23"],"Real D\u00eda":["96","03","26"],"Anguila 7 PM":["03","27","47"],"Anguila 5 PM":["60","90","47"],"Anguila 6 PM":["08","82","34"],"Americanas Florida Noche":["90","57","41"],"Americanas Florida Tarde":["69","30","40"],"Americanas New York Noche":["88","26","16"],"Anguila 1 PM":["61","40","10"],"Anguila 10 AM Ma\u00f1anero":["10","72","35"],"Americanas New York Tarde":["26","21","51"],"Anguila 11 AM":["94","72","55"],"Anguila 12 PM":["70","12","74"],"Anguila 2 PM":["37","20","49"],"Anguila 3 PM":["96","29","89"],"Anguila 4 PM":["76","75","21"],"Anguila 10 PM":["93","69","02"]},"2026-12-03":{"La Suerte D\u00eda":["53","79","00"],"Anguila 9 AM":["68","26","92"],"Anguila 9 PM":["19","03","03"],"La Primera D\u00eda":["77","31","01"],"La Primera Noche":["34","04","39"],"La Suerte Tarde":["65","19","68"],"Anguila 8 PM":["63","27","43"],"Loteka D\u00eda":["39","81","40"],"Loteka Noche":["89","52","01"],"Nacional Gana M\u00e1s":["02","64","90"],"Nacional Noche":["72","39","63"],"Real D\u00eda":["82","09","20"],"Leidsa Quiniela":["05","45","32"],"Anguila 8 AM":["65","63","42"],"Anguila 7 PM":["42","04","45"],"Anguila 6 PM":["73","56","35"],"Americanas Florida Tarde":["00","26","30"],"Americanas New York Noche":["16","41","56"],"Americanas New York Tarde":["12","08","52"],"Anguila 1 PM":["84","94","71"],"Anguila 10 AM Ma\u00f1anero":["55","53","17"],"Anguila 10 PM":["51","44","54"],"Americanas Florida Noche":["84","49","06"],"Anguila 12 PM":["09","81","79"],"Anguila 2 PM":["43","08","10"],"Anguila 3 PM":["42","13","99"],"Anguila 4 PM":["68","69","41"],"Anguila 5 PM":["41","58","78"],"Anguila 11 AM":["30","72","74"]},"2026-12-04":{"Anguila 8 PM":["70","98","69"],"Anguila 9 AM":["52","23","01"],"Anguila 9 PM":["83","79","59"],"La Primera D\u00eda":["90","50","91"],"La Primera Noche":["28","70","19"],"La Suerte D\u00eda":["16","86","83"],"Loteka D\u00eda":["91","87","20"],"Leidsa Quiniela":["11","77","32"],"Loteka Noche":["66","87","33"],"Nacional Gana M\u00e1s":["69","53","84"],"Nacional Noche":["63","52","82"],"Anguila 8 AM":["59","89","49"],"La Suerte Tarde":["62","32","03"],"Anguila 7 PM":["03","96","40"],"Real D\u00eda":["08","48","56"],"Anguila 5 PM":["85","46","72"],"Americanas Florida Noche":["92","41","52"],"Americanas Florida Tarde":["96","59","31"],"Americanas New York Noche":["55","08","45"],"Americanas New York Tarde":["72","16","97"],"Anguila 1 PM":["98","55","63"],"Anguila 10 AM Ma\u00f1anero":["09","44","64"],"Anguila 6 PM":["29","08","24"],"Anguila 11 AM":["00","41","63"],"Anguila 12 PM":["69","20","22"],"Anguila 2 PM":["28","93","69"],"Anguila 3 PM":["34","50","34"],"Anguila 4 PM":["79","70","81"],"Anguila 10 PM":["39","03","18"]},"2026-12-05":{"Anguila 8 PM":["23","20","29"],"Anguila 9 AM":["18","32","90"],"Anguila 9 PM":["77","54","79"],"La Primera D\u00eda":["67","25","87"],"La Primera Noche":["29","74","20"],"La Suerte D\u00eda":["32","14","79"],"Loteka D\u00eda":["28","12","08"],"Leidsa Quiniela":["57","21","50"],"Loteka Noche":["00","79","64"],"Nacional Gana M\u00e1s":["07","28","64"],"Nacional Noche":["83","74","69"],"Anguila 8 AM":["91","93","24"],"La Suerte Tarde":["13","70","29"],"Real D\u00eda":["65","46","61"],"Anguila 7 PM":["66","03","42"],"Anguila 5 PM":["10","76","62"],"Anguila 6 PM":["04","19","49"],"Americanas Florida Noche":["25","28","16"],"Americanas Florida Tarde":["45","22","25"],"Americanas New York Noche":["69","51","84"],"Anguila 1 PM":["86","52","45"],"Anguila 10 AM Ma\u00f1anero":["48","51","05"],"Americanas New York Tarde":["25","19","09"],"Anguila 11 AM":["32","25","75"],"Anguila 12 PM":["37","42","49"],"Anguila 2 PM":["67","77","71"],"Anguila 3 PM":["27","92","65"],"Anguila 4 PM":["12","71","43"],"Anguila 10 PM":["88","22","01"]},"2026-12-06":{"La Suerte D\u00eda":["65","15","69"],"Anguila 9 AM":["61","97","83"],"Anguila 9 PM":["49","03","54"],"La Primera D\u00eda":["63","61","58"],"La Primera Noche":["90","40","69"],"La Suerte Tarde":["38","91","39"],"Anguila 8 PM":["45","64","32"],"Loteka D\u00eda":["59","17","69"],"Loteka Noche":["03","26","81"],"Nacional Gana M\u00e1s":["77","37","63"],"Nacional Noche":["24","15","18"],"Real D\u00eda":["06","49","27"],"Leidsa Quiniela":["61","62","97"],"Anguila 8 AM":["56","60","81"],"Anguila 7 PM":["24","03","14"],"Anguila 6 PM":["99","48","31"],"Americanas Florida Tarde":["99","81","44"],"Americanas New York Noche":["55","81","04"],"Americanas New York Tarde":["37","65","94"],"Anguila 1 PM":["09","66","07"],"Anguila 10 AM Ma\u00f1anero":["52","41","28"],"Anguila 10 PM":["27","68","31"],"Americanas Florida Noche":["08","14","62"],"Anguila 12 PM":["72","04","62"],"Anguila 2 PM":["91","58","48"],"Anguila 3 PM":["51","51","98"],"Anguila 4 PM":["42","15","10"],"Anguila 5 PM":["20","56","99"],"Anguila 11 AM":["33","92","40"]},"2026-12-07":{"Anguila 8 PM":["41","87","59"],"Anguila 9 AM":["43","68","78"],"Anguila 9 PM":["60","32","31"],"La Primera D\u00eda":["25","94","26"],"La Primera Noche":["10","88","24"],"La Suerte D\u00eda":["85","61","98"],"Loteka D\u00eda":["00","84","93"],"Leidsa Quiniela":["09","13","14"],"Loteka Noche":["00","36","41"],"Nacional Gana M\u00e1s":["78","91","56"],"Nacional Noche":["88","52","62"],"Anguila 8 AM":["00","99","96"],"La Suerte Tarde":["78","48","90"],"Anguila 7 PM":["92","39","93"],"Real D\u00eda":["72","54","60"],"Anguila 5 PM":["48","54","54"],"Americanas Florida Noche":["41","76","76"],"Americanas Florida Tarde":["84","63","97"],"Americanas New York Noche":["69","53","56"],"Americanas New York Tarde":["09","06","07"],"Anguila 1 PM":["43","40","71"],"Anguila 10 AM Ma\u00f1anero":["24","67","91"],"Anguila 6 PM":["99","41","06"],"Anguila 11 AM":["36","48","00"],"Anguila 12 PM":["26","53","19"],"Anguila 2 PM":["88","85","29"],"Anguila 3 PM":["33","85","58"],"Anguila 4 PM":["13","89","81"],"Anguila 10 PM":["29","20","35"]},"2026-12-08":{"Anguila 8 PM":["33","12","14"],"Anguila 9 AM":["67","87","38"],"Anguila 9 PM":["69","58","87"],"La Primera D\u00eda":["03","10","28"],"La Primera Noche":["50","82","66"],"La Suerte D\u00eda":["52","90","92"],"Loteka D\u00eda":["01","73","24"],"Leidsa Quiniela":["12","64","01"],"Loteka Noche":["50","72","85"],"Nacional Gana M\u00e1s":["73","12","38"],"Nacional Noche":["30","55","62"],"Anguila 8 AM":["57","89","57"],"La Suerte Tarde":["15","92","42"],"Real D\u00eda":["17","86","23"],"Anguila 7 PM":["73","11","44"],"Anguila 5 PM":["27","82","52"],"Anguila 6 PM":["19","42","55"],"Americanas Florida Noche":["58","24","37"],"Americanas Florida Tarde":["71","15","11"],"Americanas New York Noche":["11","85","80"],"Anguila 1 PM":["51","07","76"],"Anguila 10 AM Ma\u00f1anero":["87","97","46"],"Americanas New York Tarde":["65","89","46"],"Anguila 11 AM":["97","92","64"],"Anguila 12 PM":["11","11","99"],"Anguila 2 PM":["23","02","14"],"Anguila 3 PM":["85","12","50"],"Anguila 4 PM":["50","27","86"],"Anguila 10 PM":["47","92","55"]},"2026-12-09":{"La Suerte D\u00eda":["89","69","40"],"Anguila 9 AM":["57","87","09"],"Anguila 9 PM":["83","84","99"],"La Primera D\u00eda":["68","45","71"],"La Primera Noche":["13","54","72"],"La Suerte Tarde":["39","83","49"],"Anguila 8 PM":["52","59","38"],"Loteka D\u00eda":["37","54","49"],"Loteka Noche":["75","25","52"],"Nacional Gana M\u00e1s":["15","28","74"],"Nacional Noche":["95","93","35"],"Real D\u00eda":["63","95","32"],"Leidsa Quiniela":["24","96","04"],"Anguila 8 AM":["41","58","45"],"Anguila 7 PM":["37","81","83"],"Anguila 6 PM":["87","96","36"],"Americanas Florida Tarde":["85","37","48"],"Americanas New York Noche":["43","80","95"],"Americanas New York Tarde":["32","37","95"],"Anguila 1 PM":["94","52","01"],"Anguila 10 AM Ma\u00f1anero":["24","16","82"],"Anguila 10 PM":["73","23","72"],"Americanas Florida Noche":["44","43","58"],"Anguila 12 PM":["25","01","75"],"Anguila 2 PM":["85","02","79"],"Anguila 3 PM":["79","28","17"],"Anguila 4 PM":["14","00","48"],"Anguila 5 PM":["70","33","28"],"Anguila 11 AM":["66","45","13"]},"2026-12-10":{"Anguila 8 PM":["28","85","03"],"Anguila 9 AM":["19","99","61"],"Anguila 9 PM":["04","23","74"],"La Primera D\u00eda":["65","03","58"],"La Primera Noche":["91","19","19"],"La Suerte D\u00eda":["50","53","06"],"Loteka D\u00eda":["18","17","19"],"Leidsa Quiniela":["41","30","96"],"Loteka Noche":["96","70","10"],"Nacional Gana M\u00e1s":["90","17","49"],"Nacional Noche":["53","79","75"],"Anguila 8 AM":["82","19","00"],"La Suerte Tarde":["73","09","28"],"Anguila 7 PM":["41","52","87"],"Real D\u00eda":["56","99","84"],"Anguila 5 PM":["07","78","11"],"Americanas Florida Noche":["80","23","15"],"Americanas Florida Tarde":["05","78","00"],"Americanas New York Noche":["04","57","85"],"Americanas New York Tarde":["33","28","07"],"Anguila 1 PM":["34","20","82"],"Anguila 10 AM Ma\u00f1anero":["18","29","71"],"Anguila 6 PM":["00","28","98"],"Anguila 11 AM":["78","34","41"],"Anguila 12 PM":["73","11","14"],"Anguila 2 PM":["92","09","25"],"Anguila 3 PM":["26","09","05"],"Anguila 4 PM":["47","37","19"],"Anguila 10 PM":["83","39","02"]},"2026-12-11":{"Anguila 8 PM":["19","72","08"],"Anguila 9 AM":["13","71","86"],"Anguila 9 PM":["11","45","66"],"La Primera D\u00eda":["01","91","49"],"La Primera Noche":["43","93","38"],"La Suerte D\u00eda":["65","17","00"],"Loteka D\u00eda":["20","43","54"],"Leidsa Quiniela":["66","22","51"],"Loteka Noche":["50","11","02"],"Nacional Gana M\u00e1s":["25","73","62"],"Nacional Noche":["00","19","48"],"Anguila 8 AM":["39","43","53"],"La Suerte Tarde":["34","23","73"],"Real D\u00eda":["16","50","88"],"Anguila 7 PM":["12","59","81"],"Anguila 5 PM":["90","48","32"],"Anguila 6 PM":["85","69","93"],"Americanas Florida Noche":["24","74","57"],"Americanas Florida Tarde":["97","18","73"],"Americanas New York Noche":["77","33","03"],"Anguila 1 PM":["64","44","83"],"Anguila 10 AM Ma\u00f1anero":["01","52","06"],"Americanas New York Tarde":["07","77","17"],"Anguila 11 AM":["21","06","89"],"Anguila 12 PM":["96","03","76"],"Anguila 2 PM":["77","45","47"],"Anguila 3 PM":["02","75","31"],"Anguila 4 PM":["31","98","50"],"Anguila 10 PM":["42","65","15"]},"2026-12-12":{"Real D\u00eda":["55","90","64"],"Anguila 9 AM":["42","89","14"],"Anguila 9 PM":["92","72","75"],"La Primera D\u00eda":["73","32","57"],"La Primera Noche":["60","29","26"],"La Suerte D\u00eda":["10","08","00"],"Anguila 8 PM":["68","68","73"],"Leidsa Quiniela":["19","20","89"],"Loteka D\u00eda":["43","45","84"],"Loteka Noche":["90","27","99"],"Nacional Gana M\u00e1s":["83","59","58"],"Nacional Noche":["37","82","04"],"La Suerte Tarde":["69","93","27"],"Anguila 8 AM":["38","87","17"],"Anguila 11 AM":["59","51","75"],"Anguila 6 PM":["98","20","78"],"Americanas Florida Noche":["96","59","70"],"Americanas Florida Tarde":["92","81","22"],"Americanas New York Noche":["93","59","84"],"Americanas New York Tarde":["46","28","73"],"Anguila 1 PM":["60","44","60"],"Anguila 10 AM Ma\u00f1anero":["83","47","90"],"Anguila 7 PM":["58","70","44"],"Anguila 12 PM":["50","74","60"],"Anguila 2 PM":["01","11","02"],"Anguila 3 PM":["06","18","48"],"Anguila 4 PM":["71","64","62"],"Anguila 5 PM":["74","18","94"],"Anguila 10 PM":["72","88","30"]},"2026-12-13":{"Anguila 8 PM":["54","88","92"],"Anguila 9 AM":["50","25","12"],"Anguila 9 PM":["43","66","13"],"La Primera D\u00eda":["90","55","13"],"La Primera Noche":["92","85","51"],"La Suerte D\u00eda":["69","62","97"],"Loteka D\u00eda":["03","77","59"],"Leidsa Quiniela":["28","64","38"],"Loteka Noche":["53","40","02"],"Nacional Gana M\u00e1s":["51","74","18"],"Nacional Noche":["40","11","46"],"Anguila 8 AM":["95","19","66"],"La Suerte Tarde":["58","53","79"],"Anguila 7 PM":["09","55","20"],"Real D\u00eda":["64","16","93"],"Anguila 5 PM":["46","07","92"],"Americanas Florida Noche":["86","36","75"],"Americanas Florida Tarde":["44","41","48"],"Americanas New York Noche":["69","01","72"],"Americanas New York Tarde":["64","37","44"],"Anguila 1 PM":["05","36","93"],"Anguila 10 AM Ma\u00f1anero":["59","12","13"],"Anguila 6 PM":["60","54","89"],"Anguila 11 AM":["10","81","84"],"Anguila 12 PM":["54","66","10"],"Anguila 2 PM":["10","00","35"],"Anguila 3 PM":["41","37","80"],"Anguila 4 PM":["31","12","09"],"Anguila 10 PM":["32","09","28"]},"2026-12-14":{"Anguila 8 PM":["55","04","00"],"Anguila 9 AM":["09","34","99"],"Anguila 9 PM":["71","52","77"],"La Primera D\u00eda":["71","74","04"],"La Primera Noche":["17","21","78"],"La Suerte D\u00eda":["30","36","56"],"Loteka D\u00eda":["48","91","23"],"Leidsa Quiniela":["13","21","76"],"Loteka Noche":["43","93","68"],"Nacional Gana M\u00e1s":["58","63","20"],"Nacional Noche":["44","64","35"],"Anguila 8 AM":["54","03","28"],"La Suerte Tarde":["35","60","47"],"Real D\u00eda":["08","75","19"],"Anguila 7 PM":["02","92","61"],"Anguila 5 PM":["14","26","88"],"Anguila 6 PM":["05","62","14"],"Americanas Florida Noche":["04","31","95"],"Americanas Florida Tarde":["89","00","71"],"Americanas New York Noche":["51","68","20"],"Anguila 1 PM":["85","73","62"],"Anguila 10 AM Ma\u00f1anero":["24","25","15"],"Americanas New York Tarde":["90","91","12"],"Anguila 11 AM":["09","70","89"],"Anguila 12 PM":["04","72","65"],"Anguila 2 PM":["22","33","36"],"Anguila 3 PM":["92","67","96"],"Anguila 4 PM":["37","07","52"],"Anguila 10 PM":["55","86","66"]},"2026-12-15":{"La Suerte D\u00eda":["84","65","81"],"Anguila 9 AM":["73","45","32"],"Anguila 9 PM":["23","83","56"],"La Primera D\u00eda":["12","88","13"],"La Primera Noche":["36","29","98"],"La Suerte Tarde":["71","65","93"],"Anguila 8 PM":["00","85","35"],"Loteka D\u00eda":["45","91","57"],"Loteka Noche":["67","15","05"],"Nacional Gana M\u00e1s":["52","97","30"],"Nacional Noche":["46","47","11"],"Real D\u00eda":["06","12","16"],"Leidsa Quiniela":["58","06","74"],"Anguila 8 AM":["43","18","43"],"Anguila 7 PM":["18","47","39"],"Anguila 6 PM":["03","68","28"],"Americanas Florida Tarde":["39","82","70"],"Americanas New York Noche":["17","80","17"],"Americanas New York Tarde":["65","02","86"],"Anguila 1 PM":["13","36","07"],"Anguila 10 AM Ma\u00f1anero":["27","03","32"],"Anguila 10 PM":["88","54","12"],"Americanas Florida Noche":["92","03","31"],"Anguila 12 PM":["45","17","96"],"Anguila 2 PM":["39","94","84"],"Anguila 3 PM":["16","53","20"],"Anguila 4 PM":["09","56","98"],"Anguila 5 PM":["12","96","78"],"Anguila 11 AM":["23","33","05"]},"2026-12-16":{"Anguila 8 PM":["20","52","23"],"Anguila 9 AM":["15","28","32"],"Anguila 9 PM":["18","82","04"],"La Primera D\u00eda":["61","69","05"],"La Primera Noche":["79","39","58"],"La Suerte D\u00eda":["23","93","14"],"Loteka D\u00eda":["93","18","58"],"Leidsa Quiniela":["27","53","58"],"Loteka Noche":["98","61","68"],"Nacional Gana M\u00e1s":["96","31","04"],"Nacional Noche":["50","07","34"],"Anguila 8 AM":["91","08","80"],"La Suerte Tarde":["35","08","69"],"Anguila 7 PM":["55","55","91"],"Real D\u00eda":["21","42","72"],"Anguila 5 PM":["94","70","29"],"Americanas Florida Noche":["08","98","21"],"Americanas Florida Tarde":["54","17","77"],"Americanas New York Noche":["21","09","38"],"Americanas New York Tarde":["50","64","93"],"Anguila 1 PM":["18","10","95"],"Anguila 10 AM Ma\u00f1anero":["49","91","92"],"Anguila 6 PM":["11","61","94"],"Anguila 11 AM":["66","10","01"],"Anguila 12 PM":["55","76","20"],"Anguila 2 PM":["24","06","67"],"Anguila 3 PM":["54","00","31"],"Anguila 4 PM":["39","50","45"],"Anguila 10 PM":["31","43","79"]},"2026-12-17":{"Anguila 8 PM":["19","84","95"],"Anguila 9 AM":["93","27","21"],"Anguila 9 PM":["33","33","05"],"La Primera D\u00eda":["67","53","37"],"La Primera Noche":["10","35","41"],"La Suerte D\u00eda":["49","88","00"],"Loteka D\u00eda":["58","54","09"],"Leidsa Quiniela":["56","36","52"],"Loteka Noche":["65","34","88"],"Nacional Gana M\u00e1s":["11","53","94"],"Nacional Noche":["24","34","85"],"Anguila 8 AM":["49","34","62"],"La Suerte Tarde":["65","19","89"],"Real D\u00eda":["87","40","12"],"Anguila 7 PM":["19","25","22"],"Anguila 5 PM":["12","17","41"],"Anguila 6 PM":["27","58","67"],"Americanas Florida Noche":["92","33","55"],"Americanas Florida Tarde":["65","58","26"],"Americanas New York Noche":["63","45","84"],"Anguila 1 PM":["06","38","77"],"Anguila 10 AM Ma\u00f1anero":["23","46","22"],"Americanas New York Tarde":["13","13","62"],"Anguila 11 AM":["14","72","37"],"Anguila 12 PM":["39","66","03"],"Anguila 2 PM":["54","98","67"],"Anguila 3 PM":["60","53","20"],"Anguila 4 PM":["20","99","06"],"Anguila 10 PM":["88","63","93"]},"2026-12-18":{"Real D\u00eda":["60","59","20"],"Anguila 9 AM":["35","22","64"],"Anguila 9 PM":["02","75","95"],"La Primera D\u00eda":["99","09","08"],"La Primera Noche":["43","31","74"],"La Suerte D\u00eda":["60","53","89"],"Anguila 8 PM":["07","17","94"],"Leidsa Quiniela":["26","77","86"],"Loteka D\u00eda":["19","30","13"],"Loteka Noche":["81","55","00"],"Nacional Gana M\u00e1s":["07","30","99"],"Nacional Noche":["31","59","69"],"La Suerte Tarde":["37","40","78"],"Anguila 8 AM":["13","05","60"],"Anguila 11 AM":["95","97","94"],"Anguila 6 PM":["50","90","42"],"Americanas Florida Noche":["26","09","09"],"Americanas Florida Tarde":["95","25","34"],"Americanas New York Noche":["19","63","78"],"Americanas New York Tarde":["44","20","65"],"Anguila 1 PM":["61","42","87"],"Anguila 10 AM Ma\u00f1anero":["98","73","76"],"Anguila 7 PM":["00","35","33"],"Anguila 12 PM":["31","56","64"],"Anguila 2 PM":["78","21","13"],"Anguila 3 PM":["01","68","31"],"Anguila 4 PM":["18","88","53"],"Anguila 5 PM":["44","22","73"],"Anguila 10 PM":["84","81","58"]},"2026-12-19":{"Anguila 8 PM":["58","69","16"],"Anguila 9 AM":["49","22","11"],"Anguila 9 PM":["01","94","01"],"La Primera D\u00eda":["33","47","85"],"La Primera Noche":["53","35","30"],"La Suerte D\u00eda":["78","18","93"],"Loteka D\u00eda":["97","53","10"],"Leidsa Quiniela":["20","65","46"],"Loteka Noche":["31","79","82"],"Nacional Gana M\u00e1s":["66","93","10"],"Nacional Noche":["29","81","72"],"Anguila 8 AM":["31","17","50"],"La Suerte Tarde":["36","71","89"],"Anguila 7 PM":["49","20","94"],"Real D\u00eda":["38","98","08"],"Anguila 5 PM":["83","56","72"],"Americanas Florida Noche":["05","47","31"],"Americanas Florida Tarde":["48","49","13"],"Americanas New York Noche":["74","74","88"],"Americanas New York Tarde":["13","17","89"],"Anguila 1 PM":["32","63","62"],"Anguila 10 AM Ma\u00f1anero":["25","81","54"],"Anguila 6 PM":["77","12","89"],"Anguila 11 AM":["82","29","46"],"Anguila 12 PM":["87","44","03"],"Anguila 2 PM":["63","40","20"],"Anguila 3 PM":["12","38","22"],"Anguila 4 PM":["18","98","52"],"Anguila 10 PM":["09","56","58"]},"2026-12-20":{"Anguila 8 PM":["97","32","60"],"Anguila 9 AM":["04","25","15"],"Anguila 9 PM":["18","28","11"],"La Primera D\u00eda":["29","97","36"],"La Primera Noche":["32","77","92"],"La Suerte D\u00eda":["98","16","36"],"Loteka D\u00eda":["81","78","93"],"Leidsa Quiniela":["93","32","22"],"Loteka Noche":["24","22","98"],"Nacional Gana M\u00e1s":["80","64","84"],"Nacional Noche":["83","11","63"],"Anguila 8 AM":["28","43","04"],"La Suerte Tarde":["34","82","44"],"Real D\u00eda":["62","39","67"],"Anguila 7 PM":["98","84","62"],"Anguila 5 PM":["78","47","13"],"Anguila 6 PM":["66","00","80"],"Americanas Florida Noche":["42","55","72"],"Americanas Florida Tarde":["34","66","19"],"Americanas New York Noche":["65","63","90"],"Anguila 1 PM":["76","62","52"],"Anguila 10 AM Ma\u00f1anero":["88","76","93"],"Americanas New York Tarde":["17","73","97"],"Anguila 11 AM":["39","10","07"],"Anguila 12 PM":["20","68","95"],"Anguila 2 PM":["64","28","11"],"Anguila 3 PM":["36","13","66"],"Anguila 4 PM":["12","58","76"],"Anguila 10 PM":["09","66","51"]},"2026-12-21":{"Real D\u00eda":["84","16","47"],"Anguila 9 AM":["74","74","04"],"Anguila 9 PM":["62","73","74"],"La Primera D\u00eda":["06","56","07"],"La Primera Noche":["67","59","68"],"La Suerte D\u00eda":["77","32","48"],"Anguila 8 PM":["67","86","11"],"Leidsa Quiniela":["54","36","72"],"Loteka D\u00eda":["47","84","76"],"Loteka Noche":["89","01","88"],"Nacional Gana M\u00e1s":["12","85","76"],"Nacional Noche":["81","25","99"],"La Suerte Tarde":["67","32","46"],"Anguila 8 AM":["02","47","28"],"Anguila 11 AM":["12","20","64"],"Anguila 6 PM":["08","93","20"],"Americanas Florida Noche":["20","45","97"],"Americanas Florida Tarde":["65","08","16"],"Americanas New York Noche":["30","08","92"],"Anguila 1 PM":["07","62","04"],"Anguila 10 AM Ma\u00f1anero":["10","04","37"],"Americanas New York Tarde":["97","96","43"],"Anguila 12 PM":["80","51","15"],"Anguila 2 PM":["73","02","92"],"Anguila 3 PM":["45","14","70"],"Anguila 4 PM":["61","32","60"],"Anguila 5 PM":["61","00","27"],"Anguila 10 PM":["92","61","27"],"Anguila 7 PM":["00","43","52"]},"2026-12-22":{"La Primera Noche":["23","21","35"],"Anguila 8 PM":["39","26","88"],"Anguila 9 AM":["39","26","07"],"Anguila 9 PM":["44","49","19"],"La Primera D\u00eda":["72","91","42"],"Real D\u00eda":["52","93","12"],"Leidsa Quiniela":["40","70","53"],"Loteka D\u00eda":["51","51","42"],"Loteka Noche":["09","16","02"],"Nacional Gana M\u00e1s":["52","99","81"],"Nacional Noche":["46","37","16"],"Anguila 8 AM":["97","26","72"],"La Suerte Tarde":["80","39","98"],"Anguila 7 PM":["95","15","06"],"La Suerte D\u00eda":["32","56","32"],"Anguila 5 PM":["14","36","59"],"Anguila 6 PM":["14","90","92"],"Americanas Florida Noche":["62","33","33"],"Americanas Florida Tarde":["74","99","82"],"Americanas New York Noche":["17","51","70"],"Anguila 1 PM":["48","99","09"],"Anguila 10 AM Ma\u00f1anero":["13","83","72"],"Americanas New York Tarde":["25","13","61"],"Anguila 11 AM":["16","73","34"],"Anguila 12 PM":["00","32","10"],"Anguila 2 PM":["31","13","25"],"Anguila 3 PM":["49","58","36"],"Anguila 4 PM":["33","83","46"],"Anguila 10 PM":["06","07","56"]},"2026-12-23":{"La Primera D\u00eda":["86","98","03"],"Anguila 8 PM":["44","86","91"],"Anguila 9 AM":["54","11","76"],"Anguila 9 PM":["13","94","52"],"La Primera Noche":["40","72","89"],"Nacional Gana M\u00e1s":["33","14","06"],"La Suerte Tarde":["14","05","21"],"Leidsa Quiniela":["65","87","07"],"Loteka D\u00eda":["90","18","23"],"Loteka Noche":["69","17","17"],"Anguila 8 AM":["77","18","60"],"La Suerte D\u00eda":["59","19","31"],"Anguila 7 PM":["45","46","04"],"Anguila 11 AM":["18","35","75"],"Anguila 5 PM":["03","05","08"],"Anguila 4 PM":["53","58","31"],"Anguila 3 PM":["90","20","75"],"Anguila 2 PM":["28","77","55"],"Anguila 12 PM":["25","66","48"],"Anguila 10 PM":["45","70","99"],"Anguila 10 AM Ma\u00f1anero":["61","49","97"],"Anguila 1 PM":["77","09","40"],"Americanas New York Tarde":["04","72","98"],"Americanas New York Noche":["07","04","59"],"Americanas Florida Tarde":["83","02","29"],"Americanas Florida Noche":["63","21","84"],"Nacional Noche":["70","73","50"],"Anguila 6 PM":["16","15","67"],"Real D\u00eda":["66","11","54"]}}</script>
 <script src="horas.js"></script>
 <script src="vivo.js"></script>
-<script>
-// Resultados de hoy: EnLotería (robot) y loteriadela1.com en vivo (vivo.js), cada 2 minutos mientras la página está a la vista
-(function(){
-var ORD=["Anguila 8 AM", "Anguila 9 AM", "Anguila 10 AM Mañanero", "Anguila 11 AM", "La Primera Día", "Anguila 12 PM", "La Suerte Día", "Real Día", "Anguila 1 PM", "Loteka Día", "Anguila 2 PM", "Nacional Gana Más", "Americanas Florida Tarde", "Anguila 3 PM", "Americanas New York Tarde", "Anguila 4 PM", "Anguila 5 PM", "La Suerte Tarde", "Anguila 6 PM", "La Primera Noche", "Anguila 7 PM", "Loteka Noche", "Anguila 8 PM", "Nacional Noche", "Leidsa Quiniela", "Anguila 9 PM", "Anguila 10 PM", "Americanas Florida Noche", "Americanas New York Noche"],$=function(i){return document.getElementById(i)};
-function pintar(){(window.QHLNVivo?QHLNVivo.cargar():fetch("hoy.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null})).then(function(j){if(!j||!j.r||!j.fecha){if($("hoyres").hidden){$("hoyd").textContent="No se pudieron cargar los resultados";$("hoyf").textContent="Revisa tu conexión. Se intenta de nuevo cada 2 minutos.";$("hoyres").hidden=false}return}
- var pre=j.pre||[];
- var hoy=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())===j.fecha,f=j.fecha.split("-");
- var items=QHLNHoras.orden(ORD.filter(function(k){return j.r[k]||hoy}),j.fecha);if(!items.length)return;
- $("t-hoy").textContent=hoy?"Resultados de hoy":"Últimos resultados";
- $("hoyd").textContent=new Date(+f[0],f[1]-1,+f[2],12).toLocaleDateString("es-DO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- $("hoyf").textContent="Fuente: "+(j.fuente||"EnLotería")+(j.actualizado?", actualizado a las "+j.actualizado+" (hora RD)":"")+"."+(pre.length?" «Preliminar»: falta que EnLotería lo confirme.":"")+" Confirma siempre en tu banca.";
- $("hoyl").classList.toggle("c5",items.length>8);
- $("hoyl").innerHTML=items.map(function(k){var r=j.r[k];return '<li><b>'+k+'</b>'+(r?'<span class="bs" aria-label="'+r.join(", ")+'">'+r.map(function(x){return '<span>'+x+'</span>'}).join("")+'</span>'+(pre.indexOf(k)>=0?'<span class="pend">Preliminar</span>':''):'<span class="pend">Todavía no ha salido</span>')+'</li>'}).join("");
- $("hoyres").hidden=false}).catch(function(){})}
-pintar();setInterval(function(){if(!document.hidden)pintar()},120000);
-})();
-</script>
-<canvas id="m3d" aria-hidden="true"></canvas>
-<script>
-(function(){
-// La librería 3D (unos 600 KB) solo se descarga en computadora con ratón y sin "reducir movimiento",
-// y recién cuando la persona mueve el ratón. En teléfonos no se descarga nunca.
-if(!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-function load(e){if(e.pointerType!=="mouse")return;removeEventListener("pointermove",load);var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js";s.onload=init;document.head.appendChild(s)}
-addEventListener("pointermove",load,{passive:true});
-function init(){
-if(!window.THREE)return;
-var cv=document.getElementById("m3d"),on=true,fine=matchMedia("(hover:hover) and (pointer:fine)"),red=matchMedia("(prefers-reduced-motion: reduce)");
-var ren;try{ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
-ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setClearColor(0,0);ren.outputEncoding=THREE.sRGBEncoding;
-var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.z=12;
-scene.add(new THREE.AmbientLight(0xffffff,.8));
-var key=new THREE.DirectionalLight(0xffffff,.55);key.position.set(-3,5,6);scene.add(key);
-var rim=new THREE.PointLight(0xffffff,.25,30);rim.position.set(5,-3,4);scene.add(rim);
-var INK="#171717",visH=0,visW=0,W=0,H=0;
-function size(){W=innerWidth;H=innerHeight;ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();visH=2*cam.position.z*Math.tan(cam.fov*Math.PI/360);visW=visH*cam.aspect}
-size();addEventListener("resize",size);
-function tex(w,h,fn){var c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);var t=new THREE.CanvasTexture(c);t.anisotropy=4;t.encoding=THREE.sRGBEncoding;return t}
-function billTex(label,fill){return tex(512,240,function(g,w,h){
- g.fillStyle=fill;g.fillRect(0,0,w,h);g.strokeStyle=INK;g.lineWidth=12;g.strokeRect(6,6,w-12,h-12);
- g.lineWidth=4;g.setLineDash([14,10]);g.strokeRect(26,26,w-52,h-52);g.setLineDash([]);
- g.lineWidth=7;g.beginPath();g.arc(100,h/2,44,0,7);g.stroke();g.fillStyle=INK;g.beginPath();g.arc(100,h/2,18,0,7);g.fill();
- g.fillStyle=INK;g.font="800 72px Rubik,Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(label,330,h/2+4)})}
-function coinFace(label,fill){return tex(256,256,function(g,w,h){
- g.fillStyle=fill;g.fillRect(0,0,w,h);g.strokeStyle=INK;g.lineWidth=14;g.beginPath();g.arc(w/2,h/2,w/2-9,0,7);g.stroke();
- g.lineWidth=5;g.setLineDash([12,10]);g.beginPath();g.arc(w/2,h/2,w/2-38,0,7);g.stroke();g.setLineDash([]);
- g.fillStyle=INK;g.font="800 "+(label.length>2?78:100)+"px Rubik,Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(label,w/2,h/2+6)})}
-function coinSide(fill){return tex(256,32,function(g,w,h){g.fillStyle=fill;g.fillRect(0,0,w,h);g.fillStyle="rgba(23,23,23,.55)";for(var x=0;x<w;x+=8)g.fillRect(x,0,3,h)})}
-var specs=[["RD$100","#bfe3d0"],["RD$5","#ffd9d4"],["RD$50","#ffd9d4"],["RD$200","#d6e4ff"],["RD$500","#fff3b0"],["×60","#fff3b0"]];
-var coins=[["1","#e07b1a"],["5","#e07b1a"],["10","#d9dde3"],["25","#e07b1a"],["72%","#ffffff"],["5","#d9dde3"]];
-var pool=[];
-function mat(m,o){return new THREE.MeshPhongMaterial(Object.assign({transparent:true,shininess:60,specular:0x555544},o||{},{map:m}))}
-coins.forEach(function(s){
- var face=mat(coinFace(s[0],s[1])),side=mat(coinSide(s[1]));
- var m=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.14,48),[side,face,face]);m.visible=false;m.userData={kind:"coin"};scene.add(m);pool.push(m)});
-
-function ballTex(n){return tex(512,256,function(g,w,h){
- var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#f6d27a");gr.addColorStop(.5,"#e2a92f");gr.addColorStop(1,"#b9801c");g.fillStyle=gr;g.fillRect(0,0,w,h);
- [0,171,341,512].forEach(function(cx){g.strokeStyle=INK;g.lineWidth=9;g.beginPath();g.arc(cx,h/2,62,0,7);g.stroke();g.fillStyle=INK;g.font="800 76px Rubik,Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(n,cx,h/2+5)})})}
-["14","28","43","19","16","64","37","53","86","30","75","07"].slice(0,7).forEach(function(n){
- var m=new THREE.Mesh(new THREE.SphereGeometry(.4,40,28),new THREE.MeshPhongMaterial({map:ballTex(n),transparent:true,shininess:140,specular:0xfff1b0}));
- m.visible=false;m.userData={kind:"ball"};scene.add(m);pool.push(m)});
-var live=[],raf=0,last=0,acc=0,lp=null;
-function toWorld(px,py){return{x:(px/W-.5)*visW,y:-(py/H-.5)*visH}}
-function setOp(m,o){m.traverse(function(n){if(n.material)(Array.isArray(n.material)?n.material:[n.material]).forEach(function(x){x.opacity=o})})}
-function spawn(px,py){
- if(live.length>=9)return;
- var free=pool.filter(function(m){return!m.visible});if(!free.length)return;
- var m=free[Math.floor(Math.random()*free.length)],w=toWorld(px,py);
- m.visible=true;m.position.set(w.x,w.y,0);
- m.rotation.set(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28);
- m.userData.v={x:(Math.random()-.5)*1.2,y:.35+Math.random()*.5};
- m.userData.s={x:(Math.random()-.5)*2.6,y:(Math.random()-.5)*2.6,z:(Math.random()-.5)*1.6};
- m.userData.t=0;m.userData.life=2.4;setOp(m,0);m.scale.setScalar(.01);live.push(m);start()}
-function tick(now){
- raf=0;var dt=Math.min((now-last)/1000,.05);last=now;
- live=live.filter(function(m){
-  var u=m.userData;u.t+=dt;var k=u.t/u.life;
-  if(k>=1){m.visible=false;return false}
-  var inK=Math.min(u.t/.35,1),e=1-Math.pow(1-inK,3);
-  m.scale.setScalar((.55+.45*e)*.625);
-  m.position.x+=u.v.x*dt+Math.sin(u.t*2+m.id)*.004;m.position.y+=u.v.y*dt;u.v.y*=.985;
-  m.rotation.x+=u.s.x*dt;m.rotation.y+=u.s.y*dt;m.rotation.z+=u.s.z*dt;
-  setOp(m,Math.min(e,1)*(k>.6?1-(k-.6)/.4:1));return true});
- ren.render(scene,cam);
- if(live.length&&!document.hidden)raf=requestAnimationFrame(tick);else if(!live.length)ren.clear()}
-function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
-function bare(t){return!(t&&t.closest&&t.closest("a,button,details,summary,h1,h2,h3,p,li,.card,.fx3,article,small,nav,footer,label,.warn,.item,.logo"))}
-document.addEventListener("pointermove",function(e){
- if(!on||red.matches||!fine.matches||e.pointerType!=="mouse")return;
- if(!bare(e.target)){lp=null;return}
- if(lp){acc+=Math.hypot(e.clientX-lp.x,e.clientY-lp.y);if(acc>=150){acc=0;spawn(e.clientX,e.clientY)}}
- lp={x:e.clientX,y:e.clientY}},{passive:true});
-}
-})();
-</script>
-<script>class QhlnMachine extends HTMLElement {
- connectedCallback(){
- if(this.shadowRoot)return;
- const shadow=this.attachShadow({mode:'open'});
- shadow.innerHTML=`<style>:host{display:block;width:100%;max-width:400px;aspect-ratio:500/784}svg{display:block;width:100%;height:100%}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="440 0 500 784" role="img" aria-label="Máquina de lotería QHLN con bolitas doradas en movimiento"><defs><clipPath id="chamber"><path d="M538 210H833V575Q685 609 538 575Z"/></clipPath><radialGradient id="ball"><stop stop-color="#fffbd4" offset="0"/><stop stop-color="#efd37a" offset=".27"/><stop stop-color="#b58127" offset=".6"/><stop stop-color="#654014" offset=".82"/><stop stop-color="#dec16c" offset="1"/></radialGradient><clipPath id="sphere"><circle cx="0" cy="0" r="15"/></clipPath></defs><image href="maquina.webp" x="0" y="0" width="1338" height="784"/><g clip-path="url(#chamber)" id="balls"></g></svg>`;
- const group=shadow.getElementById('balls');
- const ns='http://www.w3.org/2000/svg';
- this.balls=Array.from({length:90},(_,i)=>{
- const g=document.createElementNS(ns,'g');
- g.innerHTML=`<circle r="15" fill="url(#ball)"/><g clip-path="url(#sphere)"><image href="bolas.webp" x="-630" y="-322" width="1338" height="784"/></g>`;
- group.append(g);return {g,phase:i*2.39996,speed:.65+(i%7)*.09,rx:66+(i%5)*13,scale:.78+(i%4)*.085};
- });
- this.time=0;this.last=0;this.raf=0;this.visible=false;this.running=true;
- this.reduce=matchMedia('(prefers-reduced-motion: reduce)');
- this.draw=()=>{for(const p of this.balls){const t=this.time*p.speed+p.phase;
- const x=686+p.rx*Math.sin(t)*(.85+.15*Math.cos(t*.5+p.phase));
- const y=394+165*Math.sin(t*1.37+p.phase*.61);
- p.g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${p.scale})`);}};
- // Solo pide cuadros mientras se ve, está encendida y la pestaña está abierta; si no, queda quieta y no gasta batería.
- this.kick=()=>{if(this.raf)return;if(this.visible&&this.running&&!this.reduce.matches&&!document.hidden)this.raf=requestAnimationFrame(this.frame);else this.last=0;};
- this.frame=(now)=>{this.raf=0;const dt=this.last?Math.min((now-this.last)/1000,.05):0;this.last=now;this.time+=dt*2;this.draw();this.kick();};
- this.observer=new IntersectionObserver(([entry])=>{this.visible=entry.isIntersecting;this.kick();});this.observer.observe(this);
- document.addEventListener('visibilitychange',this.kick);this.reduce.addEventListener?.('change',this.kick);
- this.draw();
- }
- pause(){this.running=false;} play(){this.running=true;this.kick();}
- disconnectedCallback(){cancelAnimationFrame(this.raf);this.raf=0;this.observer?.disconnect();document.removeEventListener('visibilitychange',this.kick);this.reduce.removeEventListener?.('change',this.kick);}
-}
-if(!customElements.get('qhln-machine'))customElements.define('qhln-machine',QhlnMachine);
-
-(function(){var k=document.querySelector(".tk");if(k&&"IntersectionObserver" in window)new IntersectionObserver(function(es){k.classList.toggle("lejos",!es[0].isIntersecting)}).observe(k)})();
-(function(){var b=document.getElementById("sfp"),m=document.getElementById("machine"),f=document.querySelector(".sf");if(!b||!m)return;
-b.addEventListener("click",function(){var p=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",p?"true":"false");b.textContent=p?"OFF":"ON";b.setAttribute("aria-label",p?"Reanudar animación":"Pausar animación");b.title=p?"Reanudar animación":"Pausar animación";f.classList.toggle("paused",p);if(m.pause){p?m.pause():m.play()}})})();
-</script><script>(function(){var n=document.querySelector(".gn");if(!n)return;var b=n.querySelector(".gn-b");function c(){n.classList.remove("open");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(e){e.stopPropagation();var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});document.addEventListener("click",function(e){if(!n.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<script src="pie.js"></script>
+<script src="portada.js"></script>
 </body></html>

@@ -1,26 +1,64 @@
-# Seguimiento automático de quinielas RD (Capafy AI)
+# QHLN · Quinielas de República Dominicana
 
-## Configuración única (30 minutos, una sola vez)
-1. Crea un repositorio en GitHub y sube el contenido de esta carpeta.
-2. En **Settings > Pages** publica la rama principal (la app queda en `index.html`).
-3. En **Actions** habilita los flujos de trabajo.
-4. Abre https://loteriadela1.com/datos-abiertos, copia el enlace del botón de descarga del CSV y guárdalo en
-   **Settings > Secrets and variables > Actions > Variables** con el nombre `L1_CSV_URL`.
-5. En **Actions > Seguimiento diario > Run workflow**, ejecútalo una vez y confirma que termina en verde.
+Sitio estático con un catálogo de 29 sorteos de República Dominicana, Anguila y Estados Unidos. Permite buscar resultados, consultar estadísticas y llevar un registro personal en el navegador. Los datos históricos describen lo que ocurrió. No garantizan premios.
 
-## Qué ocurre solo, cada noche (23:30 hora RD)
-1. `recolectar_enloteria.py` lee EnLotería (ayer y hoy).
-2. `recolectar_loteriadela1.py` lee el CSV abierto de Lotería de la 1 (últimos 7 días).
-3. `actualizar_loterias.py` valida, une, detecta discrepancias y regenera `index.html`.
-4. Se guarda todo en el repositorio.
+## Abrir la aplicación
 
-## Reglas automáticas de calidad
-- Si dos fuentes difieren, el sorteo queda como **Discrepancia**, sin números, y no entra en las estadísticas.
-- Una discrepancia abierta solo se cierra sola cuando 2 o más fuentes distintas coinciden.
-- Las filas **Resuelta (Alta/Media)** (verificadas externamente) están protegidas.
-- Si los datos llevan más de 2 días sin avanzar, el flujo falla a propósito y GitHub te envía un correo.
+Con los archivos juntos, abre [index.html](index.html) para consultar la copia incluida. La etiqueta «Copia local» indica que la vista no está recibiendo actualizaciones en directo. Usa la fecha visible para identificar el corte.
 
-## Límites reales
-- Los sitios pueden bloquear las IP de GitHub o cambiar su formato. El sistema avisa, no inventa datos.
-- Lotería de la 1 difirió de las otras fuentes en LoteDom Día y Nacional Gana Más (ago-sep 2026).
-- Datos no certificados por actas oficiales. Atribución: Lotería de la 1 (CC BY 4.0), EnLotería, Datos Abiertos RD.
+Para probar la aplicación web completa en tu equipo, abre una terminal en esta carpeta y ejecuta lo siguiente con Python 3.12.
+
+```sh
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Entra en [la portada local](http://127.0.0.1:8080/). Con HTTP local o HTTPS el navegador puede actualizar datos y guardar páginas para consultar después sin conexión. La primera visita necesita el sitio disponible. Detén el servidor con Ctrl+C. El almacenamiento es independiente por navegador y dirección. Cambiar de archivo local a servidor no traslada el registro.
+
+- **Resultados** muestra la fecha del sorteo, los tres premios, un calendario, filtros y favoritos. Pulsa / para buscar por nombre o número.
+- **Herramientas** abre [estadísticas](app.html) y permite consultar [lista](app.html#lista), [plan](app.html#plan), [palé](app.html#pale), [tripleta](app.html#tripleta), [semana](app.html#semana), [aciertos](app.html#aciertos), [búsqueda](app.html#buscar) y [PDF](app.html#pdf). Acceso para mayores de 18 años.
+- **Mi panel** abre [el registro](dashboard.html). «Ver demostración» usa ejemplos en memoria. Salir de la demostración vuelve a los registros del dispositivo. Guarda cada cambio de importes de forma explícita. Una jugada antigua sin detalle suficiente puede permanecer pendiente.
+
+## Consultar y revisar el cuadre
+
+En **Herramientas → Lista**, cada fila distingue las cifras de esa quiniela y los acumulados. El balance resta el gasto liquidado de los premios confirmados. El gasto planificado incluye los importes conocidos a la espera de resultado. Cuando faltan montos o resultados, se indica «Balance parcial». Una fila sin importe puede completarse con el monto real por número. Se conserva la alerta de gasto alto.
+
+El botón **Ver primera pendiente** lleva a la causa que falta revisar. Los resultados preliminares se excluyen de la liquidación. Guarda los cambios de la lista con **Actualizar registro** antes de comparar con Mi panel. Selecciona el mismo período y comprueba las demás herramientas incluidas en el panel.
+
+**Descargar PDF → Cuadre del día en PDF** genera la tabla con importes y acumulados. Los informes por día, siete días o mes son estadísticos. La pantalla de historial usa los filtros elegidos al exportar. Los PDF se generan en el navegador. El archivo local `corte-local.js` mantiene disponibles los datos de consulta del último lote.
+
+## Cómo se actualiza
+
+| Archivo | Función |
+|---|---|
+| `horas.js` | Horarios locales y variaciones por domingo y horario de verano en Estados Unidos. |
+| `hoy.json`, `vivo.js` | Resultados recientes y complemento preliminar de la segunda fuente. Un dato preliminar no debe cerrar una jugada. |
+| `datos/quinielas.csv` | Histórico consolidado. La clave de cada fila es fecha y sorteo. |
+| `actualizar_loterias.py`, `publicacion.py` | Validan entradas, preparan archivos temporales y reemplazan los archivos de destino al terminar. |
+| `plantilla_app.html` | Fuente de la pantalla de estadísticas. El generador inserta los datos en `__DATA__` para producir `app.html`. |
+| `index.html`, `portada.js`, `portada.css` | Portada y copia de consulta. El generador mantiene las cifras y el bloque `portada-base`. |
+| `recientes.json`, `lista.json` | Archivo reciente y última lista calculada. El corte diario puede adelantarse al histórico. |
+| `datos/listas.jsonl` | Versiones observadas a partir de la primera ejecución nueva. La hora UTC registra cuándo se observó la versión, sin acreditar su publicación. |
+| `datos/semana.json`, `datos/semanas.json` | Semana activa y archivo de semanas fijadas. Un conflicto entre copias detiene el lote. |
+| `sw.js`, `avisos.js` | Caché de esta instalación y lógica local de avisos. El servicio de envío está sin configurar en esta versión. |
+
+### Pruebas y mantenimiento
+
+Instala las dependencias de Python en un entorno aislado. Se recomienda Node.js 22 para las pruebas del navegador simulado. Desde la raíz del repositorio se ejecutan sin consultar las fuentes externas.
+
+```sh
+python -m pip install pandas numpy scipy
+python -m unittest discover -s tests
+node --test tests/registro.test.cjs tests/portada.test.cjs tests/cuadre.test.cjs tests/informes.test.cjs
+```
+
+Para regenerar los archivos derivados sin importar nuevos CSV, ejecuta `python actualizar_loterias.py --solo-app` en una copia de trabajo. Este proceso también aplica las correcciones configuradas y puede escribir el seguimiento. Para importar datos de `nuevos/`, usa `python actualizar_loterias.py`. Examina los cambios y los avisos antes de publicar. El código 2 indica que el lote terminó con incidencias que revisar. Un fallo de generación impide su publicación normal.
+
+### Automatizaciones previstas en GitHub
+
+- `hoy.yml` intenta renovar el archivo diario a los minutos 13 y 43 de las horas programadas, desde las 08:13 hasta la 01:43 siguiente, hora dominicana.
+- `diario.yml` tiene horarios de 23:30, 03:30 y 07:30 en República Dominicana. Ejecuta pruebas, consulta EnLotería y Lotería de la 1 y reconstruye la aplicación. Para el CSV de la segunda fuente se configura la variable de repositorio `L1_CSV_URL` con la dirección del [archivo de datos abiertos](https://loteriadela1.com/datos-abiertos).
+- `mensual.yml` programa el cierre para el día 1 a las 05:15 en República Dominicana. Genera la copia del mes, los indicadores de calidad y la bitácora.
+
+Los horarios son objetivos de ejecución. Revisa el resultado de cada flujo en Actions. La recepción de avisos necesita un servicio configurado y autorización del dispositivo. Los PDF usan la biblioteca local jsPDF 4.2.1 de la carpeta vendor, con su licencia MIT.
+
+Datos procedentes de EnLotería, [Lotería de la 1](https://loteriadela1.com/datos-abiertos) bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) y Datos Abiertos RD, según los archivos del proyecto. Verifica cualquier resultado con el operador correspondiente. Consulta [la revisión y los pendientes](REVISION.md).

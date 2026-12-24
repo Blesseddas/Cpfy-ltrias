@@ -11,10 +11,10 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 import agente_loteria as A
+from publicacion import hoy_rd, preparar_lote
 
 BASE = Path("datos/quinielas.csv")
 HIST = Path("datos/historico")
@@ -34,7 +34,7 @@ def sorteos_validos(q):
 
 
 def mes_anterior(hoy=None):
-    hoy = hoy or date.today()
+    hoy = hoy or hoy_rd()
     ult = hoy.replace(day=1) - timedelta(days=1)
     return ult.strftime("%Y-%m")
 
@@ -42,6 +42,8 @@ def mes_anterior(hoy=None):
 def copia_mes(q, mes, validos):
     HIST.mkdir(parents=True, exist_ok=True)
     m = q[q.Fecha.str.startswith(mes) & q.Sorteo.isin(validos)].sort_values(["Fecha", "Sorteo"])
+    if m.empty:
+        raise ValueError(f"Sin resultados para el cierre de {mes}")
     m.to_csv(HIST / f"{mes}.csv", index=False, encoding="utf-8")
     return len(m)
 
@@ -49,16 +51,19 @@ def copia_mes(q, mes, validos):
 def calidad(q, validos, mes):
     q = q[q.Sorteo.isin(validos)]
     fin = q.Fecha.max()
-    ini = (pd.Timestamp(fin) - pd.Timedelta(days=90)).strftime("%Y-%m-%d")
+    ini = max(q.Fecha.min(), (pd.Timestamp(fin) - pd.Timedelta(days=89)).strftime("%Y-%m-%d"))
     r = q[q.Fecha >= ini]
-    por_dia = r.groupby("Fecha").Sorteo.nunique()
+    dias = pd.date_range(ini, fin).strftime("%Y-%m-%d")
+    premios = r[["Primero", "Segundo", "Tercero"]].apply(lambda c: c.str.fullmatch("[0-9]{2}")).all(axis=1)
+    abiertas = r.Estado == "Discrepancia"
+    por_dia = r[premios & ~abiertas].groupby("Fecha").Sorteo.nunique().reindex(dias, fill_value=0)
     esperado = len(validos)
-    incompletos = {d: int(n) for d, n in por_dia.items() if n < esperado and d != fin}
+    incompletos = {d: int(n) for d, n in por_dia.items() if n < esperado and d < hoy_rd().isoformat()}
     dup = int(r.duplicated(["Fecha", "Sorteo"]).sum())
-    malos = int((~r[["Primero", "Segundo", "Tercero"]].apply(lambda c: c.str.fullmatch(r"\d{2}")).all(axis=1)).sum())
+    malos = int((~premios & ~abiertas).sum())
     out = dict(mes=mes, hasta=fin, sorteos_por_dia=esperado, dias_revisados=int(len(por_dia)),
                dias_incompletos=incompletos, repetidos=dup, numeros_invalidos=malos,
-               total_sorteos=int(len(q)))
+               discrepancias=int(abiertas.sum()), total_sorteos=int(len(q)))
     Path("datos/calidad.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
 
@@ -82,9 +87,15 @@ def main():
     mes = sys.argv[1] if len(sys.argv) > 1 else mes_anterior()
     q = leer()
     validos = sorteos_validos(q)
-    n = copia_mes(q, mes, validos)
-    c = calidad(q, validos, mes)
-    b = bitacora(q, validos, mes)
+    if date.fromisoformat(mes + "-01").strftime("%Y-%m") != mes:
+        raise ValueError("Se esperaba AAAA-MM")
+    from actualizar_loterias import resultados_validos
+    resultados_validos(q)
+    metodo = HIST / "metodo.csv"
+    with preparar_lote([metodo], [HIST / f"{mes}.csv", "datos/calidad.json", metodo]):
+        n = copia_mes(q, mes, validos)
+        c = calidad(q, validos, mes)
+        b = bitacora(q, validos, mes)
     print(f"Cierre {mes}: {n} filas guardadas; {len(c['dias_incompletos'])} días incompletos; "
           f"repetidos {c['repetidos']}; inválidos {c['numeros_invalidos']}.")
     print(f"Método {b['modelo']} vs azar {b['azar']} en {b['pruebas']} pruebas.")

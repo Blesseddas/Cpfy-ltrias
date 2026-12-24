@@ -14,6 +14,7 @@ Uso:
 Si el sitio bloquea la descarga o cambia el formato, NO escribe nada y
 termina con error (código 1) para que se note; nunca rellena con supuestos.
 """
+from publicacion import archivo_atomico, hoy_rd
 import sys, re, json, csv, os, time, datetime as dt, urllib.request, urllib.error
 
 MAPA = {  # nombre en EnLotería -> sorteo canónico
@@ -55,7 +56,7 @@ def parsear(html):
                     pr = {p.get("name"): str(p.get("value")) for p in x.get("additionalProperty", [])}
                     t = (pr.get("Primer Premio"), pr.get("Segundo Premio"), pr.get("Tercer Premio"))
                     fecha = pr.get("Fecha del Sorteo") or x.get("startDate", "")[:10]
-                    if all(t) and all(re.fullmatch(r"\d{2}", v) for v in t):
+                    if all(t) and all(re.fullmatch(r"[0-9]{2}", v) for v in t):
                         filas.append((fecha, MAPA[x["name"]], *t))
     return filas
 
@@ -67,12 +68,14 @@ def descargar(fecha):
 
 
 def guardar(filas, fecha):
+    if dt.date.fromisoformat(fecha).isoformat() != fecha or fecha > hoy_rd().isoformat():
+        raise ValueError("Fecha inválida o futura")
     filas = [f for f in filas if f[0] == fecha]  # solo la fecha pedida
     if not filas:
         raise RuntimeError(f"Sin resultados para {fecha}")
     os.makedirs("nuevos", exist_ok=True)
     ruta = f"nuevos/{fecha}_enloteria.csv"
-    with open(ruta, "w", newline="", encoding="utf-8") as fh:
+    with archivo_atomico(ruta, newline="", encoding="utf-8") as fh:
         w = csv.writer(fh); w.writerow(["Fecha", "Sorteo", "Primero", "Segundo", "Tercero", "Fuente"])
         for f in sorted(set(filas)):
             w.writerow([*f, "EnLotería"])
@@ -85,10 +88,12 @@ if __name__ == "__main__":
         if a and a[0] == "--archivo":
             html = open(a[1], encoding="utf-8", errors="replace").read()
             filas = parsear(html)
+            if not filas:
+                raise RuntimeError("Sin resultados reconocidos en el archivo")
             for fecha in sorted({f[0] for f in filas}):
                 guardar(filas, fecha)
         else:
-            hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-4))).date()
+            hoy = hoy_rd()
             fechas = a or [(hoy - dt.timedelta(days=1)).isoformat(), hoy.isoformat()]
             if not a:
                 # Autorreparación: días de los últimos 120 con menos de 29 sorteos en la base (máx. 45 por corrida).
@@ -113,14 +118,16 @@ if __name__ == "__main__":
                     os.makedirs("datos", exist_ok=True)
                     open("datos/reintentos.txt", "w", encoding="utf-8").write("".join(f"{d} {n}\n" for d, n in sorted(intentos.items())))
                 fechas = falta + fechas
-            ok = 0
+            ok = set()
             for fecha in fechas:
                 try:
-                    guardar(parsear(descargar(fecha)), fecha); ok += 1
+                    guardar(parsear(descargar(fecha)), fecha); ok.add(fecha)
                     time.sleep(1)
                 except (urllib.error.URLError, RuntimeError, OSError) as e:
                     print(f"AVISO {fecha}: {e}")
-            if not ok:
+            recientes = {(hoy - dt.timedelta(days=1)).isoformat(), hoy.isoformat()}
+            if (a and set(a) != ok) or (not a and not recientes.intersection(ok)):
+                print("Sin resultados recientes para las fechas solicitadas")
                 sys.exit(1)
     except Exception as e:
         print("ERROR:", e); sys.exit(1)

@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>QHLN · Estadísticas de Quinielas RD</title>
+<!DOCTYPE html><html lang="es-DO"><head><meta charset="utf-8"><title>QHLN · Estadísticas de Quinielas RD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Estadísticas descriptivas de 29 sorteos (quinielas dominicanas, de Anguila y Americanas): frecuencia, atraso, plan del día, palé, tripleta y costos. Sin predicciones.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1022">
 <meta property="og:type" content="website"><meta property="og:site_name" content="QHLN"><meta property="og:locale" content="es_DO">
 <meta property="og:title" content="Herramientas · QHLN">
 <meta property="og:description" content="Plan del día, lista de números comunes, generador de palé y tripleta, aciertos recientes y top 10 de la semana. Sin predicciones. Solo para mayores de 18 años.">
@@ -213,83 +213,26 @@ table td{border-bottom:1px dashed var(--ln)}
 .frm>label,.kp>label{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;min-height:0;padding:0;border:0;background:none;box-shadow:none;cursor:default;font-size:.9rem;font-weight:700;line-height:1.3;color:var(--tx);text-align:left;margin:0}
 .frm input:not([type=checkbox]),.frm select,.kp>label input:not([type=checkbox]),.kp>label select{width:100%;max-width:none!important;min-height:44px;box-sizing:border-box}
 </style><style>.av summary{cursor:pointer;min-height:44px;display:block;list-style:none;padding-block:10px}.av summary::-webkit-details-marker{display:none}.av p{margin-top:8px}.av summary u{white-space:nowrap}</style><style>.pie{width:min(1008px,calc(100% - 32px));margin:8px auto 0;padding:0 0 40px}.pie nav{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:16px;font-size:.9rem}.pie nav b{font-weight:800}.pie nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--tx)}</style><style>
-html,body{overflow-x:clip}.sf{position:relative;z-index:1;width:100vw;margin-left:calc(50% - 50vw);background:#171717;color:#fff4dc;margin-top:48px;border-top:6px solid #d7261e;font-family:"Geomini",system-ui,sans-serif;font-size:15px;line-height:22px}
-.sf *{box-sizing:border-box}
-.sf .in{max-width:1008px;margin:0 auto;padding:48px 16px 24px}
-.sf .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px 40px}
-.sf h3{margin:0 0 14px;padding-bottom:10px;font-size:17px;line-height:24px;font-weight:800;color:#ffd23f;border-bottom:3px dotted rgba(255,210,63,.55)}
-.sf nav{display:block;margin:0;padding:0}.sf ul{list-style:none;margin:0;padding:0}.sf .two a{white-space:nowrap}
-.sf a{display:flex;align-items:center;min-height:44px;color:#fff4dc;text-decoration:none;font-weight:500}
-.sf a:hover{color:#ffd23f;text-decoration:underline;text-underline-offset:4px}
-.sf a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
-.sf .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.sf p{margin:0 0 12px;color:#e9ddc0}
-.sf .age{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:36px;padding:0 10px;background:#d7261e;color:#fff;border:3px solid #fff4dc;font-weight:800;transform:rotate(-3deg);margin-top:4px}
-.sf .legal{margin-top:36px;padding:16px;background:#fffdf4;color:#171717;border:3px solid #fff4dc;box-shadow:4px 4px 0 #d7261e;font-size:14px;line-height:20px}
-.sf .legal b{font-weight:800}
-.sf .bottom{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,244,220,.3);text-align:center;font-size:14px;color:#e9ddc0}
-.sf .bottom b{color:#fff4dc}
-@media (min-width:900px){.sf .cols{grid-template-columns:1fr 1.6fr 1.1fr 1fr}}@media (max-width:560px){.sf .two{grid-template-columns:1fr}.sf .two a{white-space:normal}}
-</style><style>
-/* ===== Pie v2: cinta + máquina + columnas ===== */
-.sf{background-color:#171717;background-image:radial-gradient(rgba(255,210,63,.15) 1.4px,transparent 1.5px);background-size:22px 22px;border-top:0}
-.tk{background:#d7261e;color:#fff4dc;overflow:hidden;border-block:3px solid #171717}
-.tk .trk{display:flex;width:max-content;animation:tk 80s linear infinite;will-change:transform}
-.tk:hover .trk{animation-play-state:paused}
-.tk ul{display:flex;align-items:center;margin:0;padding:0;list-style:none;flex:none}
-.tk li{display:flex;align-items:center;gap:18px;padding:12px 18px 12px 0;font-weight:800;font-size:18px;line-height:24px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.tk li::after{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b0,#e2a92f 55%,#8a5a0c);border:2px solid #171717;flex:none}
-@keyframes tk{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.tk .trk{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.tk .trk ul[aria-hidden]{display:none}}
-.sf .in{max-width:1632px;padding:0 16px 24px}@media (min-width:1100px){.sf .in{max-width:1664px;padding:0 32px 24px}}
-.sf .hd2{margin:0;padding:44px 0 28px;text-align:center;text-transform:none;letter-spacing:0;font-family:"Geomini",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,3.7vw,50px);line-height:1.1;color:#fff;text-wrap:balance}@media (min-width:760px){.sf .hd2{white-space:nowrap}}
-.sf .hd2 span{color:#ffd23f}
-.sf .row1{display:grid;grid-template-columns:minmax(0,320px) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.6fr);align-items:stretch}
-.sf .row1>nav{padding:8px 24px 8px;border-left:2px dotted rgba(255,210,63,.7);min-width:0}
-.sf .row1>nav:nth-of-type(1){margin-left:0}
-.sf .row1 h3{font-size:clamp(20px,2vw,26px);line-height:1.2;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dotted #ffd23f}
-.sf .row1 a{font-size:16px;min-height:48px}.sf .row1 .two a{white-space:nowrap}
-.sf .row1 .two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:0 24px}
-
-.mq{display:flex;align-items:flex-end;padding:0}
-.mq .stage{position:relative;width:100%;max-width:340px;aspect-ratio:360/430}
-.mq canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mq .glow{position:absolute;left:50%;bottom:6%;width:90%;height:18%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,210,63,.35),transparent 70%);pointer-events:none}
-.sf .sep{border:0;border-top:2px dotted rgba(255,210,63,.7);margin:20px 0}
-.sf .calma{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:4px 8px}
-.sf .calma .age{margin:0;flex:none}
-.sf .calma h3{margin:0;padding:0 24px;border:0;border-inline:2px dotted rgba(255,210,63,.7);font-size:clamp(20px,2vw,26px);flex:none}
-.sf .calma p{margin:0;font-size:17px;line-height:26px;color:#fff4dc;flex:1 1 280px}
-.sf .legal{margin-top:20px;border:3px solid #ffd23f;box-shadow:none;font-size:15px;line-height:24px;padding:18px 20px}
-@media (max-width:1000px){.sf .row1{grid-template-columns:repeat(2,minmax(0,1fr))}.sf .row1>nav:nth-of-type(3){grid-column:1/-1;border-left:0;padding-left:0;margin-top:8px}.mq{grid-column:1/-1;justify-content:center;padding-bottom:16px}.sf .row1>nav:nth-of-type(1){border-left:0;padding-left:0}}
-@media (max-width:700px){.sf .row1{grid-template-columns:1fr}.sf .row1 .two a{white-space:normal}.sf .row1>nav:nth-of-type(2){border-left:0;padding-left:0}.sf .row1>nav{border-left:0;padding:8px 0 16px}.sf .calma h3{border-inline:0;padding:0}}
-
-.sf{background-image:radial-gradient(rgba(255,210,63,.05) 1px,transparent 1.1px)!important;background-size:16px 16px!important}
-.mq{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:8px 8px 0 0}
-.mq .frame{width:100%;max-width:340px;line-height:0;mix-blend-mode:screen}
-.mq qhln-machine{display:block;width:100%;max-width:none}
-.mq{position:relative}
-.sfp{position:absolute;left:10px;bottom:10px;width:48px;height:48px;border-radius:50%;padding:0;font:800 12px/1 "Geomini",system-ui,sans-serif;letter-spacing:.5px;color:#2a1a00;background:radial-gradient(circle at 35% 30%,#fff1a8,#ffd23f 45%,#b8860b);border:2px solid #7a5200;box-shadow:0 3px 0 #5a3c00,0 0 14px rgba(255,210,63,.45);cursor:pointer}
-.sfp:hover{animation:shk .45s ease-in-out infinite}
-.sfp:active{transform:translateY(2px);box-shadow:0 1px 0 #5a3c00}
-.sfp[aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#d9d2bd,#9b927a 50%,#5c553f);box-shadow:0 3px 0 #3a3526;color:#1b1810}
-.sfp:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@keyframes shk{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg) translateX(-1px)}40%{transform:rotate(10deg) translateX(1px)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
-@media(prefers-reduced-motion:reduce){.sfp:hover{animation:none}}
-.sf.paused .tk .trk,.tk.lejos .trk{animation-play-state:paused}
-@media (max-width:1000px){.mq{align-items:center}}
-/* ===== fin pie v2 ===== */
-</style><link rel="preload" href="fuentes/geomini-var.woff2" as="font" type="font/woff2" crossorigin>
+html,body{overflow-x:clip}
+</style>
 <link rel="stylesheet" href="fuentes.css">
-</head><body>
+<link rel="stylesheet" href="qhln.css">
+<link rel="stylesheet" href="interior.css">
+<link rel="stylesheet" href="cuadre.css">
+<link rel="stylesheet" href="pie.css">
+</head><body class="interior plantilla_app">
 <a class="skip" href="#main">Ir al contenido</a>
 
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh"><div class="card"><h2 id="ovh" style="margin-top:0">Antes de continuar</h2>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh"><div class="card"><div class="age-symbol">18+</div><h2 id="ovh" style="margin-top:0">Antes de continuar</h2>
 <p><b>Esta herramienta es solo informativa y de entretenimiento.</b> No predice resultados ni garantiza premios. Los sorteos son aleatorios e independientes: todos los números tienen la misma probabilidad (1 % por posición).</p>
 <p class="mu">Juega solo con dinero que puedas perder. Si sientes que el juego te afecta, busca ayuda profesional. Solo para mayores de 18 años.</p>
-<label><input type="checkbox" id="ck"> Soy mayor de 18 años y entiendo que esto no es una predicción.</label><p><button id="ok" disabled>Entrar</button></p></div></div>
-<nav class="gn" aria-label="Principal"><button class="gn-b" type="button" aria-expanded="false" aria-controls="gn-l" aria-label="Abrir menú"><i></i><i></i><i></i></button><ul id="gn-l"><li><a href="index.html">Inicio</a></li><li><a href="app.html" aria-current="page">Herramientas</a></li><li><a href="dashboard.html">Mi dashboard</a></li></ul></nav>
-<main id="main" tabindex="-1"><div class="hd"><h1>Estadísticas de Quinielas RD</h1><div class="chips"><span class="chp"><b id="tot"></b> sorteos</span><span class="chp q10"><b>29</b> sorteos de quinielas</span><span class="chp" id="rng"></span><span class="chp" id="upd" hidden></span></div></div>
+<label><input type="checkbox" id="ck"> Soy mayor de 18 años y entiendo que esto no es una predicción.</label><p><button id="ok" disabled>Entrar a las herramientas</button></p><p><a href="index.html">Volver a resultados</a></p></div></div>
+<header class="qhead"><div class="qwidth">
+ <a href="index.html" class="identity" aria-label="QHLN, inicio"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="19" r="15" stroke="#ffcf42" stroke-width="7" fill="none"/><path d="M20 20l16 16" stroke="#ffcf42" stroke-width="7.5"/><circle cx="16" cy="16" r="3.9" fill="#ffcf42"/></svg>QHLN</a>
+ <nav class="qnav" aria-label="Principal"><a href="index.html">Resultados</a><a href="app.html" aria-current="page">Herramientas</a><a href="dashboard.html">Mi panel</a></nav>
+ <div class="qside"><a href="index.html#t-faq" aria-label="Preguntas frecuentes"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v.01"/></svg><span>Ayuda</span></a><span class="qage">18+</span></div>
+</div></header>
+<main id="main" tabindex="-1"><div class="hd"><h1>Estadísticas de quinielas</h1><div class="chips"><span class="chp"><b id="tot"></b> sorteos</span><span class="chp q10"><b>29</b> quinielas</span><span class="chp" id="rng"></span><span class="chp" id="upd" hidden></span></div></div>
 <details class="warn av"><summary><b>Aviso:</b> análisis del pasado, no predice el próximo sorteo. <u>Leer completo</u></summary><p>El historial no cambia la probabilidad del próximo sorteo. QHLN no se hace responsable de decisiones de juego tomadas con esta información.</p></details>
 <div class="bar"><div class="tabs" id="tabs" role="tablist" aria-label="Qué quieres ver"><button type="button" role="tab" id="tbq" aria-selected="true" aria-controls="sel">Por quiniela</button><button type="button" role="tab" id="tbt" aria-selected="false" aria-controls="sel2" tabindex="-1">Herramientas</button></div><select id="sel" aria-label="Quiniela"></select><select id="sel2" aria-label="Herramientas" hidden></select><div class="cal" id="calw"><button type="button" id="dy" aria-haspopup="dialog" aria-expanded="false" aria-controls="calp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dyt"></span><span class="vh">, día a consultar</span><svg class="cv" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div id="calp" role="dialog" aria-modal="false" aria-label="Calendario: elegir el día" hidden><div class="calh"><button type="button" class="cn" id="calA" aria-label="Mes anterior">‹</button><h2 id="calh" aria-live="polite"></h2><button type="button" class="cn" id="calS" aria-label="Mes siguiente">›</button></div>
@@ -305,9 +248,9 @@ html,body{overflow-x:clip}.sf{position:relative;z-index:1;width:100vw;margin-lef
 <details style="margin-top:10px"><summary>Pagos por RD$1 de cada quiniela (editable)</summary><div id="pg"></div>
 <div class="mu">Escala regulada 60/8/4 (Resolución DM-782-2018, según EnLoteria), confirmada en la página de Real. Verifica las demás bancas en su sitio oficial y ajusta si difiere.</div></details></div>
 <div class="card sc" id="pl"></div>
-<div class="acts"><label class="regck"><input type="checkbox" id="rg-plan" onchange="regSet('plan',this.checked)">Mandar a mi dashboard</label><a class="dl" href="dashboard.html">Ver mi dashboard</a><button class="dl pdfb" onclick="dlMenu('plan',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
+<div class="acts"><label class="regck"><input type="checkbox" id="rg-plan" onchange="regSet('plan',this.checked)">Guardar en mi panel</label><a class="dl" href="dashboard.html">Ver mi panel</a><button class="dl pdfb" onclick="dlMenu('plan',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
 <div class="warn"><b>Juego responsable:</b> aquí el monto es fijo. La progresión (subir el monto tras perder) solo está en “Lista de números comunes”, como registro de costos. No mejora la probabilidad de ganar y aumenta la pérdida. Define un tope y respétalo.</div></div>
-<div id="comun" hidden><h2>Lista de números comunes</h2><div id="cap"><div id="capt" class="mu" hidden style="margin:4px 2px 8px;font-weight:600"></div><div class="card">
+<div id="comun" hidden><h2>Lista de números comunes</h2><p class="nota-historica">Las listas de días anteriores se recalculan con el historial. Pueden diferir de la versión consultada ese día.</p><div id="cap"><div id="capt" class="mu" hidden style="margin:4px 2px 8px;font-weight:600"></div><div class="card">
 <div class="kp"><label>Lista<select id="ls" onchange="setLs()" style="max-width:none"><option value="um">Únicos mejor puntuados (25)</option><option value="u">Solo los que aparecen una vez</option><option value="r">Los que se repiten entre quinielas</option><option value="t">Todos los distintos</option><option value="ay">Ganadores de 1ra de ayer y sus volteados</option><option value="ay3">Ganadores de 1ra, 2da y 3ra de ayer</option></select></label>
 <label>Quinielas<select id="lq" onchange="setLs()" style="max-width:none"><option value="todas">Todas</option><option value="ang">Solo Anguila</option><option value="sang">Sin Anguila</option><option value="A">Sin choque de hora: grupo A</option><option value="B">Sin choque de hora: grupo B</option></select></label>
 <label id="lnl">Cuántos usar<input id="ln" type="number" min="1" max="100" value="25" oninput="setLs()"></label></div>
@@ -316,39 +259,39 @@ html,body{overflow-x:clip}.sf{position:relative;z-index:1;width:100vw;margin-lef
 <div class="card"><div class="mu" id="nvq" style="margin:0 0 10px"></div><div class="kp"><label>Monto inicial por número (RD$)<input id="b0" type="number" min="1" value="5" oninput="cm()"></label>
 <label>Tope diario (RD$, 0 = sin tope)<input id="tc" type="number" min="0" value="0" oninput="cm()"></label></div></div>
 <div class="card sc" id="cmt"></div></div>
-<div class="acts"><label class="regck"><input type="checkbox" id="rg-lista" onchange="regSet('lista',this.checked)">Mandar a mi dashboard</label><a class="dl" href="dashboard.html">Ver mi dashboard</a><button class="dl" type="button" onclick="compartir()">Compartir por WhatsApp</button><button id="dl" class="dl pdfb" onclick="dlMenu('comun',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
+<div class="acts"><label class="regck"><input type="checkbox" id="rg-lista" onchange="regSet('lista',this.checked)">Guardar en mi panel</label><a class="dl" href="dashboard.html">Ver mi panel</a><button class="dl" type="button" onclick="compartir()">Compartir por WhatsApp</button><button id="dl" class="dl pdfb" onclick="dlMenu('comun',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
 <p class="mu" id="au"></p>
 <div class="warn"><b>Importante:</b> la progresión no aumenta la probabilidad de acertar ni garantiza recuperar lo perdido. Un acierto en 1.º vuelve al monto inicial; en 2.º o 3.º no, y puede pagar menos de lo gastado. Cada quiniela sin acierto multiplica el monto de la siguiente, y el gasto crece muy rápido. Escribe cada resultado y presiona Enter o toca fuera del cuadro. Los datos se guardan solo en este navegador, por día.</div></div>
 <div id="comb" hidden><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0431a"/><stop offset="1" stop-color="#ffc233"/></linearGradient></defs></svg>
 <h2 id="gtit">Generador de palé</h2><div class="card">
 <div class="mu" id="gh" style="margin-bottom:6px"></div>
-<b style="display:block;margin:4px 0 2px">Los números más calientes</b><div class="gc" id="gc"></div>
+<b style="display:block;margin:4px 0 2px">Números con mayor puntuación</b><div class="gc" id="gc"></div>
 <div class="mu" style="margin:12px 0 6px">Otros números de la lista</div><div class="gc" id="gc2"></div>
 <div class="kp" style="margin-top:14px"><label id="lq1">Palé 1.º+2.º<input id="q1" type="number" value="1000" oninput="gres()"></label><label id="lq2">Palé 1.º+3.º<input id="q2" type="number" value="1000" oninput="gres()"></label><label id="lq3">Palé 2.º+3.º<input id="q3" type="number" value="100" oninput="gres()"></label><label id="lt3">Tripleta: 3 aciertos<input id="t3" type="number" value="20000" oninput="gres()"></label><label id="lt2">Tripleta: 2 aciertos<input id="t2" type="number" value="100" oninput="gres()"></label></div>
 <div class="mu" style="margin-top:6px">Pagos por RD$1 según la Resolución DM-782-2018 del Ministerio de Hacienda (confirmada para Leidsa, Loteka y Real). Confirma en tu banca los de La Suerte, Nacional, Anguila y Americanas.</div></div>
 <div class="card"><div class="pj" id="gq"></div></div>
 <div id="gn"></div>
-<div class="acts"><label class="regck"><input type="checkbox" id="rg-comb" onchange="regSet(GM,this.checked)">Mandar a mi dashboard</label><a class="dl" href="dashboard.html">Ver mi dashboard</a><button class="dl pdfb" onclick="dlMenu('comb',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
+<div class="acts"><label class="regck"><input type="checkbox" id="rg-comb" onchange="regSet(GM,this.checked)">Guardar en mi panel</label><a class="dl" href="dashboard.html">Ver mi panel</a><button class="dl pdfb" onclick="dlMenu('comb',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
 <div class="warn"><b>Importante:</b> el palé y la tripleta pagan más, pero aciertan mucho menos y devuelven menos dinero que la quiniela. Combinar números no sube la probabilidad. Los números salen de la lista de únicos mejor puntuados, del más caliente al menos caliente (puntaje del método, no probabilidad). Con 25 números hay 300 palés y 2,300 tripletas por quiniela. Marca solo las quinielas donde jugaste de verdad; las demás no suman al costo ni a la ganancia.</div></div>
-<div id="aci" hidden><h2 id="atit">Aciertos recientes: últimos 7 días</h2><div class="card sc" id="ad" style="max-height:480px;overflow:auto"></div>
+<div id="aci" hidden><p class="nota-historica">Una simulación histórica puede cambiar al corregir los datos. Tus registros personales están en <a href="dashboard.html#historial">Mi panel</a>.</p><h2 id="atit">Aciertos recientes: últimos 7 días</h2><div class="card sc" id="ad" style="max-height:480px;overflow:auto"></div>
 <h2>Total acumulado</h2><div class="card" id="at"></div>
 <div class="warn"><b>Importante:</b> “Registrado” son números guardados antes del sorteo. “Retrospectivo” es lo que el método habría dado con datos anteriores a cada día. Los aciertos se comparan con lo esperado por azar: el método no los supera de forma comprobable, y acertar no demuestra que acierte mañana.</div></div>
 <div id="sem" hidden><h2>Top 10 de la semana</h2><div class="card frm"><label>Monto por número en cada quiniela (RD$)<input id="sm" type="number" min="1" value="5" oninput="vSem()"></label>
 <label>De dónde salen los 10 números<select id="sb" onchange="swBase(this.value)"><option value="m">Método de QHLN (frecuencia + atraso)</option><option value="sp">Más salidos en 1.ª · semana pasada</option><option value="s2">Más salidos en 1.ª · últimas 2 semanas</option><option value="mp">Más salidos en 1.ª · mes pasado</option><option value="t3">Más salidos en 1.ª · últimos 3 meses</option><option value="am">Más salidos en 1.ª · mismo mes del año pasado</option><option value="as">Más salidos en 1.ª · misma semana del año pasado</option><option value="td">Más salidos en 1.ª · todo el historial</option></select></label>
 <label>Quinielas del tablero<select id="sf" onchange="swSet()"><option value="ang">Solo Anguilas</option><option value="sin">Sin Anguilas</option><option value="todas">Todas</option></select></label></div>
 <div class="card" id="sn"></div>
-<div class="acts"><label class="regck"><input type="checkbox" id="rg-sem" onchange="regSet('sem',this.checked)">Mandar a mi dashboard</label><a class="dl" href="dashboard.html">Ver mi dashboard</a><button class="dl pdfb" onclick="dlMenu('sem',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
+<div class="acts"><label class="regck"><input type="checkbox" id="rg-sem" onchange="regSet('sem',this.checked)">Guardar en mi panel</label><a class="dl" href="dashboard.html">Ver mi panel</a><button class="dl pdfb" onclick="dlMenu('sem',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
 <p class="mu" id="sregn" style="margin-top:-4px"></p>
 <div class="card" id="sw7"></div><div class="card" id="swg"></div><div class="card" id="sd"></div>
 <div class="warn"><b>Importante:</b> son los 10 números con mejor puntaje del método (frecuencia + atraso) en todas las quinielas, del más caliente al menos caliente; se renuevan cada lunes. Tú eliges cuáles jugar tocándolos. Ninguno tiene más probabilidad que otro y jugar cada día cuesta dinero.</div>
 <details class="card"><summary>Prueba honesta de cada opción (10 números, % de salir en 1.ª)</summary><p class="mu">Probado semana a semana con datos que cada opción no había visto: 10.400 resultados en 1.ª desde el 01/12/2025. Con 10 números el azar da 10 %.</p><table><tr><th>Opción</th><th>% en 1.ª</th><th>Azar</th><th>¿Supera al azar?</th></tr><tr><td>Semana pasada</td><td>9,96 %</td><td>10 %</td><td>No</td></tr><tr><td>Últimas 2 semanas</td><td>10,38 %</td><td>10 %</td><td>No</td></tr><tr><td>Mes pasado</td><td>10,02 %</td><td>10 %</td><td>No</td></tr><tr><td>Últimos 3 meses</td><td>9,94 %</td><td>10 %</td><td>No</td></tr><tr><td>Mismo mes del año pasado</td><td>9,49 %</td><td>10 %</td><td>No</td></tr><tr><td>Misma semana del año pasado</td><td>9,55 %</td><td>10 %</td><td>No</td></tr><tr><td>Todo el historial</td><td>10,28 %</td><td>10 %</td><td>No</td></tr><tr><td>Números al azar</td><td>10,27 %</td><td>10 %</td><td>(referencia)</td></tr></table><p class="mu">Ninguna opción supera al azar de forma comprobable: son formas distintas de elegir, no de acertar más.</p></details></div>
 <div id="bus" hidden><h2>Buscar un número</h2><div class="card"><label class="bq">Escribe un número del 00 al 99<input id="bq" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="43" oninput="vBus()"></label></div>
 <div class="card sc tb" id="br"></div>
-<div class="acts"><a class="dl" href="dashboard.html">Ver mi dashboard</a><button class="dl pdfb" onclick="dlMenu('bus',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
+<div class="acts"><a class="dl" href="dashboard.html">Ver mi panel</a><button class="dl pdfb" onclick="dlMenu('bus',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
 <div class="warn"><b>Importante:</b> esto describe lo que ya pasó. Que un número haya salido mucho o lleve tiempo sin salir no cambia su probabilidad: cada número tiene 1 % por posición en cada sorteo.</div></div>
-<div id="uno"><h2>Los más vistos y más atrasados del historial</h2>
+<div id="uno"><h2>Números destacados del historial</h2>
 <div class="card"><div class="top" id="top"></div><div class="mu" id="tr" style="margin:10px 0"></div><div class="mu">Son los números mejor puntuados por el método. <b>No</b> tienen más probabilidad de salir que cualquier otro.</div>
-<div id="mj" class="mj"></div><div class="acts"><label class="regck"><input type="checkbox" id="rg-uno" onchange="regSet('regU:'+sel.value,this.checked)">Mandar a mi dashboard</label><a class="dl" href="dashboard.html">Ver mi dashboard</a></div></div>
+<div id="mj" class="mj"></div><div class="acts"><label class="regck"><input type="checkbox" id="rg-uno" onchange="regSet('regU:'+sel.value,this.checked)">Guardar en mi panel</label><a class="dl" href="dashboard.html">Ver mi panel</a></div></div>
 <h2>Frecuencia por número</h2><div class="card fq"><div><div class="grid" id="gr"></div><div class="mu" style="margin-top:8px">Color más intenso = salió más veces. Número 00 arriba a la izquierda.</div></div><div class="kp" id="kp"></div></div></div>
 <h2>¿Sirve el método? La prueba con el pasado</h2><div class="card" id="bt"></div>
 <details class="card"><summary>Ver los detalles técnicos</summary><div class="sc" id="ds" style="margin-top:10px"></div></details>
@@ -357,21 +300,14 @@ html,body{overflow-x:clip}.sf{position:relative;z-index:1;width:100vw;margin-lef
 <li><b>Modelos complejos</b> (redes neuronales, "IA predictiva"): sobre datos aleatorios solo encuentran patrones falsos que fallan igual en la práctica.</li>
 <li><b>La falacia del jugador:</b> un número que "lleva mucho sin salir" no está "atrasado"; cada sorteo empieza de cero.</li>
 <li><b>Sistemas de apuesta progresiva:</b> aumentan lo que pierdes, no la probabilidad de ganar.</li></ul></div>
-<p class="mu">Datos: EnLotería, Lotería de la 1 y Datos Abiertos RD (Lotería Nacional), verificados parcialmente contra Revista Mercado y El Caribe. No certificados por actas notariales. Los sorteos con menos de 120 resultados se muestran marcados como «historial corto».</p></main><footer class="sf" id="aviso" aria-label="Pie de página"><div class="tk" role="region" aria-label="Quinielas que cubre QHLN"><div class="trk"><ul><li>Anguila 8 AM</li><li>Anguila 9 AM</li><li>Anguila 10 AM Mañanero</li><li>Anguila 11 AM</li><li>La Primera Día</li><li>Anguila 12 PM</li><li>La Suerte Día</li><li>Real Día</li><li>Anguila 1 PM</li><li>Loteka Día</li><li>Anguila 2 PM</li><li>Nacional Gana Más</li><li>Americanas Florida Tarde</li><li>Anguila 3 PM</li><li>Americanas New York Tarde</li><li>Anguila 4 PM</li><li>Anguila 5 PM</li><li>La Suerte Tarde</li><li>Anguila 6 PM</li><li>La Primera Noche</li><li>Anguila 7 PM</li><li>Loteka Noche</li><li>Anguila 8 PM</li><li>Nacional Noche</li><li>Leidsa Quiniela</li><li>Anguila 9 PM</li><li>Anguila 10 PM</li><li>Americanas Florida Noche</li><li>Americanas New York Noche</li></ul><ul aria-hidden="true"><li>Anguila 8 AM</li><li>Anguila 9 AM</li><li>Anguila 10 AM Mañanero</li><li>Anguila 11 AM</li><li>La Primera Día</li><li>Anguila 12 PM</li><li>La Suerte Día</li><li>Real Día</li><li>Anguila 1 PM</li><li>Loteka Día</li><li>Anguila 2 PM</li><li>Nacional Gana Más</li><li>Americanas Florida Tarde</li><li>Anguila 3 PM</li><li>Americanas New York Tarde</li><li>Anguila 4 PM</li><li>Anguila 5 PM</li><li>La Suerte Tarde</li><li>Anguila 6 PM</li><li>La Primera Noche</li><li>Anguila 7 PM</li><li>Loteka Noche</li><li>Anguila 8 PM</li><li>Nacional Noche</li><li>Leidsa Quiniela</li><li>Anguila 9 PM</li><li>Anguila 10 PM</li><li>Americanas Florida Noche</li><li>Americanas New York Noche</li></ul></div></div><div class="in">
-<h2 class="hd2"><span>Los números no mienten,</span> pero tampoco adivinan.</h2>
-<div class="row1">
-<div class="mq"><div class="frame"><qhln-machine id="machine"></qhln-machine></div><button type="button" class="sfp" id="sfp" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación">ON</button></div>
-<nav aria-labelledby="sf1"><h3 id="sf1">Ayuda</h3><ul><li><a href="index.html#t-how">Cómo funciona</a></li><li><a href="index.html#t-faq">Preguntas frecuentes</a></li><li><a href="index.html#t-num">De dónde salen los datos</a></li><li><a href="#aviso">Aviso legal</a></li><li><a href="terminos.html">Términos de uso</a></li><li><a href="privacidad.html">Privacidad</a></li></ul></nav>
-<nav aria-labelledby="sf3"><h3 id="sf3">Herramientas</h3><ul><li><a href="app.html#lista">Lista de números comunes</a></li><li><a href="app.html#plan">Plan del día</a></li><li><a href="app.html#pale">Generador de palé</a></li><li><a href="app.html#tripleta">Generador de tripleta</a></li><li><a href="app.html#aciertos">Aciertos recientes</a></li><li><a href="app.html#semana">Top 10 de la semana</a></li><li><a href="app.html#buscar">Buscar un número</a></li><li><a href="app.html#pdf">Descargar PDF</a></li><li><a href="dashboard.html">Mi dashboard</a></li></ul></nav>
-<nav aria-labelledby="sf2"><h3 id="sf2">Quinielas</h3><ul class="two"><li><a href="app.html#quiniela=Anguila%208%20AM">Anguila 8 AM</a></li><li><a href="app.html#quiniela=Anguila%209%20AM">Anguila 9 AM</a></li><li><a href="app.html#quiniela=Anguila%2010%20AM%20Ma%C3%B1anero">Anguila 10 AM Mañanero</a></li><li><a href="app.html#quiniela=Anguila%2011%20AM">Anguila 11 AM</a></li><li><a href="app.html#quiniela=La%20Primera%20D%C3%ADa">La Primera Día</a></li><li><a href="app.html#quiniela=Anguila%2012%20PM">Anguila 12 PM</a></li><li><a href="app.html#quiniela=La%20Suerte%20D%C3%ADa">La Suerte Día</a></li><li><a href="app.html#quiniela=Real%20D%C3%ADa">Real Día</a></li><li><a href="app.html#quiniela=Anguila%201%20PM">Anguila 1 PM</a></li><li><a href="app.html#quiniela=Loteka%20D%C3%ADa">Loteka Día</a></li><li><a href="app.html#quiniela=Anguila%202%20PM">Anguila 2 PM</a></li><li><a href="app.html#quiniela=Nacional%20Gana%20M%C3%A1s">Nacional Gana Más</a></li><li><a href="app.html#quiniela=Americanas%20Florida%20Tarde">Americanas Florida Tarde</a></li><li><a href="app.html#quiniela=Anguila%203%20PM">Anguila 3 PM</a></li><li><a href="app.html#quiniela=Americanas%20New%20York%20Tarde">Americanas New York Tarde</a></li><li><a href="app.html#quiniela=Anguila%204%20PM">Anguila 4 PM</a></li><li><a href="app.html#quiniela=Anguila%205%20PM">Anguila 5 PM</a></li><li><a href="app.html#quiniela=La%20Suerte%20Tarde">La Suerte Tarde</a></li><li><a href="app.html#quiniela=Anguila%206%20PM">Anguila 6 PM</a></li><li><a href="app.html#quiniela=La%20Primera%20Noche">La Primera Noche</a></li><li><a href="app.html#quiniela=Anguila%207%20PM">Anguila 7 PM</a></li><li><a href="app.html#quiniela=Loteka%20Noche">Loteka Noche</a></li><li><a href="app.html#quiniela=Anguila%208%20PM">Anguila 8 PM</a></li><li><a href="app.html#quiniela=Nacional%20Noche">Nacional Noche</a></li><li><a href="app.html#quiniela=Leidsa%20Quiniela">Leidsa Quiniela</a></li><li><a href="app.html#quiniela=Anguila%209%20PM">Anguila 9 PM</a></li><li><a href="app.html#quiniela=Anguila%2010%20PM">Anguila 10 PM</a></li><li><a href="app.html#quiniela=Americanas%20Florida%20Noche">Americanas Florida Noche</a></li><li><a href="app.html#quiniela=Americanas%20New%20York%20Noche">Americanas New York Noche</a></li></ul></nav>
-</div>
-<hr class="sep">
-<div class="calma"><span class="age" aria-label="Solo para mayores de 18 años">+18</span><h3>Juega con calma</h3><p>Juega solo con dinero que puedas perder. Si el juego te afecta, busca ayuda profesional.</p></div>
-<div class="legal"><b>Aviso:</b> QHLN es un portal informativo y de entretenimiento para mayores de 18 años. No predice resultados, no garantiza premios y no vende jugadas. Cada sorteo es aleatorio e independiente. Las cifras de pagos siguen la Resolución DM-782-2018 y conviene confirmarlas con tu banca.</div>
-<div class="bottom">© 2026 <b>QHLN</b> · Que Hablen los Números<br>Los números no mienten, pero tampoco adivinan.</div>
-</div></footer>
+<p class="mu">Datos: EnLotería, Lotería de la 1 y Datos Abiertos RD (Lotería Nacional), verificados parcialmente contra Revista Mercado y El Caribe. No certificados por actas notariales. Los sorteos con menos de 120 resultados se muestran marcados como «historial corto».</p></main><footer class="pie-q" id="aviso" aria-label="Pie de página"><a href="index.html">QHLN · Resultados</a></footer>
 <div id="lm2" class="mdl" hidden role="alertdialog" aria-modal="true" aria-labelledby="lmh"><div class="mb"><h3 id="lmh">⚠ Gasto alto</h3><p id="lmt"></p><p class="mu">Juega solo lo que puedas permitirte perder. Si sientes que el juego deja de ser diversión, busca ayuda.</p><button id="lmb" onclick="$('lm2').hidden=true;fondo()">Entendido</button></div></div>
 <script src="horas.js"></script>
+<script src="corte-local.js"></script>
+<script src="informes.js"></script>
+<script src="pie.js"></script>
+<script src="cuadre.js"></script>
+<script src="resumen.js"></script>
 <script src="vivo.js"></script>
 <script src="avisos.js"></script>
 <script>
@@ -382,13 +318,13 @@ if(!D){$("ov").remove();document.body.insertAdjacentHTML("afterbegin","<p style=
 const E18="qhln:edad",HORA=36e5;let E18T=0;
 const e18ok=()=>{let t=E18T;try{t=Math.max(t,+localStorage.getItem(E18)||0)}catch(e){}return Date.now()-t<HORA};
 // Mientras un aviso está abierto, el resto de la página queda inactivo (inert): el teclado no puede irse detrás
-const fondo=()=>{const o=$("ov"),on=(o&&!o.hidden)||!$("lm2").hidden||!!$("pz");document.querySelectorAll("body>.gn,body>main,body>footer").forEach(e=>e.inert=on)};
+const fondo=()=>{const o=$("ov"),on=(o&&!o.hidden)||!$("lm2").hidden||!!$("pz");document.querySelectorAll("body>.qhead,body>main,body>footer").forEach(e=>e.inert=on)};
 const e18hide=()=>{$("ov").hidden=true;document.documentElement.classList.add("e18");fondo()};
 const e18show=()=>{document.documentElement.classList.remove("e18");$("ov").hidden=false;$("ck").checked=false;$("ok").disabled=true;fondo();try{$("ck").focus({preventScroll:true})}catch(e){}};
 $("ck").onchange=e=>$("ok").disabled=!e.target.checked;$("ok").onclick=()=>{E18T=Date.now();try{localStorage.setItem(E18,E18T)}catch(e){}e18hide()};
 // Descanso pedido desde el dashboard: hasta que termine, la herramienta no muestra números ni listas
 let PZ=0;try{PZ=+(JSON.parse(localStorage.getItem("qhln:v1")||"{}").pausa)||0}catch(e){}
-if(PZ>Date.now()){const f=new Date(PZ);document.body.insertAdjacentHTML("afterbegin",`<div class="ov" id="pz" role="dialog" aria-modal="true" aria-labelledby="pzh"><div class="card"><h2 id="pzh" style="margin-top:0">Estás tomando un descanso</h2><p>Pediste pausar las herramientas hasta las <b>${f.toLocaleTimeString("es-DO",{hour:"numeric",minute:"2-digit"})}</b> del <b>${f.toLocaleDateString("es-DO",{weekday:"long",day:"numeric",month:"long"})}</b>. Hasta entonces, aquí no se muestran números ni listas.</p><p class="mu">Si el juego te está afectando, habla con alguien de confianza o busca ayuda profesional.</p><p><a class="dl" href="dashboard.html" style="text-decoration:none">Ver mi dashboard</a></p></div></div>`);$("ov").hidden=true}
+if(PZ>Date.now()){const f=new Date(PZ);document.body.insertAdjacentHTML("afterbegin",`<div class="ov" id="pz" role="dialog" aria-modal="true" aria-labelledby="pzh"><div class="card"><h2 id="pzh" style="margin-top:0">Estás tomando un descanso</h2><p>Pediste pausar las herramientas hasta las <b>${f.toLocaleTimeString("es-DO",{hour:"numeric",minute:"2-digit"})}</b> del <b>${f.toLocaleDateString("es-DO",{weekday:"long",day:"numeric",month:"long"})}</b>. Hasta entonces, aquí no se muestran números ni listas.</p><p class="mu">Si el juego te está afectando, habla con alguien de confianza o busca ayuda profesional.</p><p><a class="dl" href="dashboard.html" style="text-decoration:none">Ver mi panel</a></p></div></div>`);$("ov").hidden=true}
 if(e18ok()||$("pz"))e18hide();else fondo();setInterval(()=>{if(!$("pz")&&$("ov").hidden&&!e18ok())e18show()},60000);
 $("tot").textContent=D.total.toLocaleString("es-DO");const FD=x=>x?x.slice(8,10)+"/"+x.slice(5,7)+"/"+x.slice(0,4):"";$("rng").innerHTML="Historial: <b>"+FD(D.desde||D.actualizado)+"</b> a <b>"+FD(D.actualizado)+"</b>";
 const sel=$("sel"),sel2=$("sel2"),dy=$("dy"),tbq=$("tbq"),tbt=$("tbt");let MODE="q",DAY=0;
@@ -414,11 +350,11 @@ const NV2=D.nv||{},NQ=ORD.filter(k=>D.s[k]).length,NUEVAS=ORD.filter(k=>!D.s[k])
 ORD.filter(k=>D.s[k]||NV2[k]).forEach(k=>sel.add(new Option(D.s[k]&&!D.s[k].corto?k:k+" · historial corto",k)));
 const corto=k=>{const s=D.s[k];return s&&s.corto?`Ojo: ${k} empezó el ${FD(s.desde)} y lleva solo ${s.n} sorteos (historial corto). Con tan pocos datos, sus «más vistos» son casi puro azar.`:""};
 const nvMsg=k=>{const s=NV2[k];return `<p class="mu" style="margin:0">${k} empezó el ${FD(s.desde)} y lleva <b>${s.n} sorteos</b>. El método necesita al menos 120 para sugerir números: le faltan ${s.falta}, unos ${s.falta} días. Mientras tanto puedes ver su mapa de frecuencia y sus resultados.</p>`};
-const R=n=>"RD$"+Math.round(n).toLocaleString("es-DO");
-function initPg(){$("pg").innerHTML=ORD.filter(k=>D.s[k]).map(k=>`<div class="kp" style="margin:6px 0"><b style="align-self:center">${k}</b>${[0,1,2].map(j=>`<label>${j+1}.º<input type="number" value="${PG[k][j]}" oninput="PG['${k}'][${j}]=+this.value||0;plan()"></label>`).join("")}</div>`).join("")}
-function plan(){const mo=+$("mo").value||0,cn=Math.min(5,Math.max(1,Math.round(+$("cn").value)||1)),tp=+$("tp").value||0;
+const R=n=>(n<0?"−":"")+"RD$"+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2});
+function initPg(){$("pg").innerHTML=ORD.filter(k=>D.s[k]).map(k=>`<div class="kp" style="margin:6px 0"><b style="align-self:center">${k}</b>${[0,1,2].map(j=>`<label>${j+1}.º<input type="number" min="0" value="${PG[k][j]}" oninput="PG['${k}'][${j}]=Math.max(0,+this.value||0);plan()"></label>`).join("")}</div>`).join("")}
+function plan(){const mo=Math.max(0,+$("mo").value||0),cn=Math.min(5,Math.max(1,Math.round(+$("cn").value)||1)),tp=+$("tp").value||0;
 let ac=0,inc=0,per=0,pr=0,gr=0,nr=0,rows="";const LQ={},d=DATE(),TP=TOPS(d).T;
-QHLNHoras.orden(ORD,d).forEach(k=>{if(!D.s[k]){if(NV2[k])rows+=`<tr style="opacity:.55"><td></td><td>${k}</td><td colspan="4">Todavía sin números: lleva ${NV2[k].n} de los 120 sorteos que pide el método.</td></tr>`;return}const c=mo*cn,g=PG[k],on=ON[k],fu=on&&tp>0&&ac+c>tp,act=on&&!fu,nums=TP[k].slice(0,cn),r=resOf(d,k),J=jug(r,nums,mo,g);
+QHLNHoras.orden(ORD,d).forEach(k=>{if(!D.s[k]){if(NV2[k])rows+=`<tr style="opacity:.55"><td></td><td>${k}</td><td colspan="4">Todavía sin números: lleva ${NV2[k].n} de los 120 sorteos que pide el método.</td></tr>`;return}const c=mo*cn,g=PG[k],on=ON[k],fu=on&&tp>0&&ac+c>tp,act=on&&!fu,nums=TP[k].slice(0,cn),r=resultadoParaPago(d,k),J=jug(r,nums,mo,g);
 if(act){ac+=c;inc++;per+=c*(1-(g[0]+g[1]+g[2])/100);if(J.e!=="pend"){pr+=J.p;gr+=c;nr++}if(mo)LQ[k]=J}
 // Los números que ya salieron se marcan con fondo y con la posición en que salieron
 const nh=nums.map(n=>{const ps=[0,1,2].filter(j=>r[j]===n).map(j=>(j+1)+".º").join(" y ");return ps?`<span class="pn hit">${n}<small>${ps}</small></span>`:n}).join(" · ");
@@ -426,7 +362,7 @@ rows+=`<tr style="${act?"":"opacity:.45"}"><td><input type="checkbox" ${on?"chec
 const ret=ac?1-per/ac:0;
 $("pl").innerHTML=`<table><tr><th></th><th>Quiniela (orden aproximado)</th><th>Números</th><th>Premio por número 1.º / 2.º / 3.º</th><th>Costo</th><th>Acumulado</th></tr>${rows}</table>
 <div class="kp" style="margin-top:12px"><div><b>${R(ac)}</b>gasto del día (${inc} quinielas)</div><div><b>${R(pr)}</b>premios de quinielas con resultado (${nr} de ${inc})</div><div><b>${R(pr-gr)}</b>balance neto (solo quinielas con resultado)</div><div><b>${R(per)}</b>pérdida promedio por día (retorno ${ret.toFixed(2)} por RD$1)</div></div><div class="mu" style="margin-top:6px">El retorno es el promedio teórico de premios por cada RD$1 jugado a largo plazo, con los pagos de la tabla de arriba (60/8/4 si no los cambiaste; Resolución DM-782-2018). No es una devolución garantizada: en un día o un mes puedes perder todo, y no incluye retenciones. Todos los números tienen la misma probabilidad de salir.</div>
-<p class="mu">Premios brutos: pueden aplicarse retenciones de impuestos al cobrar. Los números son los mejor puntuados por el método descriptivo; ninguno tiene más probabilidad que otro. En promedio se pierde dinero cada día.</p>`;if(regDef("plan"))ledQ(DATE(),"plan",isReg("plan")?LQ:null);regUI()}
+<p class="mu">Premios brutos: pueden aplicarse retenciones de impuestos al cobrar. Los números son los mejor puntuados por el método descriptivo; ninguno tiene más probabilidad que otro. En promedio se pierde dinero cada día.</p>`;if(registrando==="plan")ledQ(DATE(),"plan",isReg("plan")?LQ:null);regUI()}
 initPg();
 const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))||1},mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const SC={},AP={},BS={};
@@ -483,6 +419,7 @@ const DATE=()=>dayDate(DAY),RD=()=>RS[DATE()]||(RS[DATE()]={}),MD=()=>MN[DATE()]
 // Día por día de los últimos 400 días (D.hist del robot): por día y quiniela (en el orden de q), r = 1ra+2da+3ra en 6 cifras
 // y t = los 5 números que el método sugería ese día en 10 cifras; con guiones si no hay. Los recientes siguen en D.aci.
 const HIS=D.hist&&D.hist.q&&D.hist.r&&D.hist.d0?D.hist:null,HQ={},HN=HIS?Math.floor(HIS.r.length/6/HIS.q.length):0,HD=new Set(),REC=(D.aci||{}).rec||{};
+if(location.protocol==="file:"){for(const [fecha,r] of Object.entries(window.QHLNCorte||{}))REC[fecha]={...r,...REC[fecha]}}
 const dU=d=>Date.UTC(+d.slice(0,4),d.slice(5,7)-1,+d.slice(8,10)),dDif=(a,b)=>Math.round((dU(a)-dU(b))/864e5),dAdd=(d,n)=>new Date(dU(d)+n*864e5).toISOString().slice(0,10),dow=d=>new Date(dU(d)).getUTCDay();
 const mAdd=(d,n)=>{const t=new Date(Date.UTC(+d.slice(0,4),d.slice(5,7)-1+n,1)),u=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate();return t.toISOString().slice(0,8)+pad(Math.min(+d.slice(8),u))};
 if(HIS){HIS.q.forEach((k,i)=>HQ[k]=i);for(let i=0;i<HN;i++)if(/\d/.test(HIS.r.substr(i*HIS.q.length*6,HIS.q.length*6)))HD.add(dAdd(HIS.d0,i))}
@@ -507,23 +444,107 @@ const PRE=(d,k)=>!!(AUTOF&&AUTOF.fecha===d&&(AUTOF.pre||[]).includes(k)&&!(REC[d
 function RES(d,k){const r=REC[d];if(AUTOF&&AUTOF.fecha===d&&AUTOF.r&&AUTOF.r[k]&&!((AUTOF.pre||[]).includes(k)&&r&&r[k]))return AUTOF.r[k];return r&&r[k]||hDe(d,k,HIS&&HIS.r,6)||hDe2(d,k)}
 function SG(d,k){const x=((D.aci||{}).sug||{})[d];return x&&x[k]||hDe(d,k,HIS&&HIS.t,10)}
 function SUGN(d,k){const x=SG(d,k);if(x)return[x,true];return[D.s[k]?D.s[k].top:[],DAY==0]}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({SEL,RS,MN,ON,GS,PY,SS,SSW,SELD,SELL,GSD,NV,SWJ,SWM,SWF,a3:1,v29:1,l:$("ls").value,q:QV(),n:$("ln").value,b:$("b0").value,t:$("tc").value}))}catch(e){}espejo()}
+function save(){if(!vigente())return;guardarImportes();try{localStorage.setItem(KEY,JSON.stringify({SEL,RS,MN,ON,GS,PY,SS,SSW,SELD,SELL,GSD,NV,SWJ,SWM,SWF,a3:1,v29:1,l:$("ls").value,q:QV(),n:$("ln").value,b:$("b0").value,t:$("tc").value}))}catch(e){}espejo()}
 // Después de guardar, avisos.js copia la lista elegida y las jugadas de hoy y ayer para los avisos del teléfono
 function espejo(){if(window.QHLNAvisos)QHLNAvisos.espejo()}
-const QK="qhln:v1";
-function QL(fn){try{const o=JSON.parse(localStorage.getItem(QK)||"null")||{};o.inicial=+o.inicial||0;o.led=o.led||{};o.uso=o.uso||{};fn(o);const ds=Object.keys(o.led).sort();while(ds.length>730)delete o.led[ds.shift()];localStorage.setItem(QK,JSON.stringify(o))}catch(e){}espejo()}
+const QK="qhln:v1",REV="qhln:registro-rev";
+function revision(){try{return localStorage.getItem(REV)}catch(e){return null}}
+const revisionInicio=revision();
+function vigente(){return revisionInicio===revision()}
+window.addEventListener("storage",e=>{
+ if(e.key===REV&&!vigente())location.reload();
+ if(e.key===QK){try{if(+(JSON.parse(e.newValue||"{}").pausa||0)>Date.now()&&PZ<=Date.now())location.reload()}catch(_){}}
+});
+// Solo una acción explícita registra o sustituye jugadas. Consultar otro día no escribe en el panel.
+let registrando=null;
+const importes=["mo","cn","tp","b0","tc","sm","q1","q2","q3","t2","t3"];
+function guardarImportes(){
+ const valores={};
+ importes.forEach(i=>{const e=$(i);if(e&&e.value!==""&&Number.isFinite(+e.value))valores[i]=e.value});
+ const pagos={};
+ ORD.forEach(k=>{if(PG[k].join()!=="60,8,4")pagos[k]=PG[k].slice()});
+ MD().importes={valores,pagos,omitidas:ORD.filter(k=>!ON[k])};
+}
+function cargarImportes(){
+ const a=MD().importes||{};
+ importes.forEach(i=>{
+  const e=$(i),v=(a.valores||{})[i];
+  if(!e)return;
+  if(v!==undefined&&Number.isFinite(+v))e.value=v;
+  else if(i!=="b0"&&i!=="tc")e.value=e.defaultValue;
+ });
+ ORD.forEach(k=>{
+  const p=(a.pagos||{})[k];
+  PG[k]=Array.isArray(p)&&p.length===3&&p.every(n=>Number.isFinite(n)&&n>=0)?p.slice():[60,8,4];
+  if(Array.isArray(a.omitidas))ON[k]=!a.omitidas.includes(k);
+ });
+ initPg();
+}
+function vincularRegistro(){
+ ["rg-plan","rg-lista","rg-comb","rg-sem","rg-uno"].forEach(id=>{
+  const el=$(id);if(!el)return;
+  const b=document.createElement("button");b.type="button";b.className="dl";b.textContent="Actualizar registro";b.hidden=true;
+  b.onclick=()=>{if(el.checked)el.dispatchEvent(new Event("change",{bubbles:true}))};
+  (el.closest("label")||el).after(b);el.actualizar=b;
+ });
+ document.addEventListener("input",e=>{
+  if(e.target&&e.target.matches("#plan input[type=number],#sem #sm,#comb input[type=number],#b0,#tc"))save();
+ });
+ document.addEventListener("change",e=>{
+  if(e.target&&e.target.matches("#pl input[type=checkbox]"))save();
+ });
+}
+function estadoRegistro(id,v){const el=$(id);if(!el)return;el.checked=v;if(el.actualizar)el.actualizar.hidden=!v}
+function resultadoParaPago(d,k){
+ const r=resOf(d,k);
+ return PRE(d,k)&&!manualCompleto(d,k)?["","",""]:r;
+}
+function manualCompleto(d,k){const r=(RS[d]||{})[k];return !!r&&r.length===3&&r.every(n=>/^\d{2}$/.test(n))}
+function QL(fn){if(!vigente())return;try{const o=JSON.parse(localStorage.getItem(QK)||"null")||{};o.inicial=+o.inicial||0;o.led=o.led||{};o.uso=o.uso||{};fn(o);const ds=Object.keys(o.led).sort();while(ds.length>730)delete o.led[ds.shift()];localStorage.setItem(QK,JSON.stringify(o))}catch(e){}espejo()}
 function ledSet(d,m,v){QL(o=>{const x=o.led[d]||(o.led[d]={});if(v&&(m!=="q"||Object.keys(v).length))x[m]=v;else delete x[m];if(!x.q&&!x.p&&!x.t)delete o.led[d]})}
 const USOK={__comun__:"lista",__todas__:"plan",__pale__:"pale",__trip__:"tripleta",__aci__:"aciertos",__sem__:"semana",__bus__:"buscar"};
 function usoV(){const v=MODE==="t"?sel2.value:"";const k=USOK[v]||"quiniela";QL(o=>{o.uso[k]=(o.uso[k]||0)+1})}
-// "Mandar a mi dashboard" por herramienta y por día. Cada herramienta escribe solo sus quinielas (campo s)
+// "Guardar en mi panel" por herramienta y por día. Cada herramienta escribe solo sus quinielas (campo s)
 // y nunca borra lo que registró otra. Las entradas antiguas sin s son de la Lista de números comunes.
 const RGK={lista:"reg",p:"regP",t:"regT",plan:"regPl",sem:"regS"};
 function isReg(s){const v=MD()[RGK[s]||s];return v===undefined&&(s==="p"||s==="t")?!!MD().reg:!!v}
-// Si de un día no queda marca (nunca se tocó, o se limpió hace tiempo), mirarlo no borra lo que el dashboard tiene registrado de ese día
-function regDef(s){const m=MD();return m[RGK[s]||s]!==undefined||((s==="p"||s==="t")&&m.reg!==undefined)}
-function ledQ(d,src,map,keys){QL(o=>{const x=o.led[d]||(o.led[d]={}),q=x.q||{};Object.keys(q).forEach(k=>{const nm=q[k].q||k.split("|")[0];if((q[k].s||"lista")===src&&(!keys||keys.includes(nm)))delete q[k]});if(map)Object.keys(map).forEach(k=>{q[src==="lista"?k:k+"|"+src]=Object.assign({},map[k],PRE(d,k)&&!((RS[d]||{})[k]||[]).some(Boolean)?{e:"pend",p:0,h:[0,0,0],r:null}:{},{s:src,q:k})});if(Object.keys(q).length)x.q=q;else delete x.q;if(!x.q&&!x.p&&!x.t)delete o.led[d]})}
-function regUI(){const c=(i,v)=>{const e=$(i);if(e)e.checked=v};c("rg-lista",isReg("lista"));c("rg-comb",isReg(GM));c("rg-plan",isReg("plan"));c("rg-sem",isReg("sem"))}
-function regSet(s,on){MD()[RGK[s]||s]=on?1:0;save();if(s==="lista")cm();else if(s==="p"||s==="t")gres();else if(s==="plan")plan();else if(s==="sem")vSem();else draw();regUI()}
+// Mostrar una fecha no modifica los registros confirmados.
+
+function ledQ(d,src,map,keys,filas){
+ QL(o=>{
+   const x=o.led[d]||(o.led[d]={}),q=x.q||{};
+   for(const k of Object.keys(q)){
+     const nm=q[k].q||k.split("|")[0];
+     if((q[k].s||"lista")===src&&(!keys||keys.includes(nm)))delete q[k]
+   }
+   if(map)for(const k of Object.keys(map)){
+     const pendiente=PRE(d,k)&&!manualCompleto(d,k)?{e:"pend",p:0,h:[0,0,0],r:null}:{};
+     q[src==="lista"?k:k+"|"+src]={...map[k],...pendiente,s:src,q:k,pg:(PG[k]||[60,8,4]).slice()}
+   }
+   if(src==="lista"){
+     if(!map)delete x.sinMonto;
+     else if(filas){
+       const faltan=new Set(x.sinMonto||[]);
+       for(const f of filas){
+         if(f.jugada&&!f.monto&&!f.propuesto&&!q[f.nombre])faltan.add(f.nombre);
+         else faltan.delete(f.nombre)
+       }
+       if(faltan.size)x.sinMonto=[...faltan];else delete x.sinMonto
+     }
+   }
+   if(Object.keys(q).length)x.q=q;else delete x.q;
+   if(!x.q&&!x.p&&!x.t&&!x.sinMonto)delete o.led[d]
+ })
+}
+function regUI(){const c=estadoRegistro;c("rg-lista",isReg("lista"));c("rg-comb",isReg(GM));c("rg-plan",isReg("plan"));c("rg-sem",isReg("sem"))}
+function regSet(s,on){
+ if(!vigente()){location.reload();return}
+ registrando=s;
+ try{MD()[RGK[s]||s]=on?1:0;save();
+  if(s==="lista")cm();else if(s==="p"||s==="t")gres();else if(s==="plan")plan();else if(s==="sem")vSem();else draw();
+  regUI();
+ }finally{registrando=null}
+}
 function resOf(d,k){return [0,1,2].map(j=>((RD()[k]||[])[j])||((RES(d,k)||[])[j])||"")}
 function jug(r,nums,mo,pg){const full=r.every(x=>/^\d{2}$/.test(x)),h=full?r.map(x=>nums.includes(x)?1:0):[0,0,0];let p=0;h.forEach((v,j)=>{if(v)p+=mo*pg[j]});return {c:mo*nums.length,p:full?p:0,e:full?(p>0?"ac":"sin"):"pend",h,n:nums.slice(),r:full?r.slice():null,m:mo}}
 function load(){try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){const p=JSON.parse(localStorage.getItem(OLD)||"null");if(p){p.RS={[HOY]:p.RS||{}};p.MN={[HOY]:p.MN||{}};o=p}}if(o){SEL=o.SEL||[];RS=o.RS||{};MN=o.MN||{};GS=o.GS||[];PY=o.PY||{};SS=o.SS||null;SSW=o.SSW||"";SELD=o.SELD||(SEL.length?{[HOY]:SEL}:{});GSD=o.GSD||(GS.length?{[HOY]:GS}:{});SELL=o.SELL||{};SWJ=o.SWJ||{};SWM=+o.SWM||1;SWF=o.SWF||"sin";Object.keys(SWJ).forEach(k=>{if(k.slice(0,10)<dayDate(120))delete SWJ[k]});if(!o.a3)Object.keys(SELD).forEach(d=>{if(SELL[d]==="ay3")delete SELD[d]});
@@ -541,39 +562,56 @@ function cm(){pick();const b=+$("b0").value||0,tc=+$("tc").value||0,n=SEL.length
 const rp=Object.keys(L.ap).filter(x=>L.ap[x]>1).map(x=>x+"×"+L.ap[x]).join(", ");$("lnl").hidden=lv==="ay";const qv=QV(),qk=QKS();$("lqn").innerHTML=qv==="todas"?`Quinielas: las ${qk.length}.`:qv==="A"||qv==="B"?`<b>Grupo ${qv} (${qk.length} quinielas, ninguna comparte hora):</b> ${QHLNHoras.orden(qk,DATE()).map(k=>`${k} ${qhor(QHM(k))}`).join(" · ")}. Las otras ${ORD.length-qk.length} están en el grupo ${qv==="A"?"B":"A"}; si dos quinielas sortean a la misma hora, una va en cada grupo.`:`<b>${QN[qv]} (${qk.length} quinielas):</b> ${qk.join(" · ")}.`;
 if(lv==="ay"){const p=prevDay(DATE()),P=primeras(p);$("lm").innerHTML=P.length?`Salieron en 1ra el ${fdm(p)} (el día anterior al mostrado), con su volteado: ${P.map(([k,x])=>`<b>${x}</b>${vol(x)!==x?" y "+vol(x):""} (${k})`).join(" · ")}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayerL,"los ganadores de 1ra del día anterior y sus volteados")}else if(lv==="ay3"){const p=prevDay(DATE()),P=ayer3(p),fq={};P.forEach(([k,r])=>r.forEach(x=>fq[x]=(fq[x]||0)+1));const rp3=Object.keys(fq).filter(x=>fq[x]>1).map(x=>x+"×"+fq[x]).join(", "),fal=QKS().filter(k=>!P.some(([q])=>q===k));
 $("lm").innerHTML=P.length?`Salieron el ${fdm(p)} (el día anterior al mostrado): ${P.length} quiniela${P.length>1?"s":""} × 3 premios = ${P.length*3} números, <b>${ls.length} distintos</b>${rp3?` (se repitieron ${rp3})`:""}. ${P.map(([k,r])=>`${k}: ${r.join(" · ")}`).join(" | ")}.${fal.length?` Sin resultado de ${fal.join(", ")}.`:""} Van ordenados del mejor al peor puntaje del método${ls.length>(+$("ln").value||0)?`; se marcan los ${+$("ln").value||1} primeros (cámbialo en «Cuántos usar»)`:""}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayer3L,"los ganadores de 1ra, 2da y 3ra del día anterior")}else{$("ayc").innerHTML="";
-$("lm").innerHTML=`Lista del ${fdm(DATE())}: ${L.t.length} números distintos entre ${qv==="todas"?"las quinielas":"las "+qk.length+" quinielas elegidas"} · ${L.u.length} aparecen una sola vez · ${L.r.length} se repiten (${rp}).${L.u.length<NU?` Hay menos de ${NU} únicos: ${NU-L.u.length} se completan con ${L.rank?"los que se repiten":"los siguientes mejor puntuados"}.`:""} Son los números que el método sugería para ese día, con los datos hasta el día anterior; el puntaje no es probabilidad.${fl?` De ${fl} quiniela${fl>1?"s":""} no hay registro de ese día (${L.falta.join(", ")}): para ${fl>1?"esas":"esa"} se usan los números actuales.`:""}`}
+$("lm").innerHTML=`Lista del ${fdm(DATE())}: ${L.t.length} números distintos entre ${qv==="todas"?"las quinielas":"las "+qk.length+" quinielas elegidas"} · ${L.u.length} aparecen una sola vez · ${L.r.length} se repiten.<details><summary>Ver los números repetidos</summary>${rp}</details>${L.u.length<NU?` Hay menos de ${NU} únicos: ${NU-L.u.length} se completan con ${L.rank?"los que se repiten":"los siguientes mejor puntuados"}.`:""} Son los números que el método sugería para ese día, con los datos hasta el día anterior; el puntaje no es probabilidad.${fl?` De ${fl} quiniela${fl>1?"s":""} no hay registro de ese día (${L.falta.join(", ")}): para ${fl>1?"esas":"esa"} se usan los números actuales.`:""}`}
 $("ch").innerHTML=ls.map(x=>`<span class="ball" role="button" tabindex="0" style="width:46px;height:46px;font-size:1.1rem;cursor:pointer;opacity:${SEL.includes(x)?1:.3}" onclick="tg('${x}')">${x}</span>`).join("");
-let ac=0,gr=0,pr=0,rows="",m=0,nx="",pst=null,pmo=null,pfirst=false,started=false;const LQ={};const incl=QHLNHoras.orden(ORDX.filter(k=>inQ(k)&&(D.s[k]?ON[k]:NV[k])),DATE());
+const incl=QHLNHoras.orden(ORDX.filter(k=>inQ(k)&&(D.s[k]?ON[k]:NV[k])),DATE());
 // Las quinielas nuevas se pueden jugar con tu lista (vienen apagadas); solo les faltan sorteos para tener estadísticas
 $("nvq").innerHTML=NUEVASX.length?`Quinielas nuevas (Anguila y Americanas incluidas), solo resultados, apagadas por defecto: ${NUEVASX.map(k=>`<label class="nvl"><input type="checkbox" ${NV[k]?"checked":""} onchange="NV['${k}']=this.checked;save();cm()"> ${k}</label>`).join(" ")}`:"";
-incl.forEach((k,i)=>{m++;const mv=MD()[k],xm=Number.isInteger(mv)&&mv>=1&&mv<=99?mv:1,jug=MD()["j:"+k]!==0;
-let base=null;if(!jug)base=null;else if(!started)base=b;else if(pst=="pend"||pst=="exc"||!pmo)base=null;else base=pfirst?b:pmo;
-const mo=base?base*xm:null;
-const sw=`<label class="sw" title="${jug?"Jugada":"No jugada"}"><input type="checkbox" ${jug?"checked":""} onchange="pj('${k}',this.checked)" aria-label="Jugué ${k}"><span class="tr"><i></i></span><b>${jug?"Jugué":"No jugué"}</b></label>`;
-if(!jug){const r0=[0,1,2].map(j=>((RD()[k]||[])[j])||((RES(DATE(),k)||[])[j])||"");rows+=`<tr style="opacity:.5"><td>${k}</td><td>${r0.map((x,j)=>`<div class="rw"><input value="${x}" maxlength="2" inputmode="numeric" placeholder="--" onchange="rs('${k}',${j},this.value)" style="width:56px;padding:6px" aria-label="${j+1}.º de ${k}"></div>`).join("")}</td><td><b>—</b><br><small class="mu">no jugada</small><br><select onchange="mu('${k}',this.value)" style="width:84px;padding:4px;font-size:.85rem" aria-label="Multiplicador ${k}">${Array.from({length:99},(_,q)=>q+1).map(x=>`<option value="${x}"${xm===x?" selected":""}>×${x}</option>`).join("")}</select><br>${sw}</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;return}
-started=true;
-const c=mo?mo*n:0,r=[0,1,2].map(j=>((RD()[k]||[])[j])||((RES(DATE(),k)||[])[j])||""),full=r.every(x=>/^\d{2}$/.test(x)),ex=mo&&tc>0&&ac+c>tc;
-const hp=r.map((x,j)=>SEL.includes(x)?["1ra","2da","3ra"][j]:"");let est="pend",prem=0;if(mo&&full&&n){r.forEach((x,j)=>{if(SEL.includes(x))prem+=mo*PG[k][j]});est=prem>0?"ac":"sin"}
-const first=est!="pend"&&SEL.includes(r[0]);
-if(mo&&!ex){ac+=c;if(est!="pend"){gr+=c;pr+=prem}LQ[k]={c:c,p:est=="pend"?0:prem,e:est,h:est=="pend"?[0,0,0]:r.map(x=>SEL.includes(x)?1:0),n:SEL.slice(),r:r.slice(),m:mo}}
-rows+=`<tr style="${ex?"opacity:.45":""}"><td>${k}</td><td>${[0,1,2].map(j=>`<div class="rw"><input class="${hp[j]?"hit":""}" value="${r[j]}" maxlength="2" inputmode="numeric" placeholder="--" onchange="rs('${k}',${j},this.value)" style="width:56px;padding:6px" aria-label="${j+1}.º de ${k}"><small>${hp[j]}</small></div>`).join("")}</td>
-<td><b>${mo?R(mo):"por definir"}</b>${base?`<br><small class="mu">base ${R(base)}${xm>1?" × "+xm:""}</small>`:""}<br><select onchange="mu('${k}',this.value)" style="width:84px;padding:4px;font-size:.85rem" aria-label="Multiplicador ${k}">${Array.from({length:99},(_,q)=>q+1).map(x=>`<option value="${x}"${xm===x?" selected":""}>×${x}</option>`).join("")}</select><br>${sw}</td>
-<td>${ex?"⚠ excede el tope":mo?R(c):"—"}</td><td>${mo&&!ex?R(ac):"—"}</td><td>${est=="pend"||ex?"—":R(prem)}</td><td>${est=="pend"||ex?"—":R(prem-c)}</td></tr>`;
-if(!ex){pst=est;pmo=mo;pfirst=first}else{pst="exc";pmo=null;pfirst=false}});
-if(pst=="pend")nx="Siguiente jugada: se define cuando se conozca el resultado de la quiniela anterior.";
-else if(pst=="sin"||pst=="ac"){const nb=pfirst?b:pmo;nx=`Siguiente jugada: base ${R(nb)} por número (${pfirst?"acierto en 1ra: vuelve al monto inicial":"sin acierto en 1ra: se mantiene el monto anterior"}). Con ×1 = ${R(nb*n)}${tc>0&&ac+nb*n>tc?" <b>⚠ excedería el tope diario</b>":""}.`}
-chk("q",ac,"Tu gasto acumulado planificado en las quinielas llegó a <b>{A}</b> y pasó de {B}. Con la progresión, cada quiniela sin acierto en 1.º multiplica el monto de la siguiente.");
-const p5=Math.pow((100-n)/100,5);
-$("cmt").innerHTML=n?`<table><tr><th>Quiniela</th><th>Resultado 1.º 2.º 3.º</th><th>Monto por número</th><th>Costo</th><th>Acumulado</th><th>Premio</th><th>Balance</th></tr>${rows}</table>
-<div class="kp" style="margin-top:12px"><div><b>${SEL.join(" · ")}</b>${n} números (iguales en ${qv==="todas"?"todas":"las "+qk.length+" quinielas elegidas"})</div><div><b>${R(ac)}</b>gasto acumulado planificado</div><div><b>${R(pr)}</b>premios de quinielas con resultado</div><div><b>${R(pr-gr)}</b>balance neto (solo quinielas con resultado)</div></div>
-<p>${nx}</p><p><b>Con ${n} número${n==1?"":"s"}:</b> un acierto en 1ra paga 60 veces el monto, pero en esa misma quiniela pagas ${n} veces el monto, así que ${n<60?`te quedan ${60-n} veces el monto`:"pierdes aunque aciertes"}. Mientras más números juegas, menos alcanza un acierto en 1ra para recuperar lo perdido en las quinielas anteriores.</p><p class="mu"><b>Regla:</b> el monto de cada quiniela = monto de la anterior × multiplicador (todas empiezan en ×1; el aumento lo eliges tú). Las quinielas que apagues con «Jugué» no cuentan ni cambian la progresión. Solo un acierto en 1ra regresa a ${R(b)}; uno en 2da o 3ra no reinicia. Ejemplo con ×3 en cada quiniela sin acierto: ${[1,3,9,27,81].map(x=>b*x).join(" → ")} por número; la quinta costaría ${R(b*81*n)} con tus ${n} números. Con ${n} números, salir en 1ra tiene ${n} % de probabilidad por quiniela, y cinco seguidas sin acierto en 1ra ocurren cerca del ${(p5*100).toFixed(0)} % de las veces.</p>`:"<p>Elige al menos un número.</p>";note();save();if(regDef("lista"))ledQ(DATE(),"lista",isReg("lista")?LQ:null);regUI();CMA=ac}
+cerrarLista(incl,b,tc)}
+// Editar un importe real permite registrar sorteos posteriores aunque falte otra fila.
+let cuadreActual=null;
+function importeReal(k,el){
+ if(el&&el.value!==""){
+   if(!el.reportValidity()||!Number.isSafeInteger(Math.round(el.valueAsNumber*100)))return;
+   MD()["real:"+k]=el.valueAsNumber;
+ }else delete MD()["real:"+k];
+ cm()
+}
+function verPendiente(){
+ const box=$("cmt"),fila=box.querySelector(".espera")?.closest("tr");
+ if(!fila)return;
+ if(box.classList.contains("abreviada"))box.nextElementSibling?.click();
+ fila.scrollIntoView({block:"center"});
+ fila.querySelector("input[inputmode=numeric]")?.focus({preventScroll:true});
+}
+function cerrarLista(incl,b,tc){
+ const fecha=DATE(),md=MD(),n=SEL.length;
+ const entradas=incl.map(k=>({nombre:k,resultado:resOf(fecha,k),pre:PRE(fecha,k)&&!manualCompleto(fecha,k),
+   jugada:md["j:"+k]!==0,real:md["real:"+k],factor:md[k],pagos:PG[k]||[60,8,4]}));
+ const d=QHLNCuadre.calcular({fecha,numeros:SEL,entradas,inicial:b,tope:tc});
+ cuadreActual=d;
+ const LQ={},cambios=[];
+ for(const f of d.filas){
+   if(!f.jugada){cambios.push(f.nombre);continue}
+   if(f.monto==null)continue;
+   cambios.push(f.nombre);
+   LQ[f.nombre]={c:f.costo,p:f.premio??0,e:f.premio==null?"pend":f.premio>0?"ac":"sin",
+     h:f.premio==null?[0,0,0]:f.aciertos,n:d.numeros.slice(),r:f.resultado.slice(),m:f.monto}
+ }
+ if(n)chk("q",d.planificado,"El gasto planificado llegó a <b>{A}</b> y pasó de {B}. Revisa las cantidades antes de continuar.");
+ $("cmt").innerHTML=n?QHLNResumen(d):"<p>Elige al menos un número.</p>";
+ note();save();
+ if(registrando==="lista"){
+   if(!isReg("lista"))ledQ(fecha,"lista",null);
+   else if(n)ledQ(fecha,"lista",LQ,cambios,d.filas);
+ }
+ regUI(); CMA=d.planificado;
+}
 // Compartir la lista del día: en el teléfono abre el menú de compartir; en computadora abre WhatsApp Web
 let CMA=0;
 function compartir(){const d=DATE(),t=`Mis números para el ${fdm(d)} (${SEL.length}): ${SEL.join(" · ")}\nCosto planificado del día: ${R(CMA)}\nSolo informativo: no predice resultados. Juega con calma. +18\nhttps://blesseddas.github.io/Cpfy-ltrias/app.html#lista`;
 if(navigator.share){navigator.share({text:t}).catch(()=>{});return}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")}
 
-function lib(u,t){return new Promise((ok,no)=>{if(t())return ok();const e=document.createElement("script");e.src=u;e.onload=()=>t()?ok():no();e.onerror=no;document.head.appendChild(e)})}
-// PDF de la herramienta que se está viendo: captura la sección sin la fila de botones y le pone un encabezado
 // "Buscar un número": por quiniela, veces en el historial, sorteos sin salir y las veces que salió en los últimos 31 días
 function vBus(){const n=($("bq").value||"").replace(/\D/g,"").slice(0,2);if(n.length<2){$("br").innerHTML='<p class="mu" style="margin:0">Escribe dos cifras, por ejemplo 07 o 43.</p>';return}
 const rec=(D.aci||{}).rec||{},ds=Object.keys(rec).sort().reverse(),fm=d=>d.slice(8)+"/"+d.slice(5,7);let tot=0;
@@ -581,18 +619,22 @@ const rows=ORD.filter(k=>D.s[k]||NV2[k]).map(k=>{const s=D.s[k]||NV2[k],c=s.c[+n
  return `<tr><td>${k}</td><td data-l="En el historial">${c} de ${s.n} sorteos</td><td data-l="Sorteos sin salir">${g===0?"Salió en el último":g}</td><td data-l="Últimos 30 días">${v.length?v.map(x=>`<span class="chip">${x}</span>`).join(" "):"No salió"}</td></tr>`}).join("");
 $("br").innerHTML=`<p style="margin:0 0 10px"><span class="bola" style="min-width:40px;height:40px;font-size:1.05rem">${n}</span> salió <b>${tot}</b> veces en total entre las ${NT} quinielas.</p><table><tr><th>Quiniela</th><th>Veces en el historial</th><th>Sorteos sin salir</th><th>Últimos 30 días</th></tr>${rows}</table>`}
 const PDFV={bus:["bus","Buscar un número","buscar-numero"],comun:["cap","Lista de números comunes","lista-numeros"],plan:["plan","Plan del día","plan-del-dia"],comb:["comb","","combinaciones"],sem:["sem","Top 10 de la semana","top-10-semana"]};
-async function dl(view,btn){const b=btn||$("dl"),tx=b.querySelector("span"),old=tx.textContent;b.disabled=true;tx.textContent="Generando…";
-try{await lib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",()=>window.html2canvas);
-await lib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",()=>window.jspdf&&window.jspdf.jsPDF);
-const [id,tit0,slug]=PDFV[view||"comun"],tit=tit0||(GM=="t"?"Generador de tripleta":"Generador de palé"),el=$(id),wide=Math.max(0,...[...el.querySelectorAll(".sc")].map(x=>x.scrollWidth+34)),w=Math.max(el.offsetWidth,wide),d=DATE(),fd=d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4),bg=getComputedStyle(document.body).backgroundColor;
-const cv=await html2canvas(el,{backgroundColor:bg,scale:2,useCORS:true,windowWidth:w+40,onclone:doc=>{const k=doc.getElementById(id);k.style.width=w+"px";k.querySelectorAll(".sc").forEach(x=>x.style.overflow="visible");k.querySelectorAll(".acts,#sregn,.warn,:scope>h2,#capt").forEach(x=>x.style.display="none");
-// html2canvas 1.4.1 no entiende los colores de color-mix(): los paso a rgba antes de la foto
-k.querySelectorAll("*").forEach(x=>{const cs=doc.defaultView.getComputedStyle(x);["background-color","color","border-top-color","border-bottom-color"].forEach(p=>{const v=cs.getPropertyValue(p);if(v.includes("color("))x.style.setProperty(p,v.replace(/color\(srgb ([^ ]+) ([^ ]+) ([^ )]+)(?: \/ ([^)]+))?\)/g,(_,r,g,b,a)=>`rgba(${[r,g,b].map(n=>Math.round(n*255))},${a||1})`))})});const c=doc.createElement("div");c.className="mu";c.style.cssText="margin:4px 2px 10px;font-weight:600";c.textContent="QHLN · "+tit+" · día "+fd+" · Solo informativo y de entretenimiento: no predice resultados.";k.prepend(c)}});
-const W=cv.width/2,H=cv.height/2,m=18,pw=W+2*m,ph=H+2*m,pdf=new window.jspdf.jsPDF({orientation:pw>ph?"l":"p",unit:"px",format:[pw,ph],hotfixes:["px_scaling"]});
-const hex=(bg.match(/\d+/g)||[246,245,241]).slice(0,3).map(Number);pdf.setFillColor(hex[0],hex[1],hex[2]);pdf.rect(0,0,pw,ph,"F");
-pdf.addImage(cv.toDataURL("image/jpeg",.85),"JPEG",m,m,W,H);pdf.save("qhln-"+(view==="comb"?(GM=="t"?"tripleta":"pale"):slug)+"-"+d+".pdf");QL(o=>{o.uso.pdf=(o.uso.pdf||0)+1})}
-catch(e){alert("No se pudo generar el PDF. Revisa tu conexión a internet e inténtalo de nuevo.")}
-b.disabled=false;tx.textContent=old}
+async function dl(view,btn){
+ const b=btn||$("dl"),tx=b.querySelector("span")||b,old=tx.textContent;
+ b.disabled=true;tx.textContent="Generando…";
+ try{
+   view=view||"comun";
+   const [id,tit0,slug]=PDFV[view],tit=tit0||(GM==="t"?"Generador de tripleta":"Generador de palé"),d=DATE();
+   if(view==="comun"&&!cuadreActual?.numeros.length){alert("Elige al menos un número para descargar el cuadre.");return}
+   const args={view,el:$(id),tit,d,slug,cuadre:view==="comun"?cuadreActual:null};
+   const nombre=view==="comb"?(GM==="t"?"tripleta":"pale"):slug;
+   await QHLNInformes.preparar();
+   if(d!==DATE()||args.el.closest("[hidden]"))throw Error("Vista modificada");
+   QHLNInformes.vista(args).save("qhln-"+nombre+"-"+d+".pdf");
+   QL(o=>{o.uso.pdf=(o.uso.pdf||0)+1});
+ }catch(e){console.error(e);alert("No se pudo preparar el PDF. Vuelve a abrir la vista y revisa los archivos de la aplicación.")}
+ finally{b.disabled=false;tx.textContent=old}
+}
 function note(){const d=DATE(),a=AUTOF&&AUTOF.fecha===d,rec=REC[d]||HD.has(d),b=`Día mostrado: ${d.slice(8)}/${d.slice(5,7)}${d.slice(0,4)===HOY.slice(0,4)?"":"/"+d.slice(0,4)}${DAY?` (${DAY} ${DAY>1?"días":"día"} antes)`:" (hoy)"}. Se usan los números de la lista de ese día.`;
 $("au").textContent=b+(a?`Resultados autocompletados de ${AUTOF.fuente} (a las ${AUTOF.actualizado}, hora RD). ${(p=>p.length?`Preliminares, sin confirmar todavía por EnLotería: ${p.join(", ")}. `:"")(ORD.filter(k=>PRE(d,k)))}Confírmalos en tu banca antes de decidir. Escribe sobre un cuadro para corregirlo.`:rec?"Resultados tomados de la base histórica. Escribe sobre un cuadro para corregirlo.":"Todavía no hay resultados para este día.")}
 function gt(n){pick();if(GS.includes(n))GS=GS.filter(x=>x!==n);else if(GS.length<NU)GS=[...GS,n];else{$("gh").textContent=`Máximo ${NU} números: quita uno para elegir otro.`;return}GSD[DATE()]=GS;save();gen()}
@@ -627,7 +669,7 @@ const cur=past?(SSP[S.inicio]||(SSP[S.inicio]=[...all])):SS,sel=all.filter(n=>cu
 const ini=new Date(S.fijado+"T12:00:00");ini.setDate(ini.getDate()+1);const di=ini.toISOString().slice(0,10);
 const pz=a=>mo*(PG[a[1]]||[60,8,4])[a[2]-1],mine=S.apar.filter(a=>sel.includes(a[3]));
 let pr=0;mine.forEach(a=>{pr+=pz(a)});const gs=S.n*k*mo;
-$("sn").innerHTML=`<div class="mu" style="margin-bottom:6px">Toca un número para quitarlo o ponerlo. Del más caliente al menos caliente.</div><div class="gc">${all.map(n=>fb(n,sel.includes(n),"ts")).join("")}</div><div class="mu" style="margin-top:8px">Válidos del ${fm(di)} al ${fm(S.fin)} (fijados el ${fm(S.fijado)} por la noche).  Elegidos: ${k} de 10.${S.alt?` <b>${S.alt}</b>`:""}${S.tipo==="X"?` <b>Retrospectivo:</b> el robot no guardó esta semana a tiempo; son los 10 que el método habría fijado con los datos hasta el ${fm(S.fijado)}.`:""}</div>
+$("sn").innerHTML=`<div class="mu" style="margin-bottom:6px">Toca un número para quitarlo o ponerlo. Ordenados por la puntuación del método.</div><div class="gc">${all.map(n=>fb(n,sel.includes(n),"ts")).join("")}</div><div class="mu" style="margin-top:8px">Semana del ${fm(di)} al ${fm(S.fin)}. ${S.inicio==="2026-12-06"?"La lista del archivo se revisó el 9 de diciembre. Es una comparación retrospectiva.":S.tipo==="X"?"":"Fecha de referencia del cálculo: "+fm(S.fijado)+"."} Elegidos: ${k} de 10.${S.alt?` <b>${S.alt}</b>`:""}${S.tipo==="X"?` <b>Retrospectivo:</b> se reconstruyó con los resultados disponibles hasta el ${fm(S.fijado)}.`:""}</div>
 <div class="kp" style="margin-top:12px"><div><b>${S.n}</b>${past?"quinielas sorteadas esa semana":"quinielas ya sorteadas esta semana"}</div><div><b>${R(gs)}</b>gasto simulado (si hubieras jugado todas)</div><div><b>${R(pr)}</b>premios simulados (${mine.length} aparici${mine.length==1?"ón":"ones"})</div><div><b>${R(pr-gs)}</b>balance simulado</div></div><div class="mu" style="margin-top:8px">Es una simulación: supone que jugaste los números elegidos en todas las quinielas ya sorteadas, con el monto indicado. No son jugadas registradas ni dinero real tuyo.</div>
 <p class="mu">Costo de un día completo (${NT} quinielas con ${k} número${k==1?"":"s"}): ${R(NT*k*mo)}. Con la escala 60/8/4 se pierde en promedio el 28 % de lo jugado.</p>`;
 const rows=[...S.apar].sort((x,y)=>y[0].localeCompare(x[0])||ORD.indexOf(x[1])-ORD.indexOf(y[1])||x[2]-y[2]);
@@ -643,19 +685,19 @@ let acc=0,filas="";for(let i=0;i<7;i++){const t=du(S.inicio);t.setUTCDate(t.getU
 const W=semanas(),wi=W.indexOf(S),rg=x=>{const a=du(x.inicio),b=du(x.fin),m=t=>MES[t.getUTCMonth()];return (m(a)===m(b)?a.getUTCDate()+"–"+b.getUTCDate():a.getUTCDate()+" "+m(a)+" – "+b.getUTCDate())+" "+m(b)+" "+x.fin.slice(0,4)},
  wo=W.map(x=>`<option value="${x.inicio}"${x===S?" selected":""}>Semana ${wk(x.inicio)[0]} · ${rg(x)}${x===D.sem?" (actual)":""}</option>`).reverse().join("");
 $("sw7").innerHTML=`<div class="wkh"><h2 style="margin:0">${past?"Así fue la semana":"Así va la semana"}</h2><div class="wkn"><select id="swk" aria-label="Elegir semana" onchange="semVer(this.value)">${wo}</select><button type="button" id="swp" onclick="semGo(-1)" aria-label="Semana anterior"${wi<=0?" disabled":""}>‹<span class="wkt"> Anterior</span></button><button type="button" id="swn" onclick="semGo(1)" aria-label="Semana siguiente"${past?"":" disabled"}><span class="wkt">Siguiente </span>›</button></div></div><div class="wkb" role="img" aria-label="Semana ${wn} de ${wt} del año"><i style="width:${(wn/wt*100).toFixed(1)}%"></i></div>
-<div class="sc tb" style="margin-top:12px"><table><tr><th>Día</th><th>Quinielas</th><th>Salieron</th><th>Gasto</th><th>Premios</th><th>Balance del día</th><th>Acumulado</th></tr>${filas}</table></div><p class="mu" style="margin:8px 0 0">Simulación con los ${k} números elegidos a ${R(mo)} en cada quiniela sorteada. No es dinero real tuyo, salvo que marques «Mandar a mi dashboard».</p>`;
+<div class="sc tb" style="margin-top:12px"><table><tr><th>Día</th><th>Quinielas</th><th>Salieron</th><th>Gasto</th><th>Premios</th><th>Balance del día</th><th>Acumulado</th></tr>${filas}</table></div><p class="mu" style="margin:8px 0 0">Simulación con los ${k} números elegidos a ${R(mo)} en cada quiniela sorteada. No es dinero real tuyo, salvo que marques «Guardar en mi panel».</p>`;
 swGrid(S,sel,k,past,mo);
 // En una semana pasada no se registra nada en el dashboard: es solo para revisar
 const rc=document.querySelector("#sem .regck");if(rc)rc.style.display=past?"none":"";
-if(past){$("sregn").textContent="Estás viendo una semana pasada: es solo para revisar cómo les fue a esos 10 números. «Mandar a mi dashboard» está en la semana actual.";return}
-const LQ={};if(k&&mo)ORD.filter(q=>D.s[q]||NV2[q]).forEach(q=>{LQ[q]=jug(resOf(DATE(),q),sel,mo,PG[q]||[60,8,4])});
-if(regDef("sem"))ledQ(DATE(),"sem",isReg("sem")&&k&&mo?LQ:null);const dd=DATE();$("sregn").textContent=`Al marcar «Mandar a mi dashboard» se registra que jugaste estos ${k} números a ${R(mo)} en las ${NT} quinielas del ${fdm(dd)} (el día elegido arriba).`;regUI();}
+if(past){$("sregn").textContent="Estás viendo una semana pasada: es solo para revisar cómo les fue a esos 10 números. «Guardar en mi panel» está en la semana actual.";return}
+const LQ={};if(k&&mo)ORD.filter(q=>D.s[q]||NV2[q]).forEach(q=>{LQ[q]=jug(resultadoParaPago(DATE(),q),sel,mo,PG[q]||[60,8,4])});
+if(registrando==="sem")ledQ(DATE(),"sem",isReg("sem")&&k&&mo?LQ:null);const dd=DATE();$("sregn").textContent=`Al marcar «Guardar en mi panel» se registra que jugaste estos ${k} números a ${R(mo)} en las ${NT} quinielas del ${fdm(dd)} (el día elegido arriba).`;regUI();}
 function combos(a,k){const r=[];(function f(i,c){if(c.length==k){r.push(c.join("-"));return}for(let j=i;j<a.length;j++){c.push(a[j]);f(j+1,c);c.pop()}})(0,[]);return r}
 function chk(k,v,t){if(v>LIM){if(!LIMS[k]){LIMS[k]=true;$("lmt").innerHTML=t.replace("{A}",()=>R(v)).replace("{B}",()=>R(LIM));$("lm2").hidden=false;fondo();try{$("lmb").focus()}catch(e){}}}else LIMS[k]=false}
 function gy(k){const d=DATE(),o=PY[d]||(PY[d]={});return o[k]||(o[k]={on:false,m:5})}
 function pq(k,on){gy(k).on=!!on;save();gen()}
 function pm(k,v){gy(k).m=Math.max(0,+v||0);save();gres()}
-function fb(x,on,h){return `<span class="fb" role="button" tabindex="0" style="opacity:${on?1:.35}" onclick="${h||"gt"}('${x}')"><svg class="fl" viewBox="0 0 60 62" aria-hidden="true"><path d="M6 40C2 32 4 24 9 18c0 4 2 6 4 7-1-8 2-16 8-22 0 7 3 11 6 13 0-6 3-10 7-13 1 7 5 11 7 15 3-3 5-6 5-11 6 7 9 16 8 25-1 6-4 11-8 16H14C10 47 7 44 6 40Z" fill="#f6b800" stroke="#3b2a12" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 36c-1-5 1-9 4-12 0 3 1 5 3 6 0-4 2-8 5-11 0 5 3 8 5 10 2-2 3-4 3-7 4 4 6 9 5 15-4 3-14 3-25-1Z" fill="#ffe27a"/><path d="M21 12c.5 3 2 5 3.5 6M40 12c1 2 2 4 2.5 6" stroke="#fff6cf" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span class="ball">${x}</span></span>`}
+function fb(x,on,h){return `<span class="fb" role="button" tabindex="0" style="opacity:${on?1:.35}" onclick="${h||"gt"}('${x}')"><span class="ball">${x}</span></span>`}
 function gen(){pick();const HOT=lsFor(DATE()).um;if(!GS.length)GS=HOT.slice(0,12);const base=HOT.filter(n=>GS.includes(n)),pal=GM=="p";
 $("gtit").textContent=pal?"Generador de palé":"Generador de tripleta";
 ["lq1","lq2","lq3"].forEach(i=>$(i).hidden=!pal);["lt3","lt2"].forEach(i=>$(i).hidden=pal);
@@ -665,12 +707,12 @@ $("gc2").innerHTML=HOT.slice(12).map(x=>`<span class="ball" role="button" tabind
 $("gq").innerHTML=ORDX.map(k=>{const y=gy(k);return `<div class="pi${y.on?" on":""}"><label class="ck"><input type="checkbox" ${y.on?"checked":""} onchange="pq('${k}',this.checked)" aria-label="Jugué ${k}"><span>${k}</span></label><input class="pm" type="number" min="0" value="${y.m}" oninput="pm('${k}',this.value)" aria-label="Monto en ${k}"></div>`}).join("");
 gres()}
 function gres(){const HOT=lsFor(DATE()).um,base=HOT.filter(n=>GS.includes(n)),pal=GM=="p",kk=pal?2:3;
-if(base.length<kk){$("gn").innerHTML=`<div class="card">Elige al menos ${kk} números.</div>`;return}
+if(base.length<kk){if(registrando===GM){if(isReg(GM)){MD()[RGK[GM]]=0;save()}else ledSet(DATE(),GM,null)}regUI();$("gn").innerHTML=`<div class="card">Elige al menos ${kk} números.</div>`;return}
 const C=combos(base,kk),N=C.length,d=DATE(),fd=d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4);
 const q={"0,1":+$("q1").value||0,"0,2":+$("q2").value||0,"1,2":+$("q3").value||0},t3=+$("t3").value||0,t2=+$("t2").value||0;
-const H=[],seen=new Set(),s3=new Set(),s2=new Set();let cost=0,costR=0,prize=0,pend=0;
-ORDX.forEach(k=>{const y=gy(k),r=[0,1,2].map(j=>((RD()[k]||[])[j])||((RES(d,k)||[])[j])||""),full=r.every(x=>/^\d{2}$/.test(x));
-if(y.on){cost+=N*y.m;if(full)costR+=N*y.m;else pend++}
+const abiertas={},H=[],seen=new Set(),s3=new Set(),s2=new Set();let cost=0,costR=0,prize=0,pend=0;
+ORDX.forEach(k=>{const y=gy(k),r=[0,1,2].map(j=>((RD()[k]||[])[j])||((RES(d,k)||[])[j])||""),full=(!PRE(d,k)||manualCompleto(d,k))&&r.every(x=>/^\d{2}$/.test(x));
+if(y.on){cost+=N*y.m;if(full)costR+=N*y.m;else{pend++;if(y.m>0)abiertas[k]=y.m}}
 if(!full)return;
 C.forEach(c=>{const nums=c.split("-"),hp=nums.map(x=>[x,r.indexOf(x)]).filter(a=>a[1]>=0).sort((a,b)=>a[1]-b[1]),ps=hp.map(a=>a[1]),ot=nums.filter(x=>r.indexOf(x)<0);
 if(pal){if(ps.length<2)return;const pay=q[ps.join(",")];H.push({c,k,ps,hp,ot,n:2,pay,on:y.on,m:y.m});seen.add(c)}
@@ -687,15 +729,37 @@ const G=[],gi={};H.forEach(h=>{const key=h.k+"|"+h.hp.map(a=>a[0]).join("-");let
 const pk=g=>g.hp.map(a=>a[1]).join("");G.sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k)||b.n-a.n||(pk(a)<pk(b)?-1:pk(a)>pk(b)?1:0));
 const bp=a=>`<span class="bw"><span class="bola">${a[0]}</span><small>${a[1]+1}.º</small></span>`,yn=g=>g.hp.map(a=>a[0]).join(" y ");
 const lst=G.length?G.map(g=>`<div class="hr${g.on?"":" off"}"><span class="gb" style="min-width:${pal?76:114}px">${g.hp.map(bp).join("")}</span><div class="nm"><b>${g.k}</b><br><small>${pal?`Palé: salieron los dos · paga ${g.pay.toLocaleString("es-DO")} por RD$1`:g.n==3?"Tripleta: 3 aciertos":`2 aciertos en ${g.cnt} tripleta${g.cnt>1?"s":""}: ${yn(g)} con ${g.cnt>1?"cada uno de estos números":"el"}`}</small>${!pal&&g.n==2?`<div class="ot">${g.ot.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`:""}</div><div class="pz">${g.on?R2(g.cnt*g.m*g.pay)+(g.cnt>1?`<br><small>${g.cnt} × ${R2(g.m*g.pay)}</small>`:""):"<small>no jugada</small>"}</div></div>`).join(""):`<div class="mu">Ninguna combinación ha salido todavía este día.</div>`;
-if(regDef(GM))ledSet(d,GM,isReg(GM)&&cost>0?{c:costR,p:prize,pend:cost-costR,n:base.slice(),k:N}:null);regUI();
+if(registrando===GM)ledSet(d,GM,isReg(GM)&&cost>0?{c:costR,p:prize,pend:cost-costR,n:base.slice(),k:N,abiertas,tarifas:pal?q:{t2,t3}}:null);regUI();
 $("gn").innerHTML=`<div class="card"><div class="kp"><div><b>${seen.size}/${N}</b>${sub}</div><div><b>${R2(cost)}</b>costo total (quinielas marcadas)</div><div><b>${R2(prize)}</b>total de ganancia</div><div><b>${R2(prize-costR)}</b>ganancia neta${pend?` (sin contar ${pend} quiniela${pend>1?"s":""} pendiente${pend>1?"s":""})`:""}</div></div>
 ${pal?"":`<div class="mu" style="margin-top:8px">3 aciertos: ${s3.size} · 2 aciertos: ${s2.size}</div>`}</div>
 <div class="card"><h2 style="margin-top:0">Han salido el ${fd}</h2>${lst}</div>
 <details class="card"><summary>Ver las ${N} combinaciones de ${pal?"palé":"tripleta"}</summary><div style="max-height:180px;overflow:auto;line-height:1.9;margin-top:8px">${C.join(" · ")}</div></details>
 <p class="mu">${pal?`Cada boleto de palé tiene ${un(2e-4)} de acertar por posición; con tus ${base.length} números, la probabilidad de que al menos un palé pague en una quiniela es ${(h2/1e4).toFixed(2)} %. Retorno promedio: ${(2.0202e-4*(q["0,1"]+q["0,2"]+q["1,2"])).toFixed(2)} por RD$1.`:`Cada tripleta tiene ${un(6e-6)} de acertar los tres; con tus ${base.length} números, que al menos una acierte los tres en una quiniela es ${un(h3/1e6)}. Retorno promedio: ${(6.18e-6*t3+0.001782*t2).toFixed(2)} por RD$1.`} Para comparar, la quiniela devuelve 0.72 por RD$1.</p>`}
-if(!load())setLs();else cm();
+vincularRegistro();
+const habiaDatos=load();
+cargarImportes();
+if(!habiaDatos)setLs();else cm();
 // Resultados de hoy: EnLotería (robot) y loteriadela1.com en vivo (vivo.js), cada 2 minutos mientras la página está a la vista
-function pull(){try{(window.QHLNVivo?QHLNVivo.cargar():fetch("hoy.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)).then(j=>{const t=JSON.stringify(j&&[j.fecha,j.r,j.pre]);if(t===LASTJ)return;LASTJ=t;AUTOF=j&&j.r?j:null;{const c=$("upd");if(AUTOF&&AUTOF.fecha){c.hidden=false;c.innerHTML=(AUTOF.fecha===HOY?"Resultados de hoy":"Últimos resultados")+": <b>"+FD(AUTOF.fecha)+"</b>"}else{c.hidden=false;c.textContent="No se pudieron cargar los resultados de hoy"}}draw()}).catch(()=>{})}catch(e){}}
+async function pull(){
+ const c=$("upd");
+ try{
+   const j=await QHLNVivo.cargar();
+   if(!j?.fecha||!j.r)throw Error("Sin resultados");
+   const t=JSON.stringify([j.fecha,j.r,j.pre,!!j.offline]);
+   c.hidden=false;
+   c.textContent=(j.offline?"Copia local · ":j.fecha===HOY?"Resultados de hoy · ":"Últimos resultados · ")+FD(j.fecha);
+   if(t===LASTJ)return;
+   LASTJ=t;
+   // Las novedades preliminares pueden retirarse. Solo las confirmadas pasan al archivo de sesión.
+   if(AUTOF?.fecha){
+     const prev=REC[AUTOF.fecha]||(REC[AUTOF.fecha]={});
+     for(const [k,r] of Object.entries(AUTOF.r))if(!AUTOF.pre?.includes(k))prev[k]=r;
+   }
+   AUTOF=j;draw();
+ }catch{
+   c.hidden=false;c.textContent="Sin actualización · último corte guardado";
+ }
+}
 // Si la página queda abierta al pasar la medianoche (hora de RD), se guarda y se recarga en el día nuevo, para no anotar jugadas en
 // la fecha de ayer. Si estás escribiendo o tocando algo, espera a que pases 2 minutos sin usarla.
 let UACT=0;["pointerdown","keydown","input"].forEach(e=>addEventListener(e,()=>{UACT=Date.now()},{passive:true,capture:true}));
@@ -710,7 +774,7 @@ function draw(){lab();const v=MODE==="t"?sel2.value:sel.value;const ia=MODE==="t
 const d=DATE(),[nums,ex]=SUGN(d,v),res=RES(d,v),fd=fdm(d);
 $("top").innerHTML=!D.s[v]?nvMsg(v):nums.map(n=>{const pos=res?res.map((x,j)=>x===n?["1ra","2da","3ra"][j]:null).filter(Boolean):[];const S=D.s[sel.value]||{};return `<div class="bw"><div class="ball${pos.length?" hit":""}">${n}</div><small>${pos.join(" · ")}</small>${DAY?"":`<span class="st"><b>${S.c?S.c[+n]:""}</b> veces</span><span class="st">${S.g?(S.g[+n]===0?"salió en el último sorteo":S.g[+n]+(S.g[+n]===1?" sorteo":" sorteos")+" sin salir"):""}</span>`}</div>`}).join("");
 $("tr").textContent=(res?`Salió el ${fd}: ${res.join(" · ")}${PRE(d,v)?" (preliminar)":""}.`:`Todavía no hay resultado del ${fd}.`)+(!D.s[v]?"":!ex?" (sin registro de ese día: se muestran los números actuales)":DAY?` Son los números que el método sugería para el ${fd}, con los datos hasta el día anterior.`:"")+(corto(v)?" "+corto(v):"");
-$("gr").innerHTML=s.c.map((c,i)=>{const a=(c-mn)/(mx-mn||1);return `<div class="cell" style="background:color-mix(in srgb,var(--hot) ${Math.round(a*70)}%,var(--sf))" title="${f(i)}: ${c} veces, ${s.g[i]} sorteos sin salir">${f(i)}</div>`}).join("");
+$("gr").innerHTML=s.c.map((c,i)=>{const a=(c-mn)/(mx-mn||1);return `<div class="cell" style="background:color-mix(in srgb,var(--hot) ${Math.round(a*45)}%,var(--sf))" title="${f(i)}: ${c} veces, ${s.g[i]} sorteos sin salir">${f(i)}</div>`}).join("");
 const e=(s.n*3/100).toFixed(1);
 $("kp").innerHTML=`<div><b>${s.n}</b>sorteos analizados</div><div><b>${e}</b>veces que se espera que salga cada número</div><div><b>${mn} a ${mx}</b>veces que salió el menos visto y el más visto</div><div><b>${s.p>0.05?"Lo normal":"Revisar"}</b>${s.p>0.05?"esas diferencias son las que da el azar":"diferencias mayores de lo esperado por azar"}<small>Prueba de uniformidad: p = ${s.p}</small></div>`;uno(v,nums,d)}
 // "Por quiniela": registrar lo que jugaste de esta quiniela en el día elegido (números, monto y Jugué / No jugué)
@@ -719,8 +783,8 @@ $("mj").innerHTML=`<label class="sw"><input type="checkbox" ${st.on?"checked":""
 <label class="mo">Monto por número (RD$)<input type="number" min="1" value="${st.m}" onchange="uset('${k}','m',this.value)"></label>
 <span class="nums" role="group" aria-label="Números que jugué">${nums.map(x=>`<label><input type="checkbox" ${st.n.includes(x)?"checked":""} onchange="unum('${k}','${x}',this.checked)">${x}</label>`).join("")}</span>
 <span>Costo: <b>${R(st.on?st.m*st.n.length:0)}</b></span>`;
-$("rg-uno").checked=!!MD()[rk];
-if(regDef(rk))ledQ(d,"uno",MD()[rk]&&st.on&&st.n.length&&st.m?{[k]:jug(resOf(d,k),st.n,+st.m,PG[k]||[60,8,4])}:null,[k])}
+estadoRegistro("rg-uno",!!MD()[rk]);
+if(registrando===rk)ledQ(d,"uno",MD()[rk]&&st.on&&st.n.length&&st.m?{[k]:jug(resultadoParaPago(d,k),st.n,+st.m,PG[k]||[60,8,4])}:null,[k])}
 function uset(k,f,v){const st=MD()["u:"+k];st[f]=f==="on"?!!v:Math.max(1,+v||1);save();draw()}
 function unum(k,x,on){const st=MD()["u:"+k];st.n=on?[...new Set([...st.n,x])]:st.n.filter(y=>y!==x);save();draw()}
 [[3,"Últimos 3 días"],[7,"Últimos 7 días"],[15,"Últimos 15 días"],[30,"Mes completo (30 días)"]].forEach(([n,t])=>$("rg").add(new Option(t,n)));$("rg").value="7";$("rg").onchange=()=>{RG=+$("rg").value;draw()};
@@ -748,7 +812,7 @@ function calGo(d){d=d<CAL0?CAL0:d>HOY?HOY:d;if(d.slice(0,7)!==CALM){CALM=d.slice
 function calOpen(){const p=$("calp");CALM=DATE().slice(0,7);p.hidden=false;p.classList.remove("der");dy.setAttribute("aria-expanded","true");calPaint();
 if(p.getBoundingClientRect().right>document.documentElement.clientWidth-4)p.classList.add("der");try{p.scrollIntoView({block:"nearest"})}catch(e){}calFocus(DATE())}
 function calClose(back){const p=$("calp");if(p.hidden)return;p.hidden=true;dy.setAttribute("aria-expanded","false");if(back)dy.focus()}
-function calPick(d){if(d<CAL0||d>HOY)return;DAY=dDif(HOY,d);calClose(true);draw()}
+function calPick(d){if(d<CAL0||d>HOY)return;save();DAY=dDif(HOY,d);cargarImportes();calClose(true);draw()}
 function calMes(n){CALM=mAdd(CALM+"-01",n).slice(0,7);calPaint();if($(n<0?"calA":"calS").disabled)($("calg").querySelector('[tabindex="0"]')||dy).focus()}
 dy.onclick=()=>$("calp").hidden?calOpen():calClose(true);
 $("calA").onclick=()=>calMes(-1);$("calS").onclick=()=>calMes(1);$("calH").onclick=()=>calPick(HOY);$("calY").onclick=()=>calPick(dAdd(HOY,-1));
@@ -772,7 +836,7 @@ function infFiltro(){const t=MODE==="t"?sel2.value:"";let ks,nom;if(t==="__sem__
  let modo="metodo",lnom="";if(t==="__comun__"&&MODE==="t"){modo="lista";const o=$("ls").selectedOptions[0],v=$("ls").value;lnom=(o?o.textContent:"Lista")+(v==="ay"||v==="ay3"?"":" · "+(+$("ln").value||1)+" números por día")}else if(t==="__sem__"&&MODE==="t")modo="sem";
  return{ks:new Set(ks),nom,n:ks.length,modo,lnom}}
 // Los números que se juegan cada día: igual que la pantalla (Lista: la lista elegida; Top 10: tus 10 de esa semana; lo demás: los 5 del método de cada quiniela)
-function semNums(d){const W=semanas().find(w=>w.inicio<=d&&d<=w.fin);if(!W)return null;const c=W===D.sem?SS:SSP[W.inicio];return W.numeros.filter(n=>!c||c.includes(n))}
+function semNums(d){const W=semanas().find(w=>w.inicio<=d&&d<=w.fin);if(!W)return null;const c=W===D.sem?SS:SSP[W.inicio];const base=W===D.sem&&SWB!=='m'?semAlt(W):W;return base.numeros.filter(n=>!c||c.includes(n))}
 function SGX(d,k){if(INFF.modo==="lista"){try{const l=selFor(d);if(l&&l.length)return l}catch(e){}return null}if(INFF.modo==="sem"){try{return semNums(d)}catch(e){return null}}return SG(d,k)}
 const infFin=m=>m+"-"+pad(new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate());
 function infPeriodo(o){let a,b,tit,slug;
@@ -780,12 +844,12 @@ if(o.tipo==="dia"){a=b=o.fecha||DATE();tit=cap(fLarga(a));slug=a}
 else if(o.tipo==="7"){b=o.fecha||DATE();a=dAdd(b,-6);tit="7 días: del "+fdm(a)+" al "+fdm(b);slug="7-dias-hasta-"+b}
 else{const m=o.tipo==="mesant"?mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7):(o.mes||HOY.slice(0,7));a=m+"-01";b=infFin(m);tit=cap(MESL[+m.slice(5)-1])+" de "+m.slice(0,4)+(o.tipo==="mesant"?" (mes anterior completo)":"");slug=m}
 if(a<CAL0)a=CAL0;if(b>HOY)b=HOY;
-const days=[];for(let d=a;d<=b;d=dAdd(d,1)){const rs=ORDX.filter(k=>INFF.ks.has(k)).map(k=>[k,RES(d,k)]).filter(x=>x[1]&&x[1].length);if(rs.length)days.push({d,rs})}
+const days=[];for(let d=a;d<=b;d=dAdd(d,1)){const rs=ORDX.filter(k=>INFF.ks.has(k)&&!PRE(d,k)).map(k=>[k,RES(d,k)]).filter(x=>x[1]&&x[1].length);if(rs.length)days.push({d,rs})}
 return {days,tit,slug}}
 function infArma(o){const P=infPeriodo(o);if(!P.days.length)return null;
 const ORQ=ORD.filter(k=>INFF.ks.has(k)),FNOM=INFF.nom==="Todas"?"":" · "+INFF.nom+" ("+INFF.n+" quinielas)";
-const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"pt",format:"a4"}),W=595.28,H=841.89,M=36,CW=W-2*M,
- ROJO=[214,40,40],AZUL=[191,224,255],AZT=[11,61,115],NEG=[23,23,23],AM=[255,210,63],GR=[110,110,110],CL=[236,233,224];
+const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"pt",format:"a4",compress:true}),W=595.28,H=841.89,M=36,CW=W-2*M,
+ ROJO=[35,70,161],AZUL=[205,226,255],AZT=[11,49,99],NEG=[15,26,55],AM=[255,204,65],GR=[75,89,114],CL=[233,239,250];
 const fc=c=>pdf.setFillColor(c[0],c[1],c[2]),dc=c=>pdf.setDrawColor(c[0],c[1],c[2]),tc=c=>pdf.setTextColor(c[0],c[1],c[2]);
 const tx=(s,x,y,sz,bold,col,al)=>{pdf.setFont("helvetica",bold?"bold":"normal");pdf.setFontSize(sz);tc(col||NEG);pdf.text(String(s),x,y,{align:al||"left"})};
 function bola(x,y,s,pos,hit,r){r=r||8.5;if(hit){dc(NEG);pdf.setLineWidth(1.5);pdf.circle(x,y,r+1.6,"S")}
@@ -808,8 +872,8 @@ fc(NEG);pdf.rect(0,0,W,74,"F");tx("QHLN · Que Hablen los Números",M,34,19,true
 const hoyF=HOY.slice(8)+"/"+HOY.slice(5,7)+"/"+HOY.slice(0,4);
 if(RECO)tx(RECO,M,101,7.5,false,GR);
 tx(P.days.length+(P.days.length==1?" día":" días")+" con resultados · "+nSort+" sorteos · generado el "+hoyF,M,RECO?90:94,9,false,GR);
-tx("¿Cuántas veces salieron "+(INFF.modo==="metodo"?"los números del método":"los números jugados")+"?",M,122,13,true);
-if(INFF.modo==="lista")tx("Lista usada: «"+INFF.lnom+"». Los mismos números en todas las quinielas de cada día.",M,110,7.8,true,GR);else if(INFF.modo==="sem")tx("Números usados: los del Top 10 de la semana que tenías elegidos, en cada quiniela.",M,110,7.8,true,GR);
+tx("¿Cuántas veces salieron "+(INFF.modo==="metodo"?"los números del método":"los números elegidos")+"?",M,122,13,true);
+if(INFF.modo==="lista")tx("Lista · «"+INFF.lnom+"».",M,110,7.8,true,GR);else if(INFF.modo==="sem")tx("Números usados: los del Top 10 de la semana que tenías elegidos, en cada quiniela.",M,110,7.8,true,GR);
 tx("Jugada posible = una quiniela de un día jugando "+NM+". Al azar se esperan unas "+Math.round(Y.n?Y.ln/Y.n:5)+" de cada 100 en cada posición.",M,137,8.2,false,GR);
 const cols=[["1ra",ROJO],["2da",AZUL],["3ra",AZUL]],gw=CW/3;
 cols.forEach(([t,c],j)=>{const cx=M+gw*(j+.5),cy=205,f=Y.n?Y.h[j]/Y.n:0;
@@ -817,10 +881,10 @@ cols.forEach(([t,c],j)=>{const cx=M+gw*(j+.5),cy=205,f=Y.n?Y.h[j]/Y.n:0;
  bola(cx-30,cy+66,t,j,false,11);tx("Salieron en "+t,cx-14,cy+70,10,true);
  tx(Y.n?Y.h[j]+" de "+Y.n+" jugadas posibles":"Sin números para ese periodo",cx,cy+86,9,false,GR,"center")});
 // Barras por quiniela
-let y=325;tx("Por quiniela",M,y,13,true);bola(M+86,y-3.5,"1",0,false,5.5);tx("1ra",M+95,y,8,false,GR);bola(M+122,y-3.5,"2",1,false,5.5);tx("2da o 3ra",M+131,y,8,false,GR);y+=14;
+let y=319;tx("Por quiniela",M,y,13,true);bola(M+86,y-3.5,"1",0,false,5.5);tx("1ra",M+95,y,8,false,GR);bola(M+122,y-3.5,"2",1,false,5.5);tx("2da o 3ra",M+131,y,8,false,GR);y+=14;
 const mx=Math.max(1,...Object.values(K).map(q=>q.a+q.b)),bx=M+112,bw=CW-112-92;
-ORQ.forEach(k=>{const q=K[k];tx(k,M,y+9,8.5);if(q){const wa=bw*q.a/mx,wb=bw*q.b/mx;if(q.a){fc(ROJO);pdf.rect(bx,y,wa,11,"F")}if(q.b){fc([90,160,230]);pdf.rect(bx+wa,y,wb,11,"F")}
- tx((q.a+q.b)+" de "+q.y,bx+wa+wb+5,y+9,8.5,true)}else tx("sin números del método",bx,y+9,8,false,GR);y+=15.5});
+ORQ.forEach(k=>{const q=K[k];tx(k.replace("Americanas ","EE. UU. "),M,y+8,8);if(q){const wa=bw*q.a/mx,wb=bw*q.b/mx;if(q.a){fc(ROJO);pdf.rect(bx,y,wa,9,"F")}if(q.b){fc([90,160,230]);pdf.rect(bx+wa,y,wb,9,"F")}
+ tx((q.a+q.b)+" de "+q.y,bx+wa+wb+5,y+9,8.5,true)}else tx("sin números del método",bx,y+9,8,false,GR);y+=P.days.length>1?11.4:15.2});
 // Barras por día
 if(P.days.length>1){y+=26;tx("Aciertos por día",M,y,13,true);y+=20;const ch=62,n=P.days.length,cw=Math.min(24,CW/n),mxd=Math.max(1,...Object.values(DD).map(z=>z.a+z.b)),x0=M;
  dc([200,196,186]);pdf.setLineWidth(.6);pdf.line(x0,y+ch,x0+cw*n,y+ch);
@@ -828,7 +892,7 @@ if(P.days.length>1){y+=26;tx("Aciertos por día",M,y,13,true);y+=20;const ch=62,
   if(z.b){fc([90,160,230]);pdf.rect(bx2,y+ch-ha-hb,w2,hb,"F")}if(z.a){fc(ROJO);pdf.rect(bx2,y+ch-ha,w2,ha,"F")}
   if(z.a+z.b)tx(z.a+z.b,bx2+w2/2,y+ch-ha-hb-2,7,true,NEG,"center");tx(+x.d.slice(8),bx2+w2/2,y+ch+9,7,false,GR,"center")})}
 // Calendario del mes (solo informes de un mes): página horizontal 16:9. Cada día lista los números del método que salieron en 1ra, con su hora.
-if(o.tipo==="mes"||o.tipo==="mesant"){const [cy,cmo]=[+P.slug.slice(0,4),+P.slug.slice(5,7)],PW=842,PH=473.6,cm=24,gx=cm,gw=(PW-2*cm)/7,ndm=new Date(Date.UTC(cy,cmo,0)).getUTCDate(),pr=(dow(P.slug+"-01")+6)%7,sem=Math.ceil((pr+ndm)/7),gy=58,rh=(PH-gy-34)/sem;
+if(o.tipo==="mes"||o.tipo==="mesant"){const [cy,cmo]=[+P.slug.slice(0,4),+P.slug.slice(5,7)],PW=842,PH=595.28,cm=24,gx=cm,gw=(PW-2*cm)/7,ndm=new Date(Date.UTC(cy,cmo,0)).getUTCDate(),pr=(dow(P.slug+"-01")+6)%7,sem=Math.ceil((pr+ndm)/7),gy=58,rh=(PH-gy-34)/sem;
  pdf.addPage([PW,PH],"landscape");fc(NEG);pdf.rect(0,0,PW,36,"F");tx("QHLN · Calendario de "+MESL[cmo-1]+" de "+cy+FNOM,cm,23,13,true,AM);
  fc(AZUL);pdf.circle(PW-cm-262,19,5,"F");tx("1",PW-cm-262,21,6,true,AZT,"center");tx("= salió en 1ra y estaba entre "+NM+" (con su hora)",PW-cm-254,22,7.5,false,[255,255,255]);
  if(RECO)tx(RECO,PW-cm,31,5.8,false,[200,196,186],"right");
@@ -848,7 +912,7 @@ pdf.addPage([W,H],"portrait");y=M+8;tx("Resultados día por día",M,y,13,true);y
 bola(M+8,y-3,"1",0,false,6);tx("1ra (negrita)",M+18,y,8.5,true);bola(M+98,y-3,"2",1,false,6);tx("2da y 3ra",M+108,y,8.5);
 bola(M+170,y-3,"7",1,true,6);tx("con aro: estaba entre "+NM,M+184,y,8.5);y+=14;
 const cw3=CW/3,rh=21,corto=k=>k.replace("Anguila ","Ang. ").replace("Americanas ","").replace("Mañanero","Mañan."),
- fila=(x,k,i,y0,esAm)=>{const cx=M+(i%3)*cw3,cy=y0+Math.floor(i/3)*rh,r=(x.rs.find(z=>z[0]===k)||[])[1],s=x.sg[k];tx(esAm?corto(k):k,cx+5,cy+14,7.8);
+ fila=(x,k,i,y0,esAm)=>{const cx=M+(i%3)*cw3,cy=y0+Math.floor(i/3)*rh,r=(x.rs.find(z=>z[0]===k)||[])[1],s=x.sg[k];tx(corto(k),cx+5,cy+14,7.8);
   if(!r){tx("sin resultado",cx+94,cy+14,7.5,false,GR);return}
   r.forEach((v,j)=>{if(/^\d{2}$/.test(v))bola(cx+102+j*24,cy+10.5,v,j,!!(s&&s.includes(v)),8)})};
 P.days.forEach(x=>{const ex=EXQ.filter(k=>x.rs.some(z=>z[0]===k)),bh=18+Math.ceil(ORQ.length/3)*rh+8+(ex.length?16+Math.ceil(ex.length/3)*rh:0);
@@ -859,12 +923,12 @@ P.days.forEach(x=>{const ex=EXQ.filter(k=>x.rs.some(z=>z[0]===k)),bh=18+Math.cei
  y+=bh});
 // Pie de cada página
 const np=pdf.getNumberOfPages();for(let i=1;i<=np;i++){pdf.setPage(i);const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight();dc([200,196,186]);pdf.setLineWidth(.6);pdf.line(M,H-30,W-M,H-30);
- tx("QHLN · Solo informativo y de entretenimiento: no predice resultados. Cada número tiene 1 % por posición. +18 · Juega con responsabilidad.",M,H-18,7.2,false,GR);tx(i+" / "+np,W-M,H-18,7.5,false,GR,"right")}
+ tx("QHLN  /  Estadísticas históricas · Se excluyen los resultados preliminares. Solo mayores de 18 años.",M,H-18,7.2,false,GR);tx(i+" / "+np,W-M,H-18,7.5,false,GR,"right")}
 return {pdf,slug:P.slug}}
 async function qhlnInforme(o,btn){const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Generando…"}
-try{await lib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",()=>window.jspdf&&window.jspdf.jsPDF);
+try{await QHLNInformes.preparar();
 INFF=infFiltro();const R=infArma(o);if(!R)alert("No hay resultados en ese periodo"+(INFF.nom==="Todas"?".":" para el filtro «"+INFF.nom+"».")); else{R.pdf.save("qhln-informe-"+R.slug+(INFF.nom==="Todas"?"":"-"+INFF.nom.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-+$/,""))+".pdf");QL(u=>{u.uso.pdf=(u.uso.pdf||0)+1})}}
-catch(e){alert("No se pudo generar el PDF. Revisa tu conexión a internet e inténtalo de nuevo.")}
+catch(e){console.error(e);alert("No se pudo preparar el informe. Revisa los archivos de la aplicación.")}
 if(btn){btn.disabled=false;btn.textContent=old}}
 window.qhlnInforme=qhlnInforme;
 // ───── Mi jugada de la semana (Top 10 semanal): una columna por día y una casilla por sorteo, con su sigla ─────
@@ -907,19 +971,25 @@ let SWO={};function swO(d){if(SWO[d])delete SWO[d];else SWO[d]=1;vSem()}
 const du2=x=>new Date(x+"T12:00:00Z");
 // ───── Menú de descarga de todos los botones PDF: Día, 7 días, Mes anterior completo, Elegir un mes (+ la pantalla tal como se ve) ─────
 function dlClose(){const m=$("dlm");if(m)m.hidden=true}
+function posicionarPDF(m){
+ const r=m._b.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+ if(r.bottom<0||r.top>innerHeight){dlClose();return}
+ const top=r.bottom+6+h<=innerHeight?r.bottom+6:Math.max(8,r.top-h-6);
+ m.style.top=Math.min(top,Math.max(8,innerHeight-h-8))+"px";
+ m.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+"px"
+}
 function dlMenu(view,btn){let m=$("dlm");if(!m){m=document.createElement("div");m.id="dlm";m.setAttribute("role","menu");document.body.appendChild(m);
- document.addEventListener("pointerdown",e=>{if(!m.contains(e.target)&&!e.target.closest(".pdfb"))dlClose()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden){dlClose();if(m._b)m._b.focus()}});addEventListener("scroll",dlClose,{passive:true});addEventListener("resize",dlClose)}
+ document.addEventListener("pointerdown",e=>{if(!m.contains(e.target)&&!e.target.closest(".pdfb"))dlClose()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden){dlClose();if(m._b)m._b.focus()}});addEventListener("scroll",()=>{if(!m.hidden)posicionarPDF(m)},{passive:true});addEventListener("resize",()=>{if(!m.hidden)posicionarPDF(m)})}
  if(!m.hidden&&m._b===btn){dlClose();return}
  const d=DATE(),pm=mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7),mm=MESL[+pm.slice(5)-1];
- m.innerHTML=`<button type="button" role="menuitem" data-t="dia" class="dl">Día · ${fdm(d)}</button><button type="button" role="menuitem" data-t="7" class="dl">7 días (hasta el ${fdm(d)})</button><button type="button" role="menuitem" data-t="mesant" class="dl"${infFin(pm)<CAL0?" disabled":""}>Mes anterior completo · ${mm}</button>
- <label style="margin:2px 0 0">Elegir un mes<input type="month" id="dlmes" min="${CAL0.slice(0,7)}" max="${HOY.slice(0,7)}" value="${HOY.slice(0,7)}"></label><button type="button" role="menuitem" data-t="mes" class="dl">Descargar el mes elegido</button>
- <button type="button" role="menuitem" data-t="vista" class="dl" style="opacity:.85">Esta pantalla, tal como se ve</button>`;
- m._b=btn;m._v=view;m.hidden=false;const r=btn.getBoundingClientRect(),w=m.offsetWidth;m.style.top=Math.min(r.bottom+6,innerHeight-m.offsetHeight-8)+"px";m.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+"px";
+ m.innerHTML=`<button type="button" role="menuitem" data-t="vista" class="dl">${view==="comun"?"Cuadre del día en PDF":"Descargar esta vista"}</button><button type="button" role="menuitem" data-t="dia" class="dl">Estadísticas del día · ${fdm(d)}</button><button type="button" role="menuitem" data-t="7" class="dl">7 días (hasta el ${fdm(d)})</button><button type="button" role="menuitem" data-t="mesant" class="dl"${infFin(pm)<CAL0?" disabled":""}>Mes anterior completo · ${mm}</button>
+<label style="margin:2px 0 0">Elegir un mes<input type="month" id="dlmes" min="${CAL0.slice(0,7)}" max="${HOY.slice(0,7)}" value="${HOY.slice(0,7)}"></label><button type="button" role="menuitem" data-t="mes" class="dl">Descargar el mes elegido</button>`;
+ m._b=btn;m._v=view;m.hidden=false;posicionarPDF(m);
  m.onclick=e=>{const b=e.target.closest("button[data-t]");if(!b||b.disabled)return;const t=b.dataset.t,v=m._v,bt=m._b;
   if(t==="vista"){dlClose();dl(v,bt);return}
   const o={tipo:t,fecha:DATE()};if(t==="mes"){const x=($("dlmes").value||"");if(!/^\d{4}-\d{2}$/.test(x)){alert("Elige un mes.");return}o.mes=x}
   dlClose();qhlnInforme(o,b)};
- const f=m.querySelector("button:not(:disabled)");if(f)f.focus()}
+ const f=m.querySelector("button:not(:disabled)");if(f)f.focus({preventScroll:true})}
 const TOOLS={lista:"__comun__",plan:"__todas__",pale:"__pale__",tripleta:"__trip__",aciertos:"__aci__",semana:"__sem__",buscar:"__bus__",pdf:"__comun__"};
 function DEEP(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}const key=h.toLowerCase(),m=h.match(/^quiniela=(.+)$/i);
 if(m&&(D.s[m[1]]||NV2[m[1]])){sel.value=m[1];MODE="q"}else if(TOOLS[key]){sel2.value=TOOLS[key];MODE="t"}
@@ -945,38 +1015,7 @@ $("bt").innerHTML=`<p>Probamos el método con el pasado: en ${D.nb.toLocaleStrin
 document.addEventListener("keydown",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("role")==="button"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.click()}});
 function mark(root){[].forEach.call(root.querySelectorAll('[role=button]'),function(b){var o=parseFloat(b.style.opacity);if(!isNaN(o))b.setAttribute("aria-pressed",o>.6?"true":"false")})}
 ["ch","gc","gc2"].forEach(function(id){var e=document.getElementById(id);if(!e)return;mark(e);new MutationObserver(function(){mark(e)}).observe(e,{childList:true})})})();
-</script><script>class QhlnMachine extends HTMLElement {
- connectedCallback(){
- if(this.shadowRoot)return;
- const shadow=this.attachShadow({mode:'open'});
- shadow.innerHTML=`<style>:host{display:block;width:100%;max-width:400px;aspect-ratio:500/784}svg{display:block;width:100%;height:100%}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="440 0 500 784" role="img" aria-label="Máquina de lotería QHLN con bolitas doradas en movimiento"><defs><clipPath id="chamber"><path d="M538 210H833V575Q685 609 538 575Z"/></clipPath><radialGradient id="ball"><stop stop-color="#fffbd4" offset="0"/><stop stop-color="#efd37a" offset=".27"/><stop stop-color="#b58127" offset=".6"/><stop stop-color="#654014" offset=".82"/><stop stop-color="#dec16c" offset="1"/></radialGradient><clipPath id="sphere"><circle cx="0" cy="0" r="15"/></clipPath></defs><image href="maquina.webp" x="0" y="0" width="1338" height="784"/><g clip-path="url(#chamber)" id="balls"></g></svg>`;
- const group=shadow.getElementById('balls');
- const ns='http://www.w3.org/2000/svg';
- this.balls=Array.from({length:90},(_,i)=>{
- const g=document.createElementNS(ns,'g');
- g.innerHTML=`<circle r="15" fill="url(#ball)"/><g clip-path="url(#sphere)"><image href="bolas.webp" x="-630" y="-322" width="1338" height="784"/></g>`;
- group.append(g);return {g,phase:i*2.39996,speed:.65+(i%7)*.09,rx:66+(i%5)*13,scale:.78+(i%4)*.085};
- });
- this.time=0;this.last=0;this.raf=0;this.visible=false;this.running=true;
- this.reduce=matchMedia('(prefers-reduced-motion: reduce)');
- this.draw=()=>{for(const p of this.balls){const t=this.time*p.speed+p.phase;
- const x=686+p.rx*Math.sin(t)*(.85+.15*Math.cos(t*.5+p.phase));
- const y=394+165*Math.sin(t*1.37+p.phase*.61);
- p.g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${p.scale})`);}};
- // Solo pide cuadros mientras se ve, está encendida y la pestaña está abierta; si no, queda quieta y no gasta batería.
- this.kick=()=>{if(this.raf)return;if(this.visible&&this.running&&!this.reduce.matches&&!document.hidden)this.raf=requestAnimationFrame(this.frame);else this.last=0;};
- this.frame=(now)=>{this.raf=0;const dt=this.last?Math.min((now-this.last)/1000,.05):0;this.last=now;this.time+=dt*2;this.draw();this.kick();};
- this.observer=new IntersectionObserver(([entry])=>{this.visible=entry.isIntersecting;this.kick();});this.observer.observe(this);
- document.addEventListener('visibilitychange',this.kick);this.reduce.addEventListener?.('change',this.kick);
- this.draw();
- }
- pause(){this.running=false;} play(){this.running=true;this.kick();}
- disconnectedCallback(){cancelAnimationFrame(this.raf);this.raf=0;this.observer?.disconnect();document.removeEventListener('visibilitychange',this.kick);this.reduce.removeEventListener?.('change',this.kick);}
-}
-if(!customElements.get('qhln-machine'))customElements.define('qhln-machine',QhlnMachine);
-
-(function(){var k=document.querySelector(".tk");if(k&&"IntersectionObserver" in window)new IntersectionObserver(function(es){k.classList.toggle("lejos",!es[0].isIntersecting)}).observe(k)})();
-(function(){var b=document.getElementById("sfp"),m=document.getElementById("machine"),f=document.querySelector(".sf");if(!b||!m)return;
-b.addEventListener("click",function(){var p=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",p?"true":"false");b.textContent=p?"OFF":"ON";b.setAttribute("aria-label",p?"Reanudar animación":"Pausar animación");b.title=p?"Reanudar animación":"Pausar animación";f.classList.toggle("paused",p);if(m.pause){p?m.pause():m.play()}})})();
+</script><script>
 </script><script>(function(){var n=document.querySelector(".gn");if(!n)return;var b=n.querySelector(".gn-b");function c(){n.classList.remove("open");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(e){e.stopPropagation();var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});document.addEventListener("click",function(e){if(!n.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<script src="consulta.js"></script>
 </body></html>

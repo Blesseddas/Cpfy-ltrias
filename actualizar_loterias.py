@@ -22,6 +22,8 @@ import pandas as pd
 from scipy import stats
 from itertools import combinations
 import agente_loteria as A
+from pathlib import Path
+from publicacion import preparar_lote, hoy_rd
 
 BASE, DISC = "datos/quinielas.csv", "datos/discrepancias.csv"
 SUG, SEM = "datos/sugerencias.csv", "datos/semana.json"
@@ -43,14 +45,30 @@ def leer(ruta):
     return pd.read_csv(ruta, dtype=str, encoding="utf-8-sig").fillna("")
 
 
-def validar(n):
-    ok = re.fullmatch(r"\d{2}", n.Primero) and re.fullmatch(r"\d{2}", n.Segundo) and re.fullmatch(r"\d{2}", n.Tercero)
+def validar(n, permitidos=SORTEOS):
     try:
-        f = dt.date.fromisoformat(n.Fecha)
-        ok = ok and f <= dt.date.today()
-    except ValueError:
-        ok = False
-    return bool(ok) and n.Sorteo in SORTEOS
+        fecha = dt.date.fromisoformat(n.Fecha)
+    except (TypeError, ValueError):
+        return False
+    return (n.Fecha == fecha.isoformat() and fecha <= hoy_rd() and n.Sorteo in permitidos
+            and all(re.fullmatch("[0-9]{2}", x) for x in (n.Primero, n.Segundo, n.Tercero)))
+
+
+def fuentes_de(texto):
+    return {f.strip() for f in re.split(r"[,|]", texto) if f.strip()}
+
+
+def resultados_validos(base):
+    q = base[base.Sorteo.isin(SORTEOS)]
+    if q.duplicated(["Fecha", "Sorteo"]).any():
+        raise ValueError("Hay resultados repetidos para la misma fecha y sorteo")
+    conflicto = q.Estado == "Discrepancia"
+    if q.loc[conflicto, ["Primero", "Segundo", "Tercero"]].ne("").any().any():
+        raise ValueError("Una discrepancia abierta conserva premios en la base")
+    q = q[~conflicto]
+    if q.empty or not all(validar(r) for r in q.itertuples()):
+        raise ValueError("La base está vacía o contiene fechas o premios inválidos")
+    return q.sort_values("Fecha")
 
 
 def aplicar_correcciones():
@@ -58,36 +76,63 @@ def aplicar_correcciones():
     if not os.path.exists("correcciones.csv"):
         return 0
     base, disc, cor = leer(BASE), leer(DISC), leer("correcciones.csv")
+    if cor.duplicated(["Fecha", "Sorteo"]).any():
+        raise ValueError("Correcciones duplicadas")
     n = 0
     for r in cor.itertuples():
+        if not (validar(r, SORTEOS | {"Real Noche", "LoteDom Día"}) and r.Confianza.startswith("Resuelta")
+                and fuentes_de(r.Fuentes) and r.Evidencia.strip()):
+            raise ValueError(f"Corrección inválida: {r.Fecha}, {r.Sorteo}")
         m = (base.Fecha == r.Fecha) & (base.Sorteo == r.Sorteo)
-        fila = [r.Fecha, r.Sorteo, r.Primero, r.Segundo, r.Tercero, r.Confianza, str(len(r.Fuentes.split(" | "))), r.Fuentes]
+        fila = [r.Fecha, r.Sorteo, r.Primero, r.Segundo, r.Tercero, r.Confianza, str(len(fuentes_de(r.Fuentes))), r.Fuentes]
         if m.any() and list(base[m].iloc[0][COLS]) == fila:
             continue
         base = base[~m].reset_index(drop=True)
         base.loc[len(base)] = fila
         d = (disc.Fecha == r.Fecha) & (disc.Sorteo == r.Sorteo)
-        disc = disc[~d].reset_index(drop=True)
+        disc.loc[d & (disc.Confianza == "Pendiente"), "Confianza"] = "Cerrada por verificación"
         disc.loc[len(disc)] = [r.Fecha, r.Sorteo, r.Primero, r.Segundo, r.Tercero, r.Confianza.split("(")[-1].strip(")"), r.Evidencia]
         n += 1
     if n:
         base.sort_values(["Fecha", "Sorteo"])[COLS].to_csv(BASE, index=False, encoding="utf-8-sig")
-        disc.sort_values(["Fecha", "Sorteo"]).to_csv(DISC, index=False, encoding="utf-8-sig")
+        disc.drop_duplicates().sort_values(["Fecha", "Sorteo"]).to_csv(DISC, index=False, encoding="utf-8-sig")
     print(f"{n} correcciones aplicadas.")
     return n
 
 
-def importar():
+def entradas_csv():
+    return sorted(glob.glob("nuevos/*.csv") + glob.glob("historial_*.csv"))
+
+
+def archivar(archivos):
+    carpeta = Path("nuevos/procesados")
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for origen in map(Path, archivos):
+        destino = carpeta / f"{hoy_rd()}_{origen.name}"
+        i = 1
+        while destino.exists() and destino.read_bytes() != origen.read_bytes():
+            i += 1
+            destino = carpeta / f"{hoy_rd()}_{origen.stem}_{i}.csv"
+        os.replace(origen, destino)
+
+
+def importar(mover=True):
     # También toma los historial_*.csv que se subieron a la carpeta principal por error; al final se guardan en nuevos/procesados
-    archivos = sorted(glob.glob("nuevos/*.csv") + glob.glob("historial_*.csv"))
+    archivos = entradas_csv()
     if not archivos:
         print("Sin archivos nuevos."); return 0
     base, disc = leer(BASE), leer(DISC)
-    nuevos = pd.concat([leer(a) for a in archivos], ignore_index=True)
-    malos = nuevos[~nuevos.apply(validar, axis=1)]
-    if len(malos):
-        print(f"{len(malos)} filas inválidas descartadas:\n", malos.to_string())
-    nuevos = nuevos.drop(index=malos.index)
+    lotes = []
+    for archivo in archivos:
+        lote = leer(archivo)
+        if lote.empty or not set(COLS[:5] + ["Fuente"]).issubset(lote.columns):
+            raise ValueError(f"CSV vacío o incompleto: {archivo}")
+        lote["Fuente"] = lote.Fuente.str.strip()
+        for i, r in enumerate(lote.itertuples(), 2):
+            if not validar(r) or fuentes_de(r.Fuente) != {r.Fuente}:
+                raise ValueError(f"{archivo}, fila {i}: resultado o fuente inválidos")
+        lotes.append(lote)
+    nuevos = pd.concat(lotes, ignore_index=True)
     cambios = 0
     for (f, s), g in nuevos.groupby(["Fecha", "Sorteo"]):
         previo = base[(base.Fecha == f) & (base.Sorteo == s)]
@@ -96,30 +141,35 @@ def importar():
         obs = [(r.Primero, r.Segundo, r.Tercero, r.Fuente) for r in g.itertuples()]
         if len(previo) and previo.iloc[0].Primero:
             p = previo.iloc[0]
-            for nf in (p["Nombres de fuentes"] or "Base").split(", "):
+            if not fuentes_de(p["Nombres de fuentes"]):
+                raise ValueError(f"Falta la fuente del resultado anterior: {f}, {s}")
+            for nf in fuentes_de(p["Nombres de fuentes"]):
                 obs.append((p.Primero, p.Segundo, p.Tercero, nf))
         tripletas = {o[:3] for o in obs}
         fuentes = sorted({o[3] for o in obs})
-        if len(previo) and previo.iloc[0].Estado == "Discrepancia":
-            # discrepancia abierta: solo se cierra si 2+ fuentes distintas coinciden; si no, se deja como está
-            if not (len(tripletas) == 1 and len(fuentes) >= 2):
-                continue
-        if len(tripletas) == 1:
+        abierta = len(previo) and previo.iloc[0].Estado == "Discrepancia"
+        if len(tripletas) == 1 and (not abierta or len(fuentes) >= 2):
             p, sg, t = next(iter(tripletas))
             estado = "Coincide entre fuentes" if len(fuentes) > 1 else "Una fuente"
+            if abierta:
+                pendientes = (disc.Fecha == f) & (disc.Sorteo == s) & (disc.Confianza == "Pendiente")
+                disc.loc[pendientes, "Confianza"] = "Cerrada por coincidencia"
         else:
             p = sg = t = ""; estado = "Discrepancia"
-            for o in obs:
-                disc.loc[len(disc)] = [f, s, o[0], o[1], o[2], "Pendiente", f"Fuente {o[3]}: sin resolver"]
+            if abierta:
+                fuentes = sorted(set(fuentes) | fuentes_de(previo.iloc[0]["Nombres de fuentes"]))
+            for o in sorted(set(obs)):
+                disc.loc[len(disc)] = [f, s, *o[:3], "Pendiente", f"Fuente {o[3]}: sin resolver"]
         fila = [f, s, p, sg, t, estado, str(len(fuentes)), ", ".join(fuentes)]
+        if len(previo) == 1 and list(previo.iloc[0][COLS]) == fila:
+            continue
         base = base[~((base.Fecha == f) & (base.Sorteo == s))].reset_index(drop=True)
         base.loc[len(base)] = fila
         cambios += 1
     base.sort_values(["Fecha", "Sorteo"])[COLS].to_csv(BASE, index=False, encoding="utf-8-sig")
-    disc.to_csv(DISC, index=False, encoding="utf-8-sig")
-    os.makedirs("nuevos/procesados", exist_ok=True)
-    for a in archivos:
-        os.replace(a, "nuevos/procesados/" + dt.date.today().isoformat() + "_" + os.path.basename(a))
+    disc.drop_duplicates().to_csv(DISC, index=False, encoding="utf-8-sig")
+    if mover:
+        archivar(archivos)
     print(f"{cambios} sorteos actualizados.")
     return cambios
 
@@ -180,18 +230,26 @@ def seguimiento(q, sorteos):
     # el sábado termine (hora de Santo Domingo). Mientras tanto se sigue mostrando la semana actual.
     if domingo > hoy_rd():
         domingo -= dt.timedelta(days=7)
-    sem = json.load(open(SEM, encoding="utf-8")) if os.path.exists(SEM) else {}
+    sem = json.loads(Path(SEM).read_text(encoding="utf-8")) if os.path.exists(SEM) else {}
     if sem.get("inicio", "") > domingo.isoformat():   # ya se había fijado: no se vuelve atrás
         domingo = dt.date.fromisoformat(sem["inicio"])
     mismo = bool(sem) and sem.get("inicio") == domingo.isoformat()
-    # sem["nq"] = con cuántos sorteos se fijó. Si se fijó con otro conjunto (antes eran 13), se vuelve a fijar con los 29.
-    if not sem or not mismo or len(sem.get("numeros", [])) != 10 or sem.get("nq") != f"{len(sorteos)}-hist":
-        fijado = sem["fijado"] if mismo else (domingo - dt.timedelta(days=1)).isoformat()
+    # Una ampliacion del catalogo no modifica una lista ya fijada.
+    registro = semanas_guardadas().get(domingo.isoformat())
+    if mismo:
+        verificar_semana(sem)
+        if registro and registro["numeros"] != sem["numeros"]:
+            raise ValueError("La semana actual no coincide con el archivo. Revisar ambas copias.")
+    elif registro:
+        sem = registro
+        Path(SEM).write_text(json.dumps(sem), encoding="utf-8")
+    else:
+        fijado = (domingo - dt.timedelta(days=1)).isoformat()
         qq = q[q.Fecha <= fijado]
         pt = pd.concat([A.puntuar(qq[qq.Sorteo == s_][["Primero", "Segundo", "Tercero"]].values)["puntaje"] for s_ in sorteos], axis=1)
         sem = {"inicio": domingo.isoformat(), "fijado": fijado,
                "numeros": list(pt.mean(axis=1).sort_values(ascending=False).head(10).index), "nq": f"{len(sorteos)}-hist"}
-        json.dump(sem, open(SEM, "w", encoding="utf-8"))
+        Path(SEM).write_text(json.dumps(sem), encoding="utf-8")
     fin = (dt.date.fromisoformat(sem["inicio"]) + dt.timedelta(days=6)).isoformat()
     w = q[(q.Fecha > sem["fijado"]) & (q.Fecha <= fin) & (q.Sorteo.isin(SORTEOS))]   # la semana se sigue en los 29 sorteos
     apar = [[r.Fecha, r.Sorteo, j + 1, n] for r in w.itertuples()
@@ -199,16 +257,38 @@ def seguimiento(q, sorteos):
     return aci, dict(sem, fin=fin, n=len(w), apar=apar)
 
 
+def verificar_semana(fila):
+    nums = fila["numeros"]
+    dia = dt.date.fromisoformat(fila["inicio"])
+    if (dia.weekday() != 6 or dt.date.fromisoformat(fila["fijado"]) != dia - dt.timedelta(days=1)
+            or not isinstance(nums, list) or len(nums) != 10
+            or not all(isinstance(n, str) and re.fullmatch("[0-9]{2}", n) for n in nums)
+            or len(set(nums)) != 10):
+        raise ValueError("Semana registrada incorrecta. Revisar antes de continuar.")
+
+
+def semanas_guardadas():
+    out = {}
+    if Path(SEMS).is_file():
+        for fila in json.loads(Path(SEMS).read_text(encoding="utf-8")):
+            verificar_semana(fila)
+            if fila["inicio"] in out:
+                raise ValueError("Semana duplicada en el archivo")
+            out[fila["inicio"]] = fila
+    return out
+
+
 def historial_semanas(q, sem):
     """Top 10 de cada semana anterior, para recorrerlas en la página. Las que el robot fijó a tiempo salen como
     registradas (t="R"); las de antes se reconstruyen con los datos hasta el sábado previo (t="X", retrospectivo).
     Empiezan cuando alguna quiniela llega a A.MIN_HIST sorteos: antes no hay datos suficientes para fijar los 10."""
-    regs = json.load(open(SEMS, encoding="utf-8")) if os.path.exists(SEMS) else []
-    regs = [x for x in regs if x.get("nq") == sem.get("nq")]   # las fijadas con las 13 de antes se rehacen con los 29
-    if not any(r["inicio"] == sem["inicio"] for r in regs):
-        regs.append({k: sem[k] for k in ("inicio", "fijado", "numeros", "nq")})
-        json.dump(regs, open(SEMS, "w", encoding="utf-8"))
-    regs = {r["inicio"]: r for r in regs}
+    verificar_semana(sem)
+    regs = semanas_guardadas()
+    if sem["inicio"] not in regs:
+        regs[sem["inicio"]] = {k: sem.get(k) for k in ("inicio", "fijado", "numeros", "nq")}
+        Path(SEMS).write_text(json.dumps(list(regs.values())), encoding="utf-8")
+    elif regs[sem["inicio"]]["numeros"] != sem["numeros"]:
+        raise ValueError("Dos listas distintas para la misma semana")
     qn = sorted(SORTEOS)
     listos = [g.Fecha.iloc[A.MIN_HIST - 1] for _, g in q.groupby("Sorteo") if len(g) >= A.MIN_HIST]
     if not listos:
@@ -252,9 +332,7 @@ def historial_dias(q):
 
 
 def reconstruir():
-    q = leer(BASE)
-    q = q[q.Sorteo.isin(SORTEOS)]   # solo los 29 sorteos (LoteDom y Real Noche quedan en el archivo pero no se usan)
-    q = q[(q.Primero != "") & (q.Tercero != "")].sort_values("Fecha")
+    q = resultados_validos(leer(BASE))
     res, esp, n = A.backtest(q)
     out, nv = {}, {}
     for s, g in q.groupby("Sorteo"):
@@ -271,7 +349,7 @@ def reconstruir():
             out[s].update(corto=True, desde=g.Fecha.min())
     aci, sem = seguimiento(q, list(out))
     semh = historial_semanas(q, sem)
-    q["dow"] = pd.to_datetime(q.Fecha).dt.dayofweek
+    q["dow"] = pd.to_datetime(q.Fecha).dt.day_of_week
     allc = pd.concat([q[c] for c in ["Primero", "Segundo", "Tercero"]]).value_counts().reindex(A.NUMS, fill_value=0)
     pc = pd.Series([tuple(sorted(c)) for r in q[["Primero", "Segundo", "Tercero"]].values
                     for c in combinations(r, 2)]).value_counts()
@@ -284,11 +362,14 @@ def reconstruir():
              pair_top=[(a + "-" + b, int(v)) for (a, b), v in pc.head(3).items()],
              pair_exp=round(len(q) * 3 / (100 * 99 / 2), 1), dow=dp, total=len(q),
              desde=q.Fecha.min(), actualizado=q.Fecha.max(), aci=aci, sem=sem, semh=semh, nv=nv, hist=historial_dias(q))
-    html = open("plantilla_app.html", encoding="utf-8").read().replace("__DATA__", json.dumps(D, separators=(",", ":")))
-    json.dump(aci.get("rec", {}), open("recientes.json", "w", encoding="utf-8"), separators=(",", ":"))   # resultados de los últimos días: el dashboard los usa para cerrar jugadas pendientes
-    open("app.html", "w", encoding="utf-8").write(html)   # las fechas y el total se pintan desde los datos (D.desde, D.actualizado, D.total)
+    plantilla = Path("plantilla_app.html").read_text(encoding="utf-8")
+    if plantilla.count("__DATA__") != 1:
+        raise ValueError("Se esperaba un marcador __DATA__ en la plantilla")
+    html = plantilla.replace("__DATA__", json.dumps(D, separators=(",", ":"), allow_nan=False))
+    Path("recientes.json").write_text(json.dumps(aci["rec"], separators=(",", ":")), encoding="utf-8")
+    Path("app.html").write_text(html, encoding="utf-8")   # las fechas y el total se pintan desde los datos (D.desde, D.actualizado, D.total)
     sincronizar_portada(D)
-    escribir_lista(D)   # al final: si fallara, la app y la portada ya quedaron al día
+    escribir_lista(D)
     print(f"App regenerada: {len(q)} sorteos hasta {D['actualizado']}.")
 
 
@@ -345,11 +426,37 @@ def listas_dia(D, d):
     return {k: L[k] for k in NOMBRES}
 
 
+VERSIONES = "datos/listas.jsonl"
+
+
+def guardar_version(lista, origen):
+    """Conservar cambios de la lista diaria sin atribuirle una fecha de publicacion."""
+    archivo = Path(VERSIONES)
+    if archivo.exists():
+        with archivo.open(encoding="utf-8") as f:
+            ultima = None
+            for linea in f:
+                ultima = linea
+        if ultima:
+            if not ultima.endswith("\n"):
+                raise ValueError("Revisar el final del archivo de listas antes de continuar")
+            if json.loads(ultima)["lista"] == lista:
+                return
+    fila = dict(observada_utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                origen=origen, lista=lista)
+    with archivo.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(fila, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
 def escribir_lista(D):
     """lista.json: las listas para el día siguiente al último con resultados ("para"), así sw.js arma «Tu lista de hoy» sin abrir la app."""
     base = D["actualizado"]; para = (dt.date.fromisoformat(base) + dt.timedelta(days=1)).isoformat()
-    json.dump(dict(para=para, base=base, listas=listas_dia(D, para), nombres=NOMBRES),
-              open("lista.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    lista = dict(para=para, base=base, listas=listas_dia(D, para), nombres=NOMBRES)
+    if Path("lista.json").exists():
+        previa = json.loads(Path("lista.json").read_text(encoding="utf-8-sig"))
+        guardar_version(previa, "previa")
+    guardar_version(lista, "generada")
+    Path("lista.json").write_text(json.dumps(lista, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Lista del {para} guardada en lista.json.")
 
 
@@ -360,16 +467,31 @@ def sincronizar_portada(D):
         return
     f = lambda x: x[8:10] + "/" + x[5:7] + "/" + x[0:4]
     vals = {"total": f"{D['total']:,}", "redondo": f"{round(D['total'], -2):,}", "desde": f(D["desde"]), "hasta": f(D["actualizado"])}
-    h = open("index.html", encoding="utf-8").read()
+    h = Path("index.html").read_text(encoding="utf-8")
     for k, v in vals.items():
         h = re.sub(r'(data-q="%s"[^>]*>)[^<]*(<)' % k, lambda m: m.group(1) + v + m.group(2), h)
-    open("index.html", "w", encoding="utf-8").write(h)
+    # Completar la copia local con el corte de la misma fecha, sin reescribir
+    # resultados del archivo ni introducir nuevos valores en las estadisticas.
+    copia = {f: dict(v) for f, v in D["aci"]["rec"].items()}
+    hoy = Path("hoy.json")
+    if hoy.is_file():
+        try:
+            corte = json.loads(hoy.read_text(encoding="utf-8-sig"))
+        except (ValueError, OSError):
+            corte = {}
+        if (isinstance(corte, dict) and corte.get("fecha") == D["actualizado"]
+                and isinstance(corte.get("r"), dict) and not corte.get("pre")):
+            for sorteo, numeros in corte["r"].items():
+                if (sorteo in SORTEOS and isinstance(numeros, list) and len(numeros) == 3
+                        and all(isinstance(n, str) and re.fullmatch("[0-9]{2}", n) for n in numeros)):
+                    copia.setdefault(corte["fecha"], {}).setdefault(sorteo, numeros)
+    recientes = json.dumps(copia, separators=(",", ":")).replace("<", r"\u003c")
+    Path("corte-local.js").write_text("window.QHLNCorte=" + recientes + ";\n", encoding="utf-8")
+    h = re.sub(r'(<script id="portada-base" type="application/json">).*?(</script>)',
+               lambda m: m[1] + recientes + m[2], h, flags=re.S)
+    Path("index.html").write_text(h, encoding="utf-8")
     print("Portada sincronizada:", vals)
 
-
-def hoy_rd():
-    """Fecha de hoy en Santo Domingo (UTC-4, sin horario de verano)."""
-    return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=4)).date()
 
 def alarmas(base, hoy):
     """Fallos que la fecha más reciente no deja ver: una quiniela parada, una fuente caída o muchas contradicciones.
@@ -385,22 +507,35 @@ def alarmas(base, hoy):
         if not rec["Nombres de fuentes"].str.contains(f, regex=False).any():
             out.append(f"La fuente {f} no ha traído nada en los últimos 4 días")
     n = int(((b.Estado == "Discrepancia") & (b.Fecha >= dia(7))).sum())
-    if n >= 3:
-        out.append(f"{n} sorteos de los últimos 7 días tienen resultados distintos según la fuente")
+    if n:
+        out.append(f"Discrepancias pendientes en los últimos 7 días: {n}")
     return out
 
+def main(solo_app=False):
+    archivos = [] if solo_app else entradas_csv()
+    salidas = [BASE, DISC, SUG, SEM, SEMS, VERSIONES, "app.html", "recientes.json", "lista.json"]
+    if Path("index.html").exists():
+        salidas.extend(["index.html", "corte-local.js"])
+    entradas = [BASE, DISC, SUG, SEM, SEMS, VERSIONES, "lista.json", "index.html", "plantilla_app.html", "correcciones.csv", "hoy.json"]
+    with preparar_lote(entradas + archivos, salidas):
+        aplicar_correcciones()
+        if archivos:
+            importar(mover=False)
+        reconstruir()
+        base = leer(BASE)
+        hoy = hoy_rd()
+        ult = dt.date.fromisoformat(resultados_validos(base).Fecha.max())
+        avisos = alarmas(base, hoy)
+        atraso = (hoy - ult).days
+        if atraso > 2:
+            avisos.append(f"Los datos llevan {atraso} días sin actualizarse (último: {ult}).")
+    if archivos:
+        archivar(archivos)
+    if avisos:
+        print("ALERTA:\n- " + "\n- ".join(avisos))
+        return 2  # lote completo, pero requiere revisión
+    return 0
+
+
 if __name__ == "__main__":
-    aplicar_correcciones()
-    if "--solo-app" not in sys.argv:
-        importar()
-    reconstruir()
-    # Autovigilancia: si los datos llevan más de 2 días sin avanzar, falla a propósito
-    # para que GitHub envíe un correo de aviso al dueño del repositorio.
-    ult = dt.date.fromisoformat(leer(BASE).query("Primero != ''").Fecha.max())
-    atraso = (dt.date.today() - ult).days
-    if atraso > 2:
-        print(f"ALERTA: los datos llevan {atraso} días sin actualizarse (último: {ult}).")
-        sys.exit(2)
-    avisos = alarmas(leer(BASE), hoy_rd())
-    if avisos:   # los datos ya quedaron guardados: se marca en rojo solo para que GitHub avise por correo
-        print("ALERTA:\n- " + "\n- ".join(avisos)); sys.exit(2)
+    sys.exit(main("--solo-app" in sys.argv))

@@ -1,0 +1,61 @@
+/* Panel de horarios. Las dos cifras de cada unidad ocupan casillas de ancho fijo. */
+#cd{container:horarios / inline-size;display:block;min-width:0;color:var(--text,#141c32);font:500 1rem/1.35 var(--f-texto)}
+#cd *,#cd *::before,#cd *::after{box-sizing:border-box}
+#cd [hidden],#pop [hidden]{display:none!important}
+#cd button{appearance:none;cursor:pointer;margin:0;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:none;text-transform:none;letter-spacing:0;color:inherit;font:600 1rem/1.3 var(--f-texto);transform:none}
+#cd button:focus-visible,#pop button:focus-visible{outline:3px solid #3668d5;outline-offset:3px}
+#cd .hr-hero{display:flex;align-items:center;justify-content:space-between;gap:26px;background:linear-gradient(110deg,#0d1730,#182c51);border-radius:16px;color:#fff;padding:25px clamp(20px,4cqi,46px)}
+#cd .hr-info{display:grid;gap:5px;min-width:0;color:#d6dff1;font-size:1rem}
+#cd #hr-title{display:flex;align-items:center;gap:9px;color:var(--gold,#ffcf42);font-size:.85rem;font-weight:700;letter-spacing:.055em;text-transform:uppercase}
+#cd #hr-title::before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
+#cd #nxn{font:700 clamp(22px,3.5cqi,30px)/1.15 var(--f-texto);color:white;letter-spacing:-.02em;overflow-wrap:anywhere}
+#cd #hr-close{font-size:.91rem}
+#cd #nxt{display:flex;align-items:flex-start;justify-content:center;gap:.1em;font:520 clamp(40px,7cqi,68px)/1 var(--f-texto);font-variant-numeric:tabular-nums;color:white;letter-spacing:0}
+#cd .hr-pair{display:grid;justify-items:center;gap:7px}
+#cd .hr-pair>span{display:flex}
+#cd .hr-pair i{display:block;width:.635em;text-align:center;font:inherit}
+#cd .hr-pair small{font:600 .76rem/1.15 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:#c7d4ea}
+#cd .hr-sep{color:#8398bc;width:.3em;text-align:center;line-height:.88}
+#cd .hr-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:20px 0 14px}
+#cd .hr-nav [role=group]{display:flex;gap:4px;border-radius:12px;background:#f0f3f9;padding:4px;max-width:100%}
+#cd .hr-nav button{border:0;padding:8px 17px;background:transparent;color:#455573;font-size:.95rem;border-radius:9px}
+#cd .hr-nav button[aria-pressed=true]{background:#fff;color:#152d59;box-shadow:0 1px 4px #20355724}
+#cd #hr-count,#cd #hr-empty,#cd .hr-foot{font-size:.91rem;color:#52637a}
+#cd #hr-empty{padding:14px 0}
+#cd #hr-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#cd .hr-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:5px 10px;text-align:left;padding:16px;align-content:start;background:#fff}
+#cd .hr-name{grid-column:1/-1;font-weight:700;font-size:1.07rem;overflow-wrap:anywhere}
+#cd .hr-time{align-self:center;color:#4d5b71;font-weight:500;font-size:.93rem}
+#cd .hr-counter,#pop #pt2{font:560 1.34rem/1.2 var(--f-texto);font-variant-numeric:tabular-nums;letter-spacing:.01em;color:#163f92;min-width:4.5em;text-align:right}
+#cd .hr-status{grid-column:1/-1;font-size:.87rem;color:#445679;font-weight:500}
+#cd .hr-card.hr-done{background:#f7f9fc}
+#cd .hr-done .hr-counter{font-size:.94rem;line-height:1.7;color:#53627b}
+#cd #hr-more{display:block;margin:14px auto 0;padding:10px 26px;color:#20469e;font-weight:650}
+#cd .hr-foot{margin:18px 0;line-height:1.5}
+#pop #pt2{font-size:clamp(31px,11vw,49px);min-width:0;text-align:center;padding:10px 0}
+#pop #pn{line-height:1.15}
+#pop #ph,#pop #ps{font:500 1rem/1.4 var(--f-texto);color:#455570}
+#pop #px{margin-top:8px}
+#hrs label{min-width:0}
+#hrs input[type=time]{min-width:112px;max-width:146px;flex-shrink:0}
+@media(hover:hover){#cd .hr-card:hover,#cd #hr-more:hover{border-color:#8da6da;background:#f6f9ff}
+#cd .hr-nav button:hover{color:#173e9b}}
+@container horarios (max-width:830px){#cd #hr-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container horarios (max-width:585px){
+ #cd .hr-hero{flex-direction:column;align-items:stretch;gap:18px;padding:20px 14px}
+ #cd .hr-info{text-align:center;justify-items:center}
+ #cd #nxt{font-size:clamp(32px,15cqi,54px)}
+ #cd #hr-list{grid-template-columns:1fr;gap:9px}
+ #cd .hr-nav{margin:16px 0 10px;gap:6px}
+ #cd .hr-nav [role=group]{width:100%;gap:2px}
+ #cd .hr-nav button{flex:1 1 auto;padding:7px 5px;font-size:.9rem}
+ #cd #hr-count{margin-left:auto;font-size:.85rem}
+ #cd .hr-card{padding:13px 16px}
+}
+@container horarios (max-width:310px){
+ #cd .hr-nav button{font-size:.85rem;padding-inline:3px}
+ #cd .hr-card{padding:12px;column-gap:5px}
+ #cd .hr-time{font-size:.88rem}
+ #cd .hr-counter{font-size:1.18rem}
+}
+@media(max-width:440px){#hrs{grid-template-columns:minmax(0,1fr)}#hrs label{display:grid;grid-template-columns:minmax(0,1fr) auto}#hrs input[type=time]{max-width:125px}}

@@ -1,0 +1,97 @@
+/* Lista y cuadre. Las tres columnas comparten el mismo corte. */
+.interior #cmt{padding:clamp(11px,2.2vw,26px);white-space:normal;overflow:visible}
+#cmt .balance-top,#cmt .titulo-dia,#cmt .saldo-final{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#cmt .balance-top{margin-bottom:17px}
+.balance-top strong{font-size:21px;letter-spacing:-.04em;margin-right:7px}
+.balance-top small,.titulo-dia span{color:#50617d;font-size:14px;font-weight:510}
+#cmt .balance-top a,#cmt .saldo-aviso button{font-size:14px;color:#2149a3;font-weight:660;text-decoration:none;border:0;background:none;padding:6px 0}
+#cmt .saldo-aviso{padding:13px 16px;border:1px solid #f2d590;color:#694409;font-size:14px;background:#fff8e4;border-radius:12px;margin-bottom:16px;line-height:1.5}
+#cmt .saldo-aviso b{display:block}
+#cmt .saldo-aviso button{margin-left:5px;padding:0;text-decoration:underline}
+#cmt table.tabla-cuentas{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;line-height:1.3;font-size:14px}
+#cmt .tabla-cuentas :is(td,th){padding:14px 7px;vertical-align:middle;text-align:left;white-space:normal;overflow-wrap:anywhere;border:0;border-bottom:1px solid #e6eaf1}
+#cmt .tabla-cuentas th{font-size:13px;padding-block:12px}
+#cmt th:nth-child(1){width:17%;border-radius:10px 0 0 10px}
+#cmt th:nth-child(2){width:19%}
+#cmt th:nth-child(3){width:18%}
+#cmt th:last-child{border-radius:0 10px 10px 0}
+#cmt .tabla-cuentas :is(td,th):nth-child(n+4){text-align:right}
+#cmt .tabla-cuentas tr:has(.espera){background:#fffcf4}
+#cmt .fila-nombre{display:grid;justify-items:start;gap:4px}
+#cmt .fila-nombre b,#cmt .precio-num b{font-weight:660}
+#cmt .fila-nombre small{font-size:12px;color:#62718b}
+#cmt .fila-nombre small.espera{color:#88490a}
+#cmt .fila-nombre .sw{display:inline-flex;margin-top:4px;align-items:center}
+#cmt .fila-resultados{display:flex;align-items:center;gap:4px}
+#cmt .premio-input{display:grid;text-align:center;justify-items:center;gap:3px;font-size:14px;min-width:0}
+#cmt .premio-input small{font-weight:500;color:#586581;font-size:11px}
+#cmt .premio-input input{box-sizing:border-box;font:640 15px/1.1 var(--f-texto);border:1px solid #ccd6e6;text-align:center;background:#fff;min-width:0;width:100%;max-width:42px;border-radius:9px;padding:7px 2px;height:37px}
+#cmt .premio-input input.coincide{background:#fff2bf;border-color:#e8c04d;color:#593301}
+#cmt .precio-num{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#cmt .precio-num select{font-size:13px;width:59px;min-height:32px;padding:3px 4px}
+#cmt .real-num{padding:0;background:none;border:0;border-radius:0;margin:4px 0 0;box-shadow:none}
+#cmt details.real-num summary,#cmt .real-num button{font-size:12px;color:#2a4fa8;letter-spacing:0;font-weight:580;min-height:22px;padding:3px 0;border:0;background:none}
+#cmt .real-num label{font-size:12px;display:block}
+#cmt .real-num input{display:block;max-width:125px;width:100%;padding:4px;border:1px solid #b7c5de;min-height:32px;font-size:14px}
+#cmt .importe-fila{font-variant-numeric:tabular-nums;display:grid;font-size:14px;letter-spacing:-.02em;gap:5px}
+#cmt .importe-fila b{font-weight:640}
+#cmt .importe-fila small{color:#637089;font-size:11px}
+#cmt .importe-fila strong{display:block;color:#344462;font-size:13px;font-weight:580}
+#cmt .sube,#cmt .importe-fila .sube{color:#087156}
+#cmt .baja,#cmt .importe-fila .baja{color:#b02943}
+#cmt .sin-juego .fila-nombre>b{color:#6e7c93}
+#cmt .cierre-dia{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(15px,3vw,36px);margin:25px 0 16px;padding:clamp(16px,2vw,25px);border:1px solid #dce3ee;background:linear-gradient(135deg,#f5f8ff,#fbfcff);border-radius:18px;scroll-margin-top:88px}
+#cmt .titulo-dia{margin:0 0 16px}
+#cmt .titulo-dia h3{font-size:21px;padding:0;letter-spacing:-.035em;font-weight:720;margin:0}
+#cmt .bolas-lista{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:340px}
+#cmt .bolas-lista span{border-radius:10px;background:#fff;box-shadow:0 2px 4px #20366507,inset 0 -1px 0 #d5dff0;border:1px solid #d9e2f0;display:grid;place-content:center;font:670 clamp(16px,1.4vw,19px)/1 var(--f-texto);height:38px;color:#162e5d;font-variant-numeric:tabular-nums;letter-spacing:.015em}
+#cmt .bolas-lista.larga span{font-size:15px;height:30px}
+#cmt :is(.neto-dia,.gasto-dia){display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #dfe5ef;padding:12px 0}
+#cmt :is(.neto-dia,.gasto-dia)>div{display:grid;gap:3px;min-width:0;align-content:start}
+#cmt :is(.neto-dia,.gasto-dia) span{font-size:14px;color:#4a5973;font-weight:510}
+#cmt :is(.neto-dia,.gasto-dia) b{font:660 clamp(17px,1.7vw,23px)/1.15 var(--f-texto);letter-spacing:-.035em;overflow-wrap:anywhere}
+#cmt .saldo-final{background:radial-gradient(ellipse at 88% 170%,#334f9b,#122344 78%);padding:16px 19px;color:white;border-radius:12px;font-size:16px;margin-top:3px}
+#cmt .saldo-final b{color:#ffda65;letter-spacing:-.035em;font:720 clamp(23px,2.1vw,30px)/1.1 var(--f-texto);overflow-wrap:anywhere}
+#cmt .balance-dia p,#cmt .reglas-dia p{font-size:13px;line-height:1.45;color:#53637e;margin:11px 0 0}
+#cmt .reglas-dia summary{font-size:15px;color:#2e466e;cursor:pointer}
+@media(max-width:920px){
+ #cmt :is(.tabla-cuentas,.tabla-cuentas tbody){display:block;width:100%}
+ #cmt .tabla-cuentas tr:first-child{display:none}
+ #cmt .tabla-cuentas tr:has(td){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 7px;border:1px solid #dbe2ef;border-radius:14px;margin:0 0 12px;padding:14px}
+ #cmt .tabla-cuentas tr td,#cmt .tabla-cuentas tr td:nth-child(n+4){padding:0;border:0;text-align:left;display:block;width:100%;min-width:0}
+ #cmt .tabla-cuentas tr td:nth-child(n+4){border-top:1px solid #e1e6ef;padding-top:9px}
+ #cmt .tabla-cuentas td::before{display:block;content:attr(data-l);text-transform:none;letter-spacing:0;color:#556783;font-weight:540;font-size:12px;margin-bottom:5px}
+ #cmt .tabla-cuentas tr td:nth-child(-n+2)::before{display:none}
+ #cmt .premio-input input{max-width:43px;font-size:16px}
+}
+@media(max-width:720px){
+ #cmt .cierre-dia{grid-template-columns:1fr}
+ #cmt .bolas-lista{max-width:none}
+}
+@media(max-width:570px){
+ #cmt .tabla-cuentas tr:has(td){grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px 8px}
+ #cmt .tabla-cuentas tr td:first-child{grid-column:1/-1}
+ #cmt .fila-nombre{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px}
+ #cmt .fila-nombre .sw{margin:0 0 0 auto}
+ #cmt .tabla-cuentas tr td:nth-child(n+4){display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;padding:8px 0 0;gap:4px;flex-wrap:wrap}
+ #cmt .tabla-cuentas tr td:nth-child(n+4)::before{margin:0}
+ #cmt .importe-fila{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+ #cmt .importe-fila small{text-align:right}
+ #cmt .cierre-dia{padding:12px}
+ #cmt :is(.neto-dia,.gasto-dia){grid-template-columns:1fr;gap:8px}
+ #cmt :is(.neto-dia,.gasto-dia)>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ #cmt .tabla-cuentas .precio-num select{min-width:53px}
+}
+@media(max-width:720px){.interior.plantilla_app #cmt.abreviada>table>tbody>tr:nth-child(n+6):has(td){display:none!important}}
+.interior #dlm{width:min(310px,94vw);min-width:0;border-radius:16px;max-height:calc(100dvh - 20px);overflow:auto;box-shadow:0 15px 50px #0d1d4033;border:1px solid #d7dfea;padding:10px}
+.interior #dlm button{white-space:normal;min-height:40px;flex-shrink:0;font-size:14px;text-align:left;justify-content:start;color:#1c3154;background:white;border:1px solid transparent}
+.interior #dlm button:hover{background:#edf3ff}
+.interior #dlm [data-t=vista]{color:white;background:#172e60;border:0}
+.interior #dlm [data-t=vista]:hover{background:#29519f}
+.interior #dlm label{padding:7px 10px 0;color:#53617b;font-size:13px}
+.interior #dlm input{padding:6px;margin-top:4px;border-radius:7px}
+.interior #cmt .bolas-lista{max-width:100%}
+@media(min-width:920px){
+ #cmt .titulo-dia span{font-size:13px}
+ #cmt .bolas-lista{gap:9px}
+}

@@ -14,6 +14,7 @@ Escribe nuevos/AAAA-MM-DD_loteriadela1.csv. No escribe nada si falla.
 """
 import sys, os, io, re, csv, datetime as dt, urllib.request
 import pandas as pd
+from publicacion import archivo_atomico, hoy_rd
 
 MAPA = {  # (loteria_key, juego_nombre, sesion) -> sorteo canónico
     ("la-primera", "Quiniela", "dia"): "La Primera Día", ("la-primera", "Quiniela", "noche"): "La Primera Noche",
@@ -29,23 +30,23 @@ def procesar(df, dias=7):
     df = df.dropna(subset=["posicion_1", "posicion_2", "posicion_3"]).copy()
     df["sorteo"] = [MAPA.get(k) or nombre_extra(*k) for k in zip(df.loteria_key, df.juego_nombre, df.sesion)]
     df = df[df.sorteo.notna()]
-    desde = (dt.date.today() - dt.timedelta(days=dias)).isoformat()
+    desde = (hoy_rd() - dt.timedelta(days=dias)).isoformat()
     # Anguila y Americanas (sorteos nuevos en la base): además de los últimos días, se rellena cualquier hueco de los últimos 200 días
     # (así, si el robot falla unos días, no quedan sorteos sin resultado). Lo ya guardado en la base no se vuelve a escribir.
     tengo = set()
     if os.path.exists("datos/quinielas.csv"):
         b = pd.read_csv("datos/quinielas.csv", dtype=str, encoding="utf-8-sig").fillna("")
         tengo = set(zip(b.Fecha[b.Primero != ""], b.Sorteo[b.Primero != ""]))
-    lejos = (dt.date.today() - dt.timedelta(days=200)).isoformat()
+    lejos = (hoy_rd() - dt.timedelta(days=200)).isoformat()
     nuevo = df.loteria_key.isin(["anguila", "americanas"]) & (df.fecha >= lejos) & ~pd.Series([(f, s) in tengo for f, s in zip(df.fecha, df.sorteo)], index=df.index)
-    df = df[(df.fecha >= desde) | nuevo]
+    df = df[((df.fecha >= desde) | nuevo) & (df.fecha <= hoy_rd().isoformat())]
     # Leidsa: los domingos el sorteo es el de las 3:55 pm ('dia'); el 'noche' del domingo es ambiguo
-    dom = pd.to_datetime(df.fecha).dt.dayofweek == 6
+    dom = pd.to_datetime(df.fecha).dt.day_of_week == 6
     quitar = (df.loteria_key == "leidsa") & ((dom & (df.sesion == "noche")) | (~dom & (df.sesion == "dia")))
     df = df[~quitar]
     for c in ["posicion_1", "posicion_2", "posicion_3"]:
-        df = df[df[c].str.fullmatch(r"\d{2}")]
-    return df
+        df = df[df[c].str.fullmatch(r"[0-9]{2}")]
+    return df.drop_duplicates(["fecha", "sorteo", "posicion_1", "posicion_2", "posicion_3"])
 
 
 # Anguila (15 quinielas, de 8 AM a 10 PM) y Americanas (4): entran como sorteos normales, igual que las dominicanas.
@@ -63,12 +64,17 @@ def nombre_extra(k, j, ses):
 
 
 def guardar(df):
+    if df.empty:
+        raise ValueError("Lotería de la 1 no produjo resultados válidos")
+    for fecha in df.fecha.unique():
+        if dt.date.fromisoformat(fecha).isoformat() != fecha or fecha > hoy_rd().isoformat():
+            raise ValueError("Fecha inválida o futura")
     os.makedirs("nuevos", exist_ok=True)
     for fecha, g in df.groupby("fecha"):
         ruta = f"nuevos/{fecha}_loteriadela1.csv"
-        with open(ruta, "w", newline="", encoding="utf-8") as fh:
+        with archivo_atomico(ruta, newline="", encoding="utf-8") as fh:
             w = csv.writer(fh); w.writerow(["Fecha", "Sorteo", "Primero", "Segundo", "Tercero", "Fuente"])
-            for r in g.drop_duplicates(["sorteo"]).itertuples():
+            for r in g.itertuples():
                 w.writerow([fecha, r.sorteo, r.posicion_1, r.posicion_2, r.posicion_3, "Lotería de la 1"])
     print(f"{df.fecha.nunique()} fechas, {len(df)} sorteos")
 
@@ -76,7 +82,7 @@ def guardar(df):
 def desde_json(dias):
     """Plan B si el CSV no baja: el mismo JSON que lee el navegador en vivo.js (datos abiertos de loteriadela1.com)."""
     import json
-    f = (dt.date.today() - dt.timedelta(days=dias)).isoformat()
+    f = (hoy_rd() - dt.timedelta(days=dias)).isoformat()
     req = urllib.request.Request("https://loteriadela1.com/datos/sorteos.json?desde=" + f, headers={"User-Agent": "Mozilla/5.0 (CapafyBot)"})
     j = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace"))
     filas = []
@@ -126,8 +132,6 @@ if __name__ == "__main__":
                 fuente = (fuente + " + " if fuente else "") + "manual " + os.path.basename(ruta)
         except Exception as e:
             errores.append(f"manual {ruta}: {e!r}")
-    if todo is not None and len(todo):
-        todo = todo.drop_duplicates(["fecha", "loteria_key", "juego_nombre", "sesion"], keep="last")
     if todo is None or not len(todo):
         diagnostico(["fuente: NINGUNA"] + errores)
         print("No se pudo leer Lotería de la 1:", errores); sys.exit(1)
