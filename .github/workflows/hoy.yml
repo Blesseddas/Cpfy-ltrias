@@ -11,6 +11,8 @@ concurrency:
 jobs:
   hoy:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +32,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Resultados de hoy"
           for i in 1 2 3; do
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             if git push; then exit 0; fi
             sleep 5
           done

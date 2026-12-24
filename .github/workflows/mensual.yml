@@ -11,6 +11,8 @@ concurrency:
 jobs:
   cierre:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +28,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Cierre mensual $(date -u +%F)"
           for i in 1 2 3; do
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             if git push; then exit 0; fi
             sleep 5
           done
