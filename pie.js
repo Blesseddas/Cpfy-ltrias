@@ -74,17 +74,4 @@
  document.addEventListener("visibilitychange",iniciar);
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;iniciar()}).observe(contenedor.ownerSVGElement);
  iniciar();
- const premios=document.querySelector("#prizes");
- if(premios){
-   let clave="";
-   const entrada=()=>{
-     if(clave===premios.textContent||reducir.matches)return;
-     clave=premios.textContent;
-     premios.querySelectorAll(".orb").forEach((el,i)=>el.animate([
-       {translate:"0 -12px",opacity:.32},{translate:"0 3px",opacity:1,offset:.68},{translate:"0 0",opacity:1}
-     ],{duration:495,delay:i*75,easing:"cubic-bezier(.18,.67,.27,1)"}));
-   };
-   new MutationObserver(entrada).observe(premios,{childList:true,subtree:true});
-   entrada();
- }
 })();

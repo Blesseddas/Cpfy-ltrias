@@ -55,7 +55,146 @@
     return orden(f).filter(q=>datos[q]);
   };
   const provisional = q => remoto?.fecha === rango && remoto.pre?.includes(q) && !archivo[rango]?.[q];
-  function destacar() {
+  // La escena solo mueve la presentación. Las cifras y el nombre se actualizan juntos.
+  function prepararEscena() {
+    const hero = document.querySelector('.hero');
+    const escenario = hero.querySelector('.showcase');
+    const premios = $('prizes');
+    const bolas = [...premios.querySelectorAll('.orb')];
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+    const puntero = matchMedia('(hover: hover) and (pointer: fine)');
+    let pausada = false, enPantalla = true, cuadro = 0, inicio, animaciones = [];
+    const activa = () => !pausada && !reducir.matches && enPantalla && !document.hidden;
+
+    // Las estelas siguen las dos elipses del fondo, detrás del texto y de los premios.
+    const cielo = escenario.querySelector('.constellation');
+    escenario.querySelector('.feature').prepend(cielo);
+    const rutas = cielo.querySelectorAll('.constellation ellipse');
+    ['ambar', 'azul'].forEach((tono, i) => {
+      const ruta = rutas[i];
+      if (!ruta) return;
+      const grupo = document.createElementNS(ruta.namespaceURI, 'g');
+      grupo.setAttribute('class','estela ' + tono);
+      for (const [largo, ancho, alfa] of [[88,1,.18],[49,1.1,.4],[19,1.6,.9],[3,5,.22],[1,3,1]]) {
+        const trazo = ruta.cloneNode(false);
+        trazo.setAttribute('pathLength', '1000');
+        trazo.setAttribute('stroke-dasharray', largo + ' ' + (1000-largo));
+        trazo.setAttribute('stroke-width', ancho);
+        trazo.setAttribute('opacity', alfa);
+        trazo.style.setProperty('--cola', largo);
+        grupo.append(trazo);
+      }
+      ruta.parentNode.append(grupo);
+    });
+
+    const pausa = document.createElement('button');
+    pausa.type = 'button';
+    pausa.className = 'pausa-escena';
+    escenario.append(pausa);
+    function cancelar() {
+      animaciones.forEach(a=>a.cancel());
+      animaciones = [];
+    }
+    function centrar() {
+      cancelAnimationFrame(cuadro);
+      escenario.style.removeProperty('--mirada-x');
+      escenario.style.removeProperty('--mirada-y');
+    }
+    function estado() {
+      pausa.hidden = reducir.matches;
+      pausa.title = pausada ? 'Reanudar animación' : 'Pausar animación';
+      pausa.setAttribute('aria-label', pausa.title);
+      hero.classList.toggle('quieta', pausada);
+      hero.classList.toggle('fuera', !enPantalla || document.hidden);
+      if (!activa()) { cancelar(); centrar(); }
+    }
+    pausa.onclick = () => { pausada = !pausada; estado(); };
+    reducir.addEventListener?.('change', estado);
+    document.addEventListener('visibilitychange', estado);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entrada]) => {
+        enPantalla = entrada.isIntersecting;
+        estado();
+      }).observe(hero);
+    }
+    estado();
+
+    // Una única lectura por cuadro al mover el ratón. Sin bucle de JS en reposo.
+    hero.addEventListener('pointermove', e => {
+      if (!activa() || !puntero.matches || e.pointerType === 'touch') return;
+      cancelAnimationFrame(cuadro);
+      cuadro = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        escenario.style.setProperty('--mirada-x', (e.clientX-r.left)/r.width*2-1);
+        escenario.style.setProperty('--mirada-y', (e.clientY-r.top)/r.height*2-1);
+      });
+    }, {passive:true});
+    hero.addEventListener('pointerleave', centrar);
+    escenario.addEventListener('keydown', e => {
+      if (e.altKey || e.metaKey || e.ctrlKey || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      desplazar(e.key === 'ArrowLeft' ? 1 : -1);
+    });
+    premios.addEventListener('pointerdown', e => {
+      inicio = e.isPrimary && e.pointerType === 'touch' ? e : null;
+    });
+    premios.addEventListener('pointercancel', () => { inicio = null; });
+    premios.addEventListener('pointerup', e => {
+      if (!inicio || e.pointerId !== inicio.pointerId) return;
+      const dx = e.clientX-inicio.clientX, dy = e.clientY-inicio.clientY;
+      inicio = null;
+      if (Math.abs(dx) > 38 && Math.abs(dx) > 1.5*Math.abs(dy)) desplazar(dx < 0 ? -1 : 1);
+    });
+
+    // El disco blanco gira sobre la esfera mientras la luz superior se queda en su sitio.
+    let anterior, abriendo;
+    function mover(el, frames, duration, delay = 0) {
+      animaciones.push(el.animate(frames, {duration, delay, fill:'backwards', easing:'linear'}));
+    }
+    return (clave, sentido, disponible) => {
+      if (clave === anterior) return;
+      const entrada = anterior === undefined;
+      anterior = clave;
+      // Si llega la consulta en vivo durante la entrada, actualiza la tinta sin reiniciar el giro.
+      if (abriendo?.playState === 'running' && !sentido && disponible) return;
+      cancelar();
+      premios.classList.toggle('sin-premios', !disponible);
+      if (!disponible || !activa() || !premios.animate) return;
+      const lado = sentido || 1;
+      const duracion = entrada ? 910 : 540;
+      bolas.forEach((bola, i) => {
+        const orden = lado === 1 ? i : 2-i;
+        const delay = entrada ? 65 + orden*115 : orden*42;
+        const salto = entrada ? 1 : .55;
+        const pose = (offset, x, y, escala, opacity, easing='ease-out') => ({
+          offset, opacity, easing,
+          transform:'translate3d(' + x*lado*salto + '%, ' + y*salto + '%, 0) scale(' + escala + ')'
+        });
+        mover(bola, [
+          pose(0, 40, 18, entrada ? .46 : .84, entrada ? 0 : .42, 'cubic-bezier(.2,.72,.23,1)'),
+          pose(.36, 4, -10, 1.025, 1, 'cubic-bezier(.45,0,.72,.43)'),
+          pose(.57, -1.6, 2, .99, 1),
+          pose(.74, .6, -2, 1, 1, 'ease-in-out'),
+          pose(1, 0, 0, 1, 1)
+        ], duracion, delay);
+        const giro = (offset, x, grados, angulo) => ({
+          offset, easing:'cubic-bezier(.21,.68,.32,1)',
+          transform:'translateX(' + x*lado + '%) rotateY(' + grados*lado + 'deg) rotateZ(' + angulo*lado + 'deg)'
+        });
+        mover(bola.querySelector('b'), [
+          giro(0, entrada ? 81 : 63, entrada ? 80 : 63, entrada ? 72 : 31),
+          giro(.62,-5,-4,-6), giro(.84,1,1,1.5), giro(1,0,0,0)
+        ], duracion*.89, delay);
+      });
+      if (entrada) abriendo = animaciones.at(-1);
+      mover(escenario.querySelector('.rotator>div'), [
+        {opacity:.05, transform:'translateX(' + lado*14 + 'px)', easing:'ease-out'},
+        {opacity:1, transform:'none'}
+      ], entrada ? 490 : 315, entrada ? 420 : 0);
+    };
+  }
+  const presentar = prepararEscena();
+  function destacar(sentido = 0) {
     const lista = completar(rango);
     if (!manual || !lista.includes(destacado)) destacado = lista[0];
     const result = resultados(rango)[destacado];
@@ -64,20 +203,19 @@
     $('featured').textContent = destacado || 'Pendiente de resultados';
     $('featured').href = destacado ? 'app.html#quiniela=' + encodeURIComponent(destacado) : '#sorteos';
     $('stamp').textContent = fecha(rango) + (destacado ? ' · ' + hora(destacado,rango) + ' RD' : '');
-    $('prizes').querySelectorAll('b').forEach((b,j)=>{ b.textContent = result?.[j] || '–'; });
+    $('prizes').querySelectorAll('b').forEach((b,j)=>{
+      const valor = result?.[j] || '–';
+      if (b.textContent !== valor) b.textContent = valor;
+    });
+    presentar([rango, destacado, ...(result || [])].join('|'), sentido, !!result);
     $('older').disabled = $('newer').disabled = lista.length < 2;
   }
   function desplazar(delta) {
     const lista = completar(rango);
-    if (!lista.length) return;
+    if (lista.length < 2) return;
     manual = true;
     destacado = lista[(lista.indexOf(destacado)+delta+lista.length)%lista.length];
-    destacar();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      $('prizes').querySelectorAll('.orb b').forEach((b,j)=>b.animate([
-        {opacity:.3,transform:'translateY(-3px)'},{opacity:1,transform:'none'}
-      ],{duration:185,delay:j*35}));
-    }
+    destacar(-delta);
   }
   $('older').onclick = () => desplazar(1);
   $('newer').onclick = () => desplazar(-1);
