@@ -1,0 +1,73 @@
+/* Cabecera en las páginas públicas y privadas */
+.qhead .qside{gap:12px}
+.qhead .qside a span{display:none}
+.qhead .qside #qa-boton,#qa-acceso button,#qa-acceso .qa-principal{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:38px;border:0;border-radius:12px;padding:0 14px;background:#ffcf43;color:#0b1934;font:680 13px/1.25 var(--f-texto),sans-serif;cursor:pointer;box-shadow:none;text-transform:none;letter-spacing:0;text-decoration:none;white-space:nowrap;transition:background .16s,color .16s}
+.qhead .qside #qa-boton:hover,#qa-acceso .qa-principal:hover,#qa-acceso button:hover:enabled{background:#ffde77}
+.qhead #qa-boton svg{flex:none}
+.qhead .qside #qa-boton.qa-conectado{color:white;background:#20365b;border:1px solid #5a7090}
+.qhead .qside #qa-boton.qa-conectado:hover{background:#344e7a}
+@media(min-width:731px) and (max-width:1250px){
+ .qhead .qwidth{grid-template-columns:auto 1fr auto}
+ .qhead .qnav{justify-self:center;gap:clamp(12px,2vw,29px)}
+ .qhead .qside,.qhead .qc-acciones{gap:8px}
+}
+@media(min-width:731px) and (max-width:956px),(max-width:549px){
+ .qhead .qside #qa-boton{width:36px;min-height:36px;padding:0}
+ .qhead #qa-boton span{display:none}
+}
+@media(min-width:731px) and (max-width:898px){
+ .qhead .qc-acciones .qc-ia{width:37px;padding:0}
+ .qhead .qc-acciones .qc-ia span{display:none}
+}
+@media(max-width:730px){.qhead .qside,.qhead .qc-acciones{gap:5px}}
+@media(max-width:406px){
+ .qhead .qc-acciones .qc-ia span{font-size:0}
+ .qhead .qc-acciones .qc-ia strong{font-size:13px}
+ .qhead .qc-acciones .qc-ia{padding:0 6px}
+}
+@media(max-width:345px){
+ .qhead .qside,.qhead .qc-acciones{gap:3px}
+ .qhead .qside a{min-width:25px}
+ .qhead .qc-acciones .qc-campana{width:30px}
+ .qhead .qc-acciones .qc-ia{gap:3px}
+ .qhead .qc-acciones .qc-ia svg{width:14px}
+}
+body.qa-pagina{margin:0;padding:0;color:#0d1d37;background:#f3f6fb;font:500 15px/1.45 var(--f-texto),sans-serif}
+body.qa-pagina *,#qa-acceso *{box-sizing:border-box}
+#qa-puerta{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 60%,#dae6fb,transparent 64%)}
+#qa-puerta .qa-centro{display:grid;place-items:center;padding:36px 0;min-height:calc(100dvh - 100px)}
+#qa-puerta[hidden],#qa-privado[hidden],#qa-acceso [hidden]{display:none!important}
+#qa-privado{display:block;position:fixed;inset:0;height:100%;width:100%;border:0;background:white}
+html.qa-dentro,html:has(dialog#qa-acceso[open]){overflow:hidden}
+#qa-acceso{color-scheme:light;background:white;border-radius:24px;width:min(430px,calc(100vw - 30px));max-width:100%;color:#0c1c39;font:500 15px/1.46 var(--f-texto),sans-serif;padding:0;overflow:hidden;box-shadow:0 25px 70px #14326221,0 3px 9px #12274b12;border:none;text-align:left}
+dialog#qa-acceso{max-height:94dvh;overflow:auto;margin:auto}
+dialog#qa-acceso::backdrop{background:#06132b99;backdrop-filter:blur(4px)}
+#qa-acceso .qa-hero{isolation:isolate;position:relative;overflow:hidden;padding:23px 26px 25px;color:white;background:radial-gradient(ellipse at 110% 125%,#2959a6,#13366b 36%,transparent 70%),linear-gradient(125deg,#0a1429,#102a51)}
+#qa-acceso .qa-hero:after{position:absolute;content:"";z-index:-1;right:-189px;top:45px;width:310px;height:116px;border-radius:50%;border:1px solid #fff2ae80;box-shadow:0 16px 0 -15px #89baff76;transform:rotate(-39deg)}
+#qa-acceso .qa-fila{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+#qa-acceso .qa-fila b{font-size:11px;letter-spacing:1.5px;color:#dbe7ff}
+#qa-acceso .qa-fila button{margin-left:auto;width:36px;min-height:35px;padding:0;background:#ffffff1a;color:#fff;border-radius:50%;font-size:23px}
+#qa-acceso .qa-fila button:hover{background:#ffffff33}
+#qa-acceso h2{font:750 32px/1.12 var(--f-texto);color:#fff;margin:0 0 9px;padding:0;letter-spacing:-1px;text-transform:none}
+#qa-acceso p{margin:0;color:#42597a;font-size:14px;line-height:1.5}
+#qa-acceso #qa-desc{color:#e0eaff;max-width:34ch;font-size:15px}
+#qa-acceso .qa-opciones{padding:24px 26px}
+#qa-acceso form{margin:0}
+#qa-acceso label{display:block;font-size:14px;font-weight:620;margin-bottom:7px}
+#qa-acceso input{height:46px;width:100%;padding:0 13px;color:#0e1c38;background:white;border-radius:10px;border:1px solid #b7c8df;margin-bottom:12px;font:480 16px var(--f-texto)}
+#qa-acceso button,#qa-acceso .qa-principal{width:100%;min-height:46px;font-size:15px}
+#qa-acceso .qa-sec{background:#fff;border:1px solid #c5d3e9}
+#qa-acceso #qa-separador{display:flex;gap:11px;color:#637494;font-size:13px;align-items:center;justify-content:center;margin:14px 0}
+#qa-separador:before,#qa-separador:after{content:"";height:1px;background:#e1e8f3;flex:1}
+#qa-acceso .qa-link{color:#204d9d;background:none;font-size:14px;margin-top:5px;min-height:37px}
+#qa-acceso .qa-link:hover:enabled,#qa-acceso .qa-sec:hover:enabled{background:#f0f5ff}
+#qa-acceso button:disabled{opacity:.6;cursor:wait}
+#qa-acceso :is(a,button,input):focus-visible{outline:3px solid #4c85e3;outline-offset:2px}
+#qa-acceso #qa-estado:empty{display:none}
+#qa-acceso #qa-estado.qa-error{color:#a52d45}
+#qa-acceso #qa-persona{overflow-wrap:anywhere;margin-bottom:15px}
+#qa-acceso .qa-sin{display:block;font-size:13px;color:#415778;text-align:center;margin:14px auto 0;font-weight:580}
+#qa-acceso .qa-principal.qa-publico{margin-top:18px}
+#qa-acceso .qa-fin{background:#f4f7fc;color:#546785;display:flex;align-items:center;justify-content:center;gap:6px;border-top:1px solid #e3eaf5;padding:14px 8px;font-size:12.5px}
+#qa-acceso .qa-fin a{color:inherit}
+@media(max-width:390px){#qa-acceso .qa-hero,#qa-acceso .qa-opciones{padding:18px 20px}#qa-acceso h2{font-size:28px}}

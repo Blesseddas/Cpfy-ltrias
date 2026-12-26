@@ -2,11 +2,17 @@
 
 Sitio estático con un catálogo de 29 sorteos de República Dominicana, Anguila y Estados Unidos. Permite buscar resultados, consultar estadísticas y llevar un registro personal en el navegador. Los datos históricos describen lo que ocurrió. No garantizan premios.
 
-## Abrir la aplicación
+## Acceso con cuenta en pruebas
+
+La versión de prueba mantiene los resultados abiertos y pide una cuenta con correo confirmado para entrar a Herramientas y Mi panel. El alta y la entrada funcionan mediante un enlace de Supabase. El registro personal permanece en el navegador y se separa por cuenta. La campana y el asistente local están disponibles desde Resultados.
+
+Para probar el control de acceso, sigue [la configuración de cuentas](cuentas/README.md) y sirve únicamente el directorio `publico` que genera el constructor. Las fuentes de este repositorio son públicas. Las pruebas con usuarios simulados se ejecutan con `python -B cuentas/prueba_navegador.py`. Antes de activar Pages con cuentas, verifica el registro por correo con un usuario externo al equipo, la entrada en las dos secciones y el cierre de sesión.
+
+## Abrir la versión de desarrollo sin control de acceso
 
 Con los archivos juntos, abre [index.html](index.html) para consultar la copia incluida. La etiqueta «Copia local» indica que la vista no está recibiendo actualizaciones en directo. Usa la fecha visible para identificar el corte.
 
-Para probar la aplicación web completa en tu equipo, abre una terminal en esta carpeta y ejecuta lo siguiente con Python 3.12.
+Para revisar las pantallas originales en tu equipo, abre una terminal en esta carpeta y ejecuta lo siguiente con Python 3.12.
 
 ```sh
 python -m http.server 8080 --bind 127.0.0.1
@@ -39,7 +45,9 @@ El botón **Ver primera pendiente** lleva a la causa que falta revisar. Los resu
 | `recientes.json`, `lista.json` | Archivo reciente y última lista calculada. El corte diario puede adelantarse al histórico. |
 | `datos/listas.jsonl` | Versiones observadas a partir de la primera ejecución nueva. La hora UTC registra cuándo se observó la versión, sin acreditar su publicación. |
 | `datos/semana.json`, `datos/semanas.json` | Semana activa y archivo de semanas fijadas. Un conflicto entre copias detiene el lote. |
-| `sw.js`, `avisos.js` | Caché de esta instalación y lógica local de avisos. El servicio de envío está sin configurar en esta versión. |
+| `centro.js`, `centro.css`, `bandeja.js` | Campana de confirmados y soporte en las tres pantallas. Las preferencias y los identificadores de lectura son locales. |
+| `soporte.js` | Clasificador local de consultas en español (vecinos cercanos y TF-IDF), respuestas revisables y consulta de sorteos recientes. El chat solo vive en memoria. |
+| `sw.js`, `avisos.js` | Caché y avisos opcionales del dispositivo. El servicio de envío con la página cerrada está sin configurar. |
 
 ### Pruebas y mantenimiento
 
@@ -59,6 +67,6 @@ Para regenerar los archivos derivados sin importar nuevos CSV, ejecuta `python a
 - `diario.yml` tiene horarios de 23:30, 03:30 y 07:30 en República Dominicana. Ejecuta pruebas, consulta EnLotería y Lotería de la 1 y reconstruye la aplicación. Para el CSV de la segunda fuente se configura la variable de repositorio `L1_CSV_URL` con la dirección del [archivo de datos abiertos](https://loteriadela1.com/datos-abiertos).
 - `mensual.yml` programa el cierre para el día 1 a las 05:15 en República Dominicana. Genera la copia del mes, los indicadores de calidad y la bitácora.
 
-Los horarios son objetivos de ejecución. Revisa el resultado de cada flujo en Actions. La recepción de avisos necesita un servicio configurado y autorización del dispositivo. Los PDF usan la biblioteca local jsPDF 4.2.1 de la carpeta vendor, con su licencia MIT.
+Los horarios son objetivos de ejecución. Revisa el resultado de cada flujo en Actions. La campana funciona dentro de QHLN. Al autorizar los avisos del dispositivo se notifican nuevas confirmaciones durante el uso. La primera lectura sirve de referencia. En modo local se utiliza el corte incluido. El envío con la página cerrada requiere un servicio adicional. Los PDF usan la biblioteca local jsPDF 4.2.1 de la carpeta vendor, con su licencia MIT.
 
 Datos procedentes de EnLotería, [Lotería de la 1](https://loteriadela1.com/datos-abiertos) bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) y Datos Abiertos RD, según los archivos del proyecto. Verifica cualquier resultado con el operador correspondiente. Consulta [la revisión y los pendientes](REVISION.md).

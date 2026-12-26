@@ -1,17 +1,17 @@
 // La caché sólo contiene los archivos de esta instalación. Los parámetros
 // de tiempo de la actualización no deben crear copias ilimitadas.
 const PREFIX = "qhln:" + self.registration.scope + ":";
-const CACHE = PREFIX + "8";
+const CACHE = PREFIX + "9";
 const BASE = ["pie.js","pie.css","cuadre.js","resumen.js","cuadre.css","horarios.js","horarios.css","informes.js","vendor/jspdf.umd.min.js","corte-local.js",
   "./","index.html","app.html","dashboard.html","terminos.html","privacidad.html",
-  "fuentes.css","qhln.css","interior.css","portada.css","portada.js","consulta.js","horas.js","vivo.js","avisos.js",
+  "fuentes.css","qhln.css","interior.css","portada.css","portada.js","consulta.js","horas.js","vivo.js","avisos.js","centro.css","centro.js","soporte.js","bandeja.js",
   "fuentes/geomini-var.woff2","fuentes/bungee-400.woff2","fuentes/anton-400.woff2",
   "favicon.svg","icono-180.png","icono-192.png","icono-512.png","maquina.webp","bolas.webp","manifest.webmanifest"];
 const DATOS = ["hoy.json","recientes.json","lista.json"];
 const archivos = new Set([...BASE,...DATOS].map(s => new URL(s,self.registration.scope).href));
 self.addEventListener("install", e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
-  await cache.addAll(BASE);
+  await cache.addAll(BASE.map(s=>new Request(new URL(s,self.registration.scope),{cache:"reload"})));
   await Promise.allSettled(DATOS.map(s => cache.add(s)));
   await self.skipWaiting();
 })()));
@@ -30,7 +30,7 @@ self.addEventListener("fetch", e => {
   const req = e.request, key = clave(req.url);
   if (req.method !== "GET" || !key) return;
   const cache = caches.open(CACHE);
-  const red = fetch(req);
+  const red = req.cache === "default" ? fetch(req,{cache:"no-cache"}) : fetch(req);
   // Un fallo al guardar (por ejemplo, falta de espacio) no impide leer la respuesta.
   e.waitUntil(red.then(async r => {
     if (!r.ok || r.redirected) return;

@@ -1,6 +1,6 @@
 // Avisos en el teléfono (notificaciones push) para el dashboard y las herramientas.
 // Dirección del servicio de avisos (el Cloudflare Worker de avisos-worker/worker.js), sin "/" al final.
-// Vacía hasta que el dueño lo cree: mientras tanto, la tarjeta del dashboard dice que los avisos llegan pronto y no muestra botones.
+// Sin servidor configurado, se abre el centro de avisos local.
 const QHLN_AVISOS_URL = "";
 // Al servidor solo van la suscripción del navegador y las preferencias. Las jugadas y los montos se copian solo a
 // IndexedDB, en este mismo teléfono, para que sw.js arme el texto de cada aviso.
@@ -10,7 +10,6 @@ var QHLNAvisos = (function () {
   const HR = QHLNHoras, SCH = HR.SCH;
   const ORD = SCH.map(r => r[0]);
   const M = {
-    pronto: "Pronto podrás recibir avisos en este teléfono, aunque QHLN esté cerrada: los resultados al salir cada quiniela, si acertaste con tus jugadas, un recordatorio antes del cierre de los sorteos que elijas y tu lista del día. Todavía no están disponibles.",
     ios: "En iPhone primero instala QHLN: botón Compartir &gt; Agregar a pantalla de inicio, y abre la app desde ese ícono (iOS 16.4 o más nuevo).",
     nosop: "Este navegador no puede recibir avisos. Prueba con Chrome, Edge, Firefox o Samsung Internet actualizados.",
     bloq: "Este navegador tiene bloqueados los avisos de QHLN. Para activarlos, permite las notificaciones de esta página en los ajustes del navegador y vuelve a intentarlo.",
@@ -139,7 +138,10 @@ var QHLNAvisos = (function () {
   const caja = (id, t, s) => `<div class="avo"><input type="checkbox" id="${id}"><label for="${id}"><b>${t}</b><span>${s}</span></label></div>`;
   function tarjeta() {
     const el = $("av"); if (!el) return;
-    if (!url()) { el.innerHTML = `<p class="note avp">${M.pronto}</p>`; return; }
+    if (!url()) {
+      el.innerHTML = '<p class="note avp">Consulta los resultados confirmados y elige si quieres recibir avisos mientras usas QHLN.</p><button type="button" class="btn" data-qhln-avisos>Configurar avisos</button>';
+      return;
+    }
     const intro = `<p class="note avp">Te avisamos en este teléfono aunque QHLN esté cerrada: resultados, tus jugadas, el cierre de los sorteos y tu lista del día. Tus jugadas y montos no salen del teléfono. <a href="privacidad.html#avisos">Qué se guarda y cómo quitarlo</a>.</p>`;
     if (ios() && (!("PushManager" in window) || !navigator.standalone)) { el.innerHTML = intro + `<p class="note"><b>${M.ios}</b></p>`; return; }
     if (!swOk()) { el.innerHTML = intro + `<p class="note"><b>${M.nosop}</b></p>`; return; }

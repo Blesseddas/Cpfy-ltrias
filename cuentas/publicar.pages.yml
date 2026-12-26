@@ -1,0 +1,59 @@
+# Activar solo con el registro y la descarga privada verificados.
+name: Publicar QHLN con cuenta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows:
+      - Seguimiento diario de quinielas
+      - Resultados de hoy (cada 30 minutos)
+      - Cierre mensual de QHLN
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: qhln-pages-cuentas
+  cancel-in-progress: false
+jobs:
+  construir:
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    env:
+      QHLN_SUPABASE_URL: ${{ vars.QHLN_SUPABASE_URL }}
+      QHLN_SUPABASE_PUBLISHABLE_KEY: ${{ vars.QHLN_SUPABASE_PUBLISHABLE_KEY }}
+      QHLN_GOOGLE: ${{ vars.QHLN_GOOGLE }}
+      QHLN_CORREO_CODIGO: ${{ vars.QHLN_CORREO_CODIGO }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verificar las pruebas y preparar la publicación
+        run: |
+          test -n "$QHLN_SUPABASE_URL"
+          test -n "$QHLN_SUPABASE_PUBLISHABLE_KEY"
+          python3 -B -m unittest discover -s tests
+          node --test tests/*.test.cjs
+          python3 -B cuentas/construir.py "$RUNNER_TEMP/qhln"
+      - name: Guardar y verificar las vistas privadas
+        env:
+          QHLN_SUPABASE_SECRET_KEY: ${{ secrets.QHLN_SUPABASE_SECRET_KEY }}
+        run: python3 -B cuentas/subir_privados.py "$RUNNER_TEMP/qhln"
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: ${{ runner.temp }}/qhln/publico
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.sitio.outputs.page_url }}
+    steps:
+      - id: sitio
+        uses: actions/deploy-pages@v5.0.1
+

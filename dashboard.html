@@ -189,6 +189,7 @@ html,body{overflow-x:clip}
 <link rel="stylesheet" href="interior.css">
 <link rel="stylesheet" href="horarios.css">
 <link rel="stylesheet" href="pie.css">
+<link rel="stylesheet" href="centro.css">
 </head><body class="interior dashboard">
 <a class="skip" href="#main">Ir al contenido</a>
 <header class="qhead"><div class="qwidth">
@@ -242,7 +243,7 @@ html,body{overflow-x:clip}
 <details><summary>Ajustar horarios y cierre de mi banca</summary><div class="hrs" id="hrs"></div><label class="hrs" style="display:flex;margin-top:12px;max-width:420px">Mi banca cierra<span><input id="cie" type="number" min="0" max="120" value="0" style="width:64px"> min antes</span></label>
 <p class="note">Los horarios salen de las páginas de las loterías y de sitios de resultados, y no todos coinciden (por ejemplo en La Primera Noche). Si ves una diferencia con tu banca, corrígela aquí; se guarda en este navegador.</p></details></div></section>
 
-<section aria-labelledby="h-av"><h2 id="h-av">Avisos en tu teléfono</h2><div class="card av" id="av"><p class="note avp">Cargando…</p></div></section>
+<section aria-labelledby="h-av"><h2 id="h-av">Notificaciones</h2><div class="card av" id="av"><p class="note avp">Cargando…</p></div></section>
 
 <section aria-labelledby="h-q"><h2 id="h-q">Por quiniela</h2><div class="card"><div class="scroll"><table class="tpq"><thead><tr><th>Quiniela</th><th>Jugadas</th><th>Aciertos</th><th>Gasto</th><th>Premios</th><th>Neto</th></tr></thead><tbody id="tq"></tbody></table></div></div></section>
 
@@ -265,6 +266,9 @@ html,body{overflow-x:clip}
 <script src="pie.js"></script>
 <script src="horarios.js"></script>
 <script src="vivo.js"></script>
+<script src="soporte.js"></script>
+<script src="bandeja.js"></script>
+<script src="centro.js"></script>
 <script src="avisos.js"></script>
 <script>
 (function(){
@@ -482,7 +486,7 @@ function liquidar(o,pend,H,Rc){
  return {ch,sinN};
 }
 function resolvePend(){
- const pend=pendientes(load());if(!pend.length)return Promise.resolve();
+ const pend=pendientes(load());if(!pend.length)return !document.hidden && window.QHLNVivo ? QHLNVivo.cargar().catch(()=>null) : Promise.resolve();
  const get=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
  return Promise.all([window.QHLNVivo?QHLNVivo.cargar():get("hoy.json"),location.protocol==="file:"?Promise.resolve(window.QHLNCorte||{}):get("recientes.json")]).then(([H,Rc])=>{
   const o=load(),{ch,sinN}=liquidar(o,pend,H,Rc||{});
@@ -549,7 +553,7 @@ $("bkF").addEventListener("change",function(){var f=this.files[0];this.value="";
  ["qhln:v1","capafy:v2"].forEach(function(k){if(o.datos[k])localStorage.setItem(k,JSON.stringify(o.datos[k]))});pausaUI();espejo();$("msg").textContent="Respaldo cargado: "+n+" días con jugadas.";render();hrsUI();tick();if(!$("vHist").hidden)histRender()}
  catch(e){$("msg").textContent="Ese archivo no es un respaldo válido. Elige el archivo .json que guardaste con «Guardar respaldo»."}};rd.readAsText(f)});
 // Tomarme un descanso: pausa las herramientas durante 24 horas, 7 días o 30 días (no se quita antes de tiempo)
-function pausaUI(){var o=load(),act=(+o.pausa||0)>Date.now(),f=new Date(+o.pausa||0);$("pzB").hidden=act;
+function pausaUI(){window.dispatchEvent(new Event("qhln:preferencias"));var o=load(),act=(+o.pausa||0)>Date.now(),f=new Date(+o.pausa||0);$("pzB").hidden=act;
  $("pzE").innerHTML=act?"<b>Pausa activa hasta las "+f.toLocaleTimeString("es-DO",{hour:"numeric",minute:"2-digit"})+" del "+f.toLocaleDateString("es-DO",{weekday:"long",day:"numeric",month:"long"})+".</b> Mientras tanto, la página de herramientas no muestra números ni listas. Tu dashboard sigue disponible.":"Si sientes que estás jugando de más, pausa las herramientas. Durante la pausa, la página de herramientas no muestra números ni listas. <b>No se puede quitar antes de que termine.</b>"}
 $("pzB").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var h=+b.getAttribute("data-h"),t=h>=168?(h/24)+" días":"24 horas";
  if(!confirm("¿Pausar las herramientas por "+t+"? No se puede quitar antes de que termine."))return;var o=load();o.pausa=Date.now()+h*36e5;save(o);pausaUI()});
@@ -565,6 +569,7 @@ function borrarRegistro(){
  localStorage.setItem("qhln:registro-rev",String(Date.now()));
  localStorage.removeItem("capafy:v2");
  localStorage.removeItem("qhln:favoritos");
+  ["qhln:centro","qhln:leidos","qhln:avisados"].forEach(k=>localStorage.removeItem(k));
  localStorage.removeItem("capafy:"+rdNow().date);
  if(pausa>Date.now())localStorage.setItem(KEY,JSON.stringify({pausa,led:{}}));
  else localStorage.removeItem(KEY);
@@ -572,6 +577,7 @@ function borrarRegistro(){
 }
 $("clry").addEventListener("click",function(){
  mostrandoEjemplo=false;try{borrarRegistro()}catch(e){$("msg").textContent="No se pudo completar el borrado en este navegador.";return}
+ window.dispatchEvent(new Event("qhln:borrado"));
  RESMSG="";$("rmsg").textContent="";espejo();pausaUI();$("clrq").hidden=true;$("clr").hidden=false;
  $("msg").textContent="Jugadas borradas. El dashboard quedó en cero.";render();hrsUI();tick();
  if(!$("vHist").hidden)histRender();window.scrollTo(0,0);
