@@ -310,6 +310,7 @@
     if (fav.has(q)) fav.delete(q); else fav.add(q);
     try { localStorage.setItem(clave, JSON.stringify([...fav])); }
     catch { $('notice').textContent='Tus favoritos solo durarán durante esta visita.'; $('notice').hidden=false; }
+    window.dispatchEvent(new Event('qhln:preferencias'));
     dibujar();
   };
   window.addEventListener('storage',e=>{ if (!e.key || e.key===clave) {fav=favoritos(); dibujar();} });
@@ -350,6 +351,7 @@
   if (local) return;
   fetch('recientes.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(rec=>{
     for(const [f,d] of Object.entries(rec)) aceptar(f,d);
+    window.dispatchEvent(new CustomEvent('qhln:recientes',{detail:rec}));
     if(remoto) incorporar(remoto);
     pintar();
   }).catch(()=>{});

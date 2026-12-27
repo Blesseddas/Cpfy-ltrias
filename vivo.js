@@ -88,5 +88,14 @@ var QHLNVivo = (function () {
       return unir(x[0], x[1], f, horaRD()) || unir(x[0], x[1], a, horaRD()) || (x[0] && x[0].r ? Object.assign({ pre: [] }, x[0]) : null);
     });
   }
-  return { cargar: cargar, hoy: hoyRD, unir: unir };
+  // Una sola petición para la pantalla, el asistente y la campana.
+  function conAviso() {
+    return cargar().then(function(j) {
+      if (typeof window !== "undefined" && typeof window.CustomEvent === "function") {
+        window.dispatchEvent(new CustomEvent("qhln:resultados", {detail:j}));
+      }
+      return j;
+    });
+  }
+  return { cargar: conAviso, hoy: hoyRD, unir: unir };
 })();
