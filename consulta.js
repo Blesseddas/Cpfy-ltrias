@@ -98,3 +98,18 @@
     actualizar();
   });
 })();
+
+// La aplicación se genera a diario. Montar los controles solo cuando sus
+// estilos estén disponibles y conservar la vista básica si falla la descarga.
+(() => {
+  if (!document.getElementById('comun') || document.getElementById('listaUI')) return;
+  const estilo = document.createElement('link');
+  estilo.rel = 'stylesheet';
+  estilo.href = 'listas.css';
+  estilo.onload = () => {
+    const modulo = document.createElement('script');
+    modulo.src = 'listas.js';
+    document.head.append(modulo);
+  };
+  document.head.append(estilo);
+})();
