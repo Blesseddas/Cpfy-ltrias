@@ -19,6 +19,14 @@
   const informar=(t,error=false)=>{$('estado').textContent=t;$('estado').classList.toggle('qa-error',error)};
   function mostrar(paso) {
     for (const e of cuerpo.querySelectorAll('[data-paso]')) e.hidden=e.dataset.paso!==paso;
+    if(paso==='espera' || paso==='reintentar'){
+      const fallo=paso==='reintentar';
+      $('titulo').textContent=fallo?'No se pudo abrir '+zona:zona;
+      $('desc').textContent=fallo?'Tu cuenta ya está verificada. Vuelve a intentarlo sin pedir otro correo.':'Comprobando el acceso a tu cuenta…';
+      $('codigo').value='';
+      informar('');
+      return;
+    }
     $('titulo').textContent=paso==='perfil'?'Mi cuenta':paso==='codigo'?'Revisa tu correo':registro?'Crear cuenta':'Iniciar sesión';
     $('desc').textContent=paso==='perfil'?'Sesión iniciada en este navegador.':paso==='codigo'?(registro?'Confirma tu correo para completar el registro.':'Completa la verificación para entrar.'):
       privada?motivo:'Usa tu cuenta para entrar a Herramientas y Mi panel.';
@@ -76,13 +84,13 @@
     clearTimeout(temporizador);
     document.title=cfg.titulo;
   }
-  function bloquear(mensaje) {
+  function bloquear(mensaje,paso='inicio') {
     version++;vigente=null;vence=0;
     quitarMarco();
     if(acceso){acceso.classList.remove('qa-conectado');acceso.querySelector('span').textContent="Iniciar sesión";acceso.setAttribute("aria-label","Iniciar sesión");}
     $('persona').textContent='';$('correo').value='';correo='';
     if(privada)$('puerta').hidden=false;
-    mostrar('inicio');
+    mostrar(paso);
     if(mensaje && lista)informar(mensaje);
   }
   async function salir(){
@@ -98,6 +106,8 @@
     finally {retirar(); cerrarDialogo();}
   }
   $('salir').onclick=salir;
+  $('salir-reintento').onclick=salir;
+  $('reintentar').onclick=()=>accion(entrar);
   window.addEventListener("storage",e=>{
     if(e.key===desconectar || e.key===null || (e.key===identidad && e.newValue===null))bloquear("La sesión se cerró.");
     else if(e.key===identidad && vigente) revalidar(true);
@@ -143,7 +153,8 @@
     if(!respuesta.ok)throw Error("denegado");
     const html=await respuesta.text();
     await verificarTexto(html,cfg.hash);
-    if(version!==t || vigente?.id!==u.id || u.vence<=Date.now() || !navigator.onLine)return;
+    if(version!==t || vigente?.id!==u.id)return;
+    if(u.vence<=Date.now() || !navigator.onLine)throw Error("sesión");
     const frame=document.createElement('iframe');
     frame.title=zona+' · QHLN';frame.id="qa-privado";frame.referrerPolicy="no-referrer";
     const registroLocal=almacen(u.id);
@@ -166,14 +177,17 @@
   }
   async function entrar(){
     const t=++version;
+    let identidadConfirmada=false;
     quitarMarco();
+    if(privada){$('puerta').hidden=false;mostrar('espera');}
     try {
       const u=await usuario();
       if(t!==version)return;
       if(!u){bloquear('');return;}
       vigente={id:u.id};vence=u.vence;ultimo=Date.now();
       if(privada){
-        $('puerta').hidden=false;informar("Abriendo "+zona+"…");
+        identidadConfirmada=true;
+        $('desc').textContent="Abriendo "+zona+"…";
         await abrirPrivada(u,t);
       } else {
         acceso.querySelector('span').textContent='Mi cuenta';acceso.setAttribute("aria-label","Mi cuenta");
@@ -181,7 +195,9 @@
         $('persona').textContent=u.email;mostrar('perfil');informar("");cerrarDialogo();
       }
     } catch {
-      if(t===version)bloquear("No se pudo verificar el acceso. Comprueba la conexión y vuelve a intentarlo.");
+      if(t!==version)return;
+      if(identidadConfirmada)bloquear('','reintentar');
+      else bloquear("No se pudo verificar el acceso. Comprueba la conexión y vuelve a intentarlo.");
     }
   }
   async function revalidar(ocultar=false){
@@ -265,7 +281,7 @@
     });
   }
   async function iniciar(){
-    mostrar('inicio');
+    mostrar(privada && lista && navigator.onLine?'espera':'inicio');
     if(!lista)return;
     if(!navigator.onLine){informar("Necesitas conexión para entrar.");ocupado(true);window.addEventListener("online",iniciar,{once:true});return;}
     ocupado(true);

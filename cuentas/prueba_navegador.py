@@ -49,7 +49,9 @@ def run(chrome,path):
    if route.request.method=='OPTIONS':return route.fulfill(status=204,headers=cors)
    nombre=urlsplit(raw).path.split('/')[-1]; token=route.request.headers.get("authorization")
    peticiones.append((nombre,token))
-   if token not in ['Bearer uno','Bearer otro','Bearer alterado']:return route.fulfill(status=403,body='denegado',headers=cors)
+   if token=='Bearer intermitente' and sum(t==token for _,t in peticiones)==1:
+    return route.fulfill(status=400,body='Object not found',headers=cors)
+   if token not in ['Bearer uno','Bearer otro','Bearer alterado','Bearer intermitente']:return route.fulfill(status=403,body='denegado',headers=cors)
    datos=(priv/nombre).read_bytes()
    if token=='Bearer alterado': datos+=b'x'
    return route.fulfill(status=200,body=datos,content_type='text/html',headers=cors)
@@ -76,11 +78,23 @@ def run(chrome,path):
  for key in ('','falso','caducado','anon','no-confirmado','revocado','alterado'):
   guardado(key);abrir("dashboard.html?caso="+key+"#historial")
   if key in ('revocado','alterado'):
-   page.wait_for_function("!document.querySelector('#qa-enviar').disabled")
-   print(key,page.inner_text('#qa-estado'),len(peticiones),flush=True)
+   page.wait_for_selector('#qa-reintentar')
+   assert page.locator('#qa-form').is_hidden()
+  else:
+   assert page.locator('#qa-form').is_visible()
+   assert page.locator('#qa-reintentar').is_hidden()
   comprobar_bloqueo()
  assert len(peticiones)==2,peticiones
  print("Sesiones rechazadas y contenido manipulado bloqueado",flush=True)
+ guardado('intermitente');abrir('dashboard.html#historial')
+ page.wait_for_selector('#qa-reintentar')
+ comprobar_bloqueo()
+ assert page.locator('#qa-form').is_hidden()
+ page.click('#qa-reintentar')
+ page.wait_for_selector('#qa-privado',state='visible')
+ assert page.url.endswith('#historial') and page.evaluate('window.crear===undefined')
+ assert len(peticiones)==4 and peticiones[-1]==peticiones[-2]
+ print("Recuperación del archivo sin volver a pedir el correo",flush=True)
  # El servicio de prueba usa un enlace, sin campo de código.
  guardado('')
  abrir('app.html#lista')
