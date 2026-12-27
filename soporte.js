@@ -14,7 +14,7 @@
     copia:"respaldo|como recuperar mis datos|guardar respaldo|se perdieron mis jugadas|cambie de telefono|restaurar la copia|mi historial desaparecio|se borraron mis datos|como pasar los datos a otro celular|mi panel esta vacio|perdi el registro",
     sin:"sin datos|por que dice sin datos|porque ayer sale sin datos|me faltan resultados|no hay datos del dia|el dia sale sin datos|no aparece el resultado|faltan sorteos|porque no veo los resultados de ayer|resultados pendientes|la tabla esta incompleta|faltan los ultimos numeros de la tabla|se ve la version anterior|la pagina no se actualiza",
     fecha:"como cambio la fecha|ver dias anteriores|como consulto otro dia|abrir el calendario|como buscar por fecha|ver resultados del mes pasado|como ver resultados de ayer|buscar una fecha anterior",
-    lista:"lista comun|lista de numeros comunes|que son los 25 numeros|por que cambia la lista de ayer|como se hace la lista|que es el puntaje|por que salen 25 si pongo 28|numeros repetidos|por que no me da los 28 numeros|como funciona la lista de ayer|unicos mejor puntuados|como veo los numeros comunes|por que se repiten los numeros",
+    lista:"lista comun|lista de numeros comunes|que son los 25 numeros|por que cambia la lista de ayer|como se hace la lista|que es el puntaje|por que salen 25 si pongo 28|numeros repetidos|por que no me da los 28 numeros|como funciona la lista de ayer|qhln select 25|qhln exclusivo|qhln conexion|qhln total|qhln premium|qhln elite|como veo los numeros comunes|por que se repiten los numeros",
     pdf:"pdf|descargar pdf|quiero el pdf del mes|como descargo un informe|descargar informe mensual|imprimir lista|exportar como pdf|informe del mes|descargar el cuadre|como saco un reporte mensual|quiero imprimir",
     cuadre:"cuadre|cuadre economico|como se calcula el cuadre|como funciona el balance|por que mi balance es negativo|premios y gasto|gasto pendiente|por que queda pendiente|que es una jugada pendiente|cuanto gaste|donde veo mis premios|balance parcial|dinero planificado y liquidado|como calculan el balance|cuanto gane|no me cuadra el dinero|revision manual|como se liquida un pale",
     pre:"preliminar|que significa preliminar|resultado sin confirmar|por que es preliminar|resultados confirmados|cuando se confirma|que es un resultado provisional|porque cambian los premios|que significa confirmado",
@@ -89,7 +89,7 @@
     copia:"Abre Mi panel en el navegador donde registraste tus jugadas. Pulsa «Guardar respaldo» y conserva el archivo. Para recuperarlo en otro dispositivo usa «Cargar respaldo». Revisa el archivo antes de reemplazar tus datos. El registro de una copia local es independiente del de la web.",
     sin:"«Sin datos» indica que esa vista no encontró resultados de la fecha seleccionada. La lista puede seguir apareciendo porque se calcula con días anteriores. Comprueba la fecha y actualiza Resultados con conexión. Conserva los datos del navegador para proteger tu registro.",
     fecha:"En Resultados, usa las flechas o el calendario para elegir una fecha reciente. En Herramientas puedes consultar el historial y el calendario mensual de cada quiniela.",
-    lista:"«Únicos mejor puntuados (25)» muestra como máximo 25 números distintos, aunque pidas 28. La lista de una fecha se calcula con el historial anterior a ese día. Si el historial se corrige, puede cambiar. El puntaje no indica la probabilidad de ganar.",
+    lista:"«QHLN Select 25» muestra como máximo 25 números distintos, aunque pidas 28. La lista de una fecha se calcula con el historial anterior a ese día. Si el historial se corrige, puede cambiar. El puntaje no indica la probabilidad de ganar.",
     pdf:"En Herramientas, elige la vista y abre su menú de PDF. Para un informe mensual, selecciona «Mes anterior completo» o «Elegir un mes». Para el informe de tus jugadas, en Mi panel usa «Descargar PDF».",
     cuadre:"El balance parcial se calcula restando el gasto liquidado a los premios. El total planificado incluye también lo pendiente. Los resultados preliminares quedan fuera del cuadre hasta la confirmación. Si falta el desglose de un palé o una tripleta, revisa esa fila en tu registro.",
     pre:"Un resultado preliminar procede de Lotería de la 1 y falta contrastarlo. Puede cambiar. QHLN espera la confirmación antes de incluirlo en el cuadre o enviarte un aviso.",
@@ -151,11 +151,15 @@
     else if (/\b(pdf|imprimir)\b/.test(s)) tipo="pdf";
     else if (/\b(avisos?|notific\w*|alertas?|campana)\b/.test(s)) tipo="avisos";
     else if (/\b(horas?|horarios?|cuando juega|cuando sale)\b/.test(s)) tipo="horario";
+    else if (/\bqhln (?:select(?: 25)?|exclusivo|conexion|total|premium|elite)\b/.test(s)) tipo="lista";
     else if (sigue) {tipo=anterior.tipo; qs=qs||anterior.qs;}
     else if (qs && (!tipo || ["saludo","resultados","fecha"].includes(tipo) || /\b(salio|salieron|resultados?|cayo)\b/.test(s))) tipo="resultados";
     const f=fecha || (sigue && anterior.fecha) || (tipo==="resultados" && /\bultim\w*\b/.test(s) && filas[0]?.fecha) || hoy;
     if (pausa && ["avisos","resultados","horario","sin","lista"].includes(tipo)) {
       tipo="pausa"; return respuesta("Tu descanso está activo. Los avisos están silenciados. Puedes consultar la fecha de fin en Mi panel.");
+    }
+    if(tipo==="lista" && /\bqhln (?:exclusivo|conexion|total|premium|elite)\b/.test(s)) {
+      return respuesta("En Herramientas, abre «Lista de números comunes». Elige la fecha, la lista y las quinielas. Las listas son análisis históricos y no aumentan la probabilidad de ganar.");
     }
     if(tipo==="resultados" && !qs && /\b(?:en|de) (?:la )?(?:loteria|quiniela) (?:de )?(?!(?:hoy|ayer|anoche|la tarde|la noche|el dia|del|dia|dominicana|rd)\b)[a-z]+\b/.test(s))
       return respuesta("No identifico esa quiniela del catálogo. Escribe su nombre como aparece en Resultados.");

@@ -1,12 +1,12 @@
 // La caché sólo contiene los archivos de esta instalación. Los parámetros
 // de tiempo de la actualización no deben crear copias ilimitadas.
 const PREFIX = "qhln:" + self.registration.scope + ":";
-const CACHE = PREFIX + "9";
+const CACHE = PREFIX + "10";
 const BASE = ["pie.js","pie.css","cuadre.js","resumen.js","cuadre.css","horarios.js","horarios.css","informes.js","vendor/jspdf.umd.min.js","corte-local.js",
   "./","index.html","app.html","dashboard.html","terminos.html","privacidad.html",
   "fuentes.css","qhln.css","interior.css","portada.css","portada.js","consulta.js","horas.js","vivo.js","avisos.js","centro.css","centro.js","soporte.js","bandeja.js",
   "fuentes/geomini-var.woff2","fuentes/bungee-400.woff2","fuentes/anton-400.woff2",
-  "favicon.svg","icono-180.png","icono-192.png","icono-512.png","maquina.webp","bolas.webp","manifest.webmanifest"];
+  "favicon.svg","icono-180.png","icono-192.png","icono-512.png","urna-qhln.webp","bolas.webp","manifest.webmanifest"];
 const DATOS = ["hoy.json","recientes.json","lista.json"];
 const archivos = new Set([...BASE,...DATOS].map(s => new URL(s,self.registration.scope).href));
 self.addEventListener("install", e => e.waitUntil((async () => {
@@ -62,7 +62,7 @@ self.QHLNAvisosSW = (() => {
   // Los 29 sorteos y sus horas: horas.js
   const HR = self.QHLNHoras, SCH = HR ? HR.SCH : [];
   const ORD = SCH.map(r => r[0]), PGD = [60, 8, 4], POS = ["1ra", "2da", "3ra"];
-  const NOM = { um: "Únicos mejor puntuados", u: "Solo los que aparecen una vez", r: "Los que se repiten entre quinielas", t: "Todos los distintos", ay: "Ganadores de 1ra de ayer y sus volteados", ay3: "Ganadores de 1ra, 2da y 3ra de ayer" };
+  const NOM = { um: "QHLN Select 25", u: "QHLN Exclusivo", r: "QHLN Conexión", t: "QHLN Total", ay: "QHLN Premium", ay3: "QHLN Elite" };
   const ICONO = "icono-192.png", T = { ahora: () => Date.now(), espera: 8000 };
   // Hora de República Dominicana: UTC-4 fijo, sin horario de verano
   const rd = ms => { const t = new Date(ms - 4 * 36e5); return { d: t.toISOString().slice(0, 10), m: t.getUTCHours() * 60 + t.getUTCMinutes(), dom: t.getUTCDay() === 0 }; };
@@ -169,7 +169,7 @@ self.QHLNAvisosSW = (() => {
     if (quiereLista(E, V, n) && LJ && LJ.para === n.d && LJ.listas) {
       const l = E.lista && LJ.listas[E.lista.l] ? E.lista.l : "um", a = (LJ.listas[l] || []).filter(x => /^\d{2}$/.test(x));
       const c = l === "ay" ? a : a.slice(0, Math.max(1, Math.round(+(E.lista && E.lista.n)) || 25));
-      if (c.length) out.push(nota("Tu lista de hoy · " + ((LJ.nombres || {})[l] || NOM[l] || "Lista"), c.join(" · "), "l|" + n.d, "app.html#lista"));
+      if (c.length) out.push(nota("Tu lista de hoy · " + (NOM[l] || (LJ.nombres || {})[l] || "Lista"), c.join(" · "), "l|" + n.d, "app.html#lista"));
     }
     return out;
   }

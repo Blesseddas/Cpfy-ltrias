@@ -1,5 +1,47 @@
 // Controles de consulta. Cambian la vista, nunca la selección ni sus importes.
 (() => {
+  // El HTML se vuelve a generar cada día. El catálogo de presentación se aplica
+  // a los controles que ya comparten la vista y los informes PDF.
+  const nombres={um:"QHLN Select 25",u:"QHLN Exclusivo",r:"QHLN Conexión",t:"QHLN Total",ay:"QHLN Premium",ay3:"QHLN Elite"};
+  const listas=document.getElementById("ls");
+  if(listas){
+    for(const opcion of listas.options){
+      const titulo=nombres[opcion.value];
+      if(titulo)opcion.textContent=titulo;
+    }
+    const ficha=document.getElementById("lm"), bolas=document.getElementById("ch");
+    const presentar=()=>{
+      const titulo=nombres[listas.value];
+      if(!titulo||!ficha||!bolas)return;
+      const cantidad=bolas.childElementCount;
+      const fecha=document.getElementById("dyt")?.textContent.match(/\d{2}\/\d{2}(?:\/\d{4})?/)?.[0];
+      const mensaje=ficha.textContent;
+      const aviso=mensaje.match(/(?:Sin resultado de .+?\.|De \d+ quinielas? no hay registro .+|Todavía no hay resultados .+)/)?.[0];
+      const repetidos=ficha.querySelector("details");
+      const nombre=document.createElement("b");
+      nombre.textContent=titulo;
+      const total=cantidad+(cantidad===1?" número disponible":" números disponibles");
+      ficha.replaceChildren(nombre,(fecha?" · "+fecha:"")+" · "+total+". Esta lista no predice resultados.");
+      if(aviso)ficha.append(" "+aviso);
+      if(repetidos)ficha.append(repetidos);
+      const caja=document.querySelector("#ayc .astc");
+      if(caja){
+        const h=caja.querySelector("h3"), inicio=caja.querySelector("p")?.firstChild;
+        const nota=caja.querySelector(".mu");
+        if(h)h.textContent="Comparación histórica · "+titulo;
+        if(inicio?.nodeType===3)inicio.data=inicio.data.replace(/(días con resultados, ).*( salieron )/,"$1los números de esta lista$2");
+        if(nota)nota.textContent="Los resultados anteriores no predicen los próximos. Cada número tiene la misma probabilidad en cada posición.";
+      }
+    };
+    if(bolas){
+      new MutationObserver(presentar).observe(bolas,{childList:true});
+      if(bolas.childElementCount)presentar();
+    }
+    const advertencia=document.querySelector("#comb .warn");
+    if(advertencia)for(const nodo of advertencia.childNodes){
+      if(nodo.nodeType===3)nodo.data=nodo.data.replace(/Los números salen de la lista de [^.]+\./,"Los números se toman de "+nombres.um+". El orden de la lista no indica la probabilidad de ganar.");
+    }
+  }
   const mapa = document.getElementById("gr");
   if (mapa) {
     const detalle = document.createElement("output");
