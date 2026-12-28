@@ -84,7 +84,7 @@
     }
     function bolas(ns) {
       if (!ns.length) return nota("Sin números seleccionados.");
-      const n=17, filas=Math.ceil(ns.length/n);
+      const n=ns.length>17&&ns.length<=20?10:17, filas=Math.ceil(ns.length/n);
       espacio(filas*30+7);
       ns.forEach((s,i)=>{
         const x=m+13+i%n*ancho/n, cy=y+13+Math.floor(i/n)*30;
@@ -214,20 +214,36 @@
         }));
     }
     if (view==="bus") {
-      p.nota(texto(q("#br p")));
-      p.tabla("Historial por quiniela",["Quiniela","Frecuencia","Sorteos sin salir","Apariciones recientes"],
-        [24,22,18,36],filas(q("#br")).map(r=>r.map(texto)));
-      p.nota("Cada número tiene un 1 % de probabilidad por posición en cada sorteo.");
+      const s=el.qhlnDatos;
+      if (!s) throw new Error("Selecciona un número.");
+      p.nota("Número "+s.n+"   /   "+fecha(s.desde)+" a "+fecha(s.hasta)+"   /   "+
+        opcion(el,"#qa-lottery")+"   /   "+(s.pos?s.pos+".º premio":"Todas las posiciones")+
+        (s.consulta?"   /   Filtro "+s.consulta:"")+(s.solo?"   /   Solo con apariciones":""));
+      p.indicadores([["Total histórico",String(s.total)],["En el período",String(s.veces)],["Con apariciones",s.con+" de "+s.cuantas],
+        ["Última aparición",s.ultima?fecha(s.ultima.ultimo.dia):"—"]]);
+      p.nota("Historial desde "+fecha(s.primerDia)+". Cada posición se cuenta por separado. El filtro de período se aplica a las tres columnas de premios y al detalle de fechas.");
+      p.tabla("Resumen por quiniela",["Quiniela","Histórico","1.º","2.º","3.º","Última vez","Sin salir"],
+        [31,-13,-7,-7,-7,22,-12],s.visibles.map(f=>[f.nombre,String(f.veces),...f.pos.map(String),
+          f.ultimo?fecha(f.ultimo.dia):"—",String(f.sin??"—")]));
+      p.tabla("Apariciones en el período",["Quiniela","Fecha","Premio"],[55,25,-20],
+        s.visibles.flatMap(f=>f.historial.map(h=>[f.nombre,fecha(h.dia),h.pos+".º"])));
+      if(!s.visibles.length) p.nota("Sin quinielas para estos filtros.");
+      p.nota("Los resultados anteriores no predicen el próximo sorteo.");
     }
     if (view==="sem") {
-      p.nota(opcion(el,"#sb")+"   /   "+dinero(valor("#sm"))+" por número");
-      p.bolas(seleccion(q("#sn")));
-      p.nota(texto(q("#sn .gc + .mu")));
-      kpis("#sn",["Sorteos","Gasto simulado","Premios simulados","Balance simulado"]);
-      p.nota("La simulación considera todas las quinielas sorteadas. El tablero recoge solo las jugadas marcadas.");
-      p.tabla("Simulación diaria",["Día","Sorteos","Coincidencias","Gasto","Premios","Neto","Acumulado"],
-        [12,-9,28,-12,-13,-13,-13],filas(q("#sw7")).map(r=>r.map((c,i)=>i===2 && c.querySelector(".bola") ?
-          todos(c,".bola").map(b=>texto(b)+" "+texto(b.nextElementSibling)).join("\n") : texto(c))));
+      const s=el.qhlnDatos, t=s.tot;
+      const mon=c=>s.valido?dinero(c/100):"—";
+      p.nota(opcion(el,"#sb")+"   /   "+opcion(el,"#qa-group")+"   /   "+mon(s.valor)+" por número");
+      p.bolas(s.elegidos);
+      p.nota(texto(q(".qa-foot")));
+      p.indicadores([["Sorteos",String(t.sorteos)],["Gasto simulado",mon(t.gasto)],["Premios simulados",mon(t.premios)],["Balance simulado",mon(t.balance)]]);
+      p.tabla("Simulación diaria",["Día","Sorteos","Salidas","Gasto","Premios","Balance","Acumulado"],
+        [13,-10,-10,-15,-16,-17,-19],s.filas.map(f=>[f.nombre+" "+f.dia.slice(8),...(!f.sorteos?
+          ["—","—","—","—","—","—"]:[String(f.sorteos),String(f.veces),mon(f.gasto),mon(f.premios),mon(f.balance),mon(f.acumulado)])]));
+      p.tabla("Apariciones de la selección   /   "+t.veces,["Fecha","Número","Quiniela","Posición","Premio simulado"],[18,12,33,13,-24],
+        s.filas.flatMap(f=>f.hits.map(h=>[fecha(f.dia),h.n,h.quiniela,h.pos+".º",mon(h.premio)])));
+    }
+    if (view==="sem" && q("#swg .swc")) {
       p.nota("Tablero   /   "+opcion(el,"#sf")+"   /   Multiplicador   "+opcion(el,"#swm"));
       const k=todos(el,"#swg .kp > div > b").map(texto);
       if (k.length) p.indicadores([["Marcadas",k[1]],["Costo",k[2]],["Premios",k[3]],["Balance",k[4]]]);
@@ -239,8 +255,6 @@
       todos(el,"#swg .swt").forEach(t=>p.tabla(texto(t.querySelector("h3")),
         ["Quiniela","Resultado","Monto","Costo","Acumulado","Premio","Neto"],
         [23,17,-12,-12,-13,-12,-11],filas(t).map(r=>r.map(texto))));
-      p.tabla("Apariciones del Top 10",["Número","Quiniela","Día","Posición","Premio simulado"],[12,35,13,15,-25],
-        todos(el,"#sd .hr").map(r=>[".bola",".nm b",".nm small",".chip",".pz"].map(s=>texto(r.querySelector(s)).replace(/ ·$/,""))));
     }
     if (view==="comb" || view==="pale" || view==="tripleta") {
       p.bolas(seleccion(el));

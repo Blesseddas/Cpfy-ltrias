@@ -278,6 +278,21 @@ def semanas_guardadas():
     return out
 
 
+def ranking_semanal(q, inicio):
+    """Solo sorteos anteriores al domingo. No consulta los resultados que se evaluarán."""
+    anterior = q[q.Fecha < inicio]
+    columnas = [A.puntuar(g[["Primero", "Segundo", "Tercero"]].values)["puntaje"]
+                for _, g in anterior.groupby("Sorteo") if len(g) >= MIN_SUG]
+    if not columnas:
+        return []
+    return list(pd.concat(columnas, axis=1).mean(axis=1).sort_values(ascending=False).index)
+
+
+def ampliar_top(ranking, originales):
+    """Extensión retrospectiva. El Top 10 archivado siempre tiene prioridad."""
+    return "".join([n for n in ranking if n not in originales][:10])
+
+
 def historial_semanas(q, sem):
     """Top 10 de cada semana anterior, para recorrerlas en la página. Las que el robot fijó a tiempo salen como
     registradas (t="R"); las de antes se reconstruyen con los datos hasta el sábado previo (t="X", retrospectivo).
@@ -289,6 +304,7 @@ def historial_semanas(q, sem):
         Path(SEMS).write_text(json.dumps(list(regs.values())), encoding="utf-8")
     elif regs[sem["inicio"]]["numeros"] != sem["numeros"]:
         raise ValueError("Dos listas distintas para la misma semana")
+    sem["extra"] = ampliar_top(ranking_semanal(q, sem["inicio"]), sem["numeros"])
     qn = sorted(SORTEOS)
     listos = [g.Fecha.iloc[A.MIN_HIST - 1] for _, g in q.groupby("Sorteo") if len(g) >= A.MIN_HIST]
     if not listos:
@@ -298,18 +314,16 @@ def historial_semanas(q, sem):
     out = []
     while d.isoformat() < sem["inicio"]:
         fijado, fin = (d - dt.timedelta(days=1)).isoformat(), (d + dt.timedelta(days=6)).isoformat()
+        ranking = ranking_semanal(q, d.isoformat())
         if d.isoformat() in regs:
             nums, t = regs[d.isoformat()]["numeros"], "R"
         else:
-            qq = q[q.Fecha <= fijado]
-            pt = pd.concat([A.puntuar(g[["Primero", "Segundo", "Tercero"]].values)["puntaje"]
-                            for _, g in qq.groupby("Sorteo") if len(g) >= MIN_SUG], axis=1)
-            nums, t = list(pt.mean(axis=1).sort_values(ascending=False).head(10).index), "X"
+            nums, t = ranking[:10], "X"
         w = q[(q.Fecha > fijado) & (q.Fecha <= fin)]
         qd = [int((w.Fecha == (d + dt.timedelta(days=i)).isoformat()).sum()) for i in range(7)]
         a = [[(dt.date.fromisoformat(r.Fecha) - d).days, qn.index(r.Sorteo), j + 1, n] for r in w.itertuples()
              for j, n in enumerate((r.Primero, r.Segundo, r.Tercero)) if n in nums]
-        out.append(dict(i=d.isoformat(), t=t, n=nums, qd=qd, a=a))
+        out.append(dict(i=d.isoformat(), t=t, n=nums, qd=qd, a=a, extra=ampliar_top(ranking, nums)))
         d += dt.timedelta(days=7)
     return dict(q=qn, w=out)
 
@@ -327,7 +341,13 @@ def historial_dias(q):
             sg[(r.Fecha, r.Sorteo)] = "".join(r.Numeros.split())
     pr = reg[reg.Origen == "Registrado"].groupby("Sorteo").Fecha.min()   # rg: desde qué día se guardan antes del sorteo
     ok = lambda x, n: x if re.fullmatch(r"[0-9]{%d}" % n, x or "") else "-" * n   # incompleto o raro: como si no hubiera
-    return dict(q=qn, d0=dias[0], rg=[pr.get(s, "") for s in qn], r="".join(ok(res.get((f, s)), 6) for f in dias for s in qn),
+    # Solo premios antiguos para el buscador. El calendario conserva sus 400 días.
+    inicio = dt.date.fromisoformat(q.Fecha.min())
+    antes = {(r.Fecha, r.Sorteo): r.Primero + r.Segundo + r.Tercero
+             for r in q[q.Fecha < dias[0]].itertuples()}
+    prefijo = "".join(antes.get(((inicio + dt.timedelta(days=i)).isoformat(), s), "------")
+                      for i in range((dt.date.fromisoformat(dias[0]) - inicio).days) for s in qn)
+    return dict(q=qn, d0=dias[0], pre=prefijo, rg=[pr.get(s, "") for s in qn], r="".join(ok(res.get((f, s)), 6) for f in dias for s in qn),
                 t="".join(ok(sg.get((f, s)), 10) for f in dias for s in qn))
 
 
@@ -362,12 +382,12 @@ def reconstruir():
              pair_top=[(a + "-" + b, int(v)) for (a, b), v in pc.head(3).items()],
              pair_exp=round(len(q) * 3 / (100 * 99 / 2), 1), dow=dp, total=len(q),
              desde=q.Fecha.min(), actualizado=q.Fecha.max(), aci=aci, sem=sem, semh=semh, nv=nv, hist=historial_dias(q))
-    plantilla = Path("plantilla_app.html").read_text(encoding="utf-8")
+    plantilla = Path("plantilla_app.html").read_bytes().decode("utf-8")
     if plantilla.count("__DATA__") != 1:
         raise ValueError("Se esperaba un marcador __DATA__ en la plantilla")
     html = plantilla.replace("__DATA__", json.dumps(D, separators=(",", ":"), allow_nan=False))
     Path("recientes.json").write_text(json.dumps(aci["rec"], separators=(",", ":")), encoding="utf-8")
-    Path("app.html").write_text(html, encoding="utf-8")   # las fechas y el total se pintan desde los datos (D.desde, D.actualizado, D.total)
+    Path("app.html").write_bytes(html.encode("utf-8"))  # Conservar los saltos de la plantilla en Windows y Linux.
     sincronizar_portada(D)
     escribir_lista(D)
     print(f"App regenerada: {len(q)} sorteos hasta {D['actualizado']}.")
