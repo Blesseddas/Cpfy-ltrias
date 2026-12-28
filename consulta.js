@@ -113,3 +113,126 @@
   };
   document.head.append(estilo);
 })();
+
+// Presentación de las tablas que la aplicación ya dibujó. Se conservan las
+// celdas completas para que los PDF sigan incluyendo todos los detalles.
+(() => {
+  function observar(id, presentar) {
+    const panel = document.getElementById(id);
+    if (!panel) return;
+    function preparar() {
+      const tabla = panel.querySelector("table");
+      if (!tabla || tabla.hasAttribute("data-presentada")) return;
+      const filas = Array.from(tabla.rows).filter(f => f.querySelector("td"));
+      if (!filas.length) return;
+      tabla.setAttribute("data-presentada","");
+      presentar(tabla,filas);
+    }
+    new MutationObserver(preparar).observe(panel,{childList:true});
+    preparar();
+  }
+  function crear(tag, clase, texto) {
+    const el = document.createElement(tag);
+    if (clase) el.className = clase;
+    if (texto) el.textContent = texto;
+    return el;
+  }
+  observar("sw7", (tabla, filas) => {
+    if (!filas.every(f => f.cells.length === 7)) return;
+    const resumen = crear("section","detalle-dias");
+    const controles = crear("div","detalle-cabecera");
+    const alternar = crear("button");
+    alternar.type = "button";
+    controles.append(crear("h3","","Resumen diario"),alternar);
+    resumen.append(controles);
+    const cabecera = crear("div","detalle-linea detalle-rotulos");
+    const rotulos = ["Día","Sorteos","Apariciones","Gasto","Premios","Balance","Acumulado"];
+    rotulos.forEach(t => cabecera.append(crear("span","",t)));
+    cabecera.setAttribute("aria-hidden","true");
+    resumen.append(cabecera);
+    const detalles = [];
+    function estado() {
+      alternar.textContent = detalles.every(d => d.open) ? "Cerrar todos" : "Abrir todos";
+    }
+    for (const fila of filas) {
+      const celdas = Array.from(fila.cells);
+      const dia = crear("details"), linea = crear("summary","detalle-linea");
+      const bolas = Array.from(celdas[2].querySelectorAll(".bola"));
+      const desglose = crear("div","detalle-premios");
+      celdas.forEach((celda,i) => {
+        const valor = i === 2 && bolas.length ? String(bolas.length) : celda.textContent.trim();
+        const item = crear("span","detalle-valor",valor);
+        if (i) item.prepend(crear("small","detalle-etiqueta",rotulos[i]+" "));
+        if (i === 5 || i === 6) {
+          if (/^[−-]/.test(valor)) item.classList.add("detalle-negativo");
+          else if (/^RD\$[1-9]/.test(valor)) item.classList.add("detalle-positivo");
+        }
+        linea.append(item);
+      });
+      const importes = crear("div","detalle-importes");
+      for (const i of [1,3,4,6]) importes.append(linea.children[i].cloneNode(true));
+      for (const bola of bolas) {
+        const item = crear("div");
+        item.append(bola.cloneNode(true),crear("span","",bola.nextElementSibling?.textContent.trim()));
+        desglose.append(item);
+      }
+      if (!bolas.length) desglose.append(crear("span","",celdas[2].textContent.trim()));
+      dia.append(linea,importes,desglose);
+      dia.addEventListener("toggle",estado);
+      detalles.push(dia);
+      resumen.append(dia);
+    }
+    alternar.onclick = () => {
+      const abrir = detalles.some(d => !d.open);
+      detalles.forEach(d => d.open = abrir);
+      estado();
+    };
+    estado();
+    tabla.before(resumen);
+    tabla.hidden = true;
+  });
+
+  const filtros = {nombre:"", recientes:false};
+  const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+  observar("br", (tabla,filas) => {
+    if (!filas.every(f => f.cells.length === 4)) return;
+    const barra = crear("div","detalle-filtros"), busqueda = crear("input");
+    busqueda.type = "search";
+    busqueda.placeholder = "Filtrar por nombre";
+    busqueda.setAttribute("aria-label","Filtrar por nombre de quiniela");
+    busqueda.value = filtros.nombre;
+    const opcion = crear("label"), recientes = crear("input");
+    recientes.type = "checkbox";
+    recientes.checked = filtros.recientes;
+    opcion.append(recientes,"Solo con apariciones recientes");
+    const limpiar = crear("button","","Limpiar filtros");
+    limpiar.type = "button";
+    const aviso = crear("div","detalle-aviso");
+    aviso.setAttribute("role","status");
+    const aplicar = () => {
+      filtros.nombre = busqueda.value;
+      filtros.recientes = recientes.checked;
+      const texto = normalizar(busqueda.value);
+      for (const fila of filas) {
+        fila.hidden = !normalizar(fila.cells[0].textContent).includes(texto) ||
+          (recientes.checked && !fila.cells[3].querySelector(".chip"));
+      }
+      limpiar.hidden = !busqueda.value && !recientes.checked;
+      const vacia = !filas.some(f => !f.hidden);
+      tabla.hidden = vacia;
+      aviso.textContent = vacia ? "No hay quinielas con estos filtros." :
+        limpiar.hidden ? "" : "El total y el PDF incluyen todas las quinielas.";
+    };
+    busqueda.addEventListener("input",aplicar);
+    recientes.addEventListener("change",aplicar);
+    limpiar.onclick = () => {
+      busqueda.value = "";
+      recientes.checked = false;
+      aplicar();
+      busqueda.focus();
+    };
+    barra.append(busqueda,opcion,limpiar);
+    tabla.before(barra,aviso);
+    aplicar();
+  });
+})();
