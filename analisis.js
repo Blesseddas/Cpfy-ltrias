@@ -1,6 +1,7 @@
 /* Herramientas de análisis de QHLN. Solo resultados completos de la base histórica. */
 (function(root) {
 "use strict";
+const rotulo = root.QHLNHoras?.rotulo ?? (s=>s);
 const pad = n=>String(n).padStart(2,"0");
 const meses="ene feb mar abr may jun jul ago sep oct nov dic".split(" ");
 const dias="Dom Lun Mar Mié Jue Vie Sáb".split(" ");
@@ -22,7 +23,8 @@ const dinero=(c,signo=false)=>(c<0?"−":signo&&c>0?"+":"")+"RD$"+num(Math.abs(c
 const tipo=n=>n>0?"qa-mas":n<0?"qa-menos":"";
 const numero=n=>/^\d{2}$/.test(n);
 const centavos=v=>Number.isFinite(+v)&&+v>0&&+v<=1e7 ? Math.round(+v*100) : 0;
-const bases={m:"Método QHLN",sp:"1.er premio · 7 días previos",s2:"1.er premio · 14 días previos",mp:"1.er premio · 30 días previos",t3:"1.er premio · 91 días previos",am:"1.er premio · mes del año anterior",as:"1.er premio · semana del año anterior",td:"1.er premio · historial previo"};
+const tops=[10,20,25];
+const bases={m:"Método QHLN Basic",s2:"Método QHLN Pro",mp:"Método QHLN Pro Max",sp:"Método QHLN Elite",t3:"Método QHLN Premium",td:"Método QHLN Ultra"};
 const grupos={todas:"Todas las quinielas",ang:"Solo Anguila",sin:"Sin Anguila",rd:"República Dominicana",us:"Estados Unidos"};
 function incluye(nombre,f) {
   const a=nombre.startsWith("Anguila"),u=nombre.startsWith("Americanas");
@@ -33,6 +35,51 @@ function empaquetar(D,orden){
   const semanas=(D.semh?.w||[]).map(w=>[w.i,w.n.join(""),w.extra||"",w.t]);
   if(sem) semanas.push([sem.inicio,sem.numeros.join(""),sem.extra||"","R"]);
   return {q:h.q,orden,desde:add(h.d0,-pre.length/(h.q.length*6)),fin:D.actualizado,r:pre+h.r,semanas};
+}
+
+// El tablero y el resumen comparten el mismo cálculo en centavos. Una casilla
+// marcada sin resultado definitivo detiene la progresión hasta poder liquidarla.
+function aplicarJugadas(s,{marcas,multiplicador,quinielas,resultado,tarifas={}}) {
+  const celdas={}, usadas=new Set();
+  const tot={sorteos:0,veces:0,gasto:0,premios:0,balance:0,pendientes:0};
+  let importe=s.valor;
+  const filas=s.filas.map(({dia,nombre,futuros})=>{
+    const f={dia,nombre,futuros,hits:[],sorteos:0,veces:0,gasto:0,premios:0,pendientes:0};
+    for(const q of quinielas(s.grupo,dia)) {
+      const clave=[s.w.inicio,dia,q].join("|");
+      if(!marcas[clave]) continue;
+      usadas.add(q);
+      f.sorteos++;
+      const r=resultado(dia,q);
+      if(importe===null||!Array.isArray(r)||r.length!==3||!r.every(numero)) {
+        celdas[clave]={st:"pen",amt:importe};
+        f.pendientes++;
+        importe=null;
+        continue;
+      }
+      const pagos=tarifas[q]||[60,8,4], aciertos=[];
+      let premio=0;
+      r.forEach((n,j)=>{
+        if(!s.elegidos.includes(n))return;
+        const pago=Math.round(importe*pagos[j]);
+        aciertos.push(j+1);
+        premio+=pago;
+        f.hits.push({quiniela:q,n,pos:j+1,premio:pago});
+      });
+      const primera=aciertos.includes(1), gasto=importe*s.elegidos.length;
+      celdas[clave]={st:primera?"gan":"per",amt:importe,c:gasto,p:premio,r,hit:aciertos.map(j=>j+"º").join(" ")};
+      f.gasto+=gasto;
+      f.premios+=premio;
+      importe=primera?s.valor:importe*multiplicador;
+    }
+    f.veces=f.hits.length;
+    f.balance=f.premios-f.gasto;
+    for(const k in tot)tot[k]+=f[k];
+    f.acumulado=tot.balance;
+    return f;
+  });
+  const tablero={filas,tot,celdas,siguiente:importe,multiplicador};
+  return tot.sorteos ? {...s,tablero,jugadas:true,filas,tot,nq:usadas.size} : {...s,tablero,jugadas:false};
 }
 
 function modelo(datos) {
@@ -61,17 +108,18 @@ function modelo(datos) {
     const w=semanasUI[i];
     if(!w) return [];
     if(base==="m") return w.numeros;
-    const fin=ind(w.inicio)-1;
-    const [a,b]={sp:[fin-6,fin],s2:[fin-13,fin],mp:[fin-29,fin],t3:[fin-90,fin],
-      am:[fin-380,fin-350],as:[fin-363,fin-357],td:[0,fin]}[base]||[0,fin];
+    if(!Object.hasOwn(bases,base))return [];
+    const b=ind(w.inicio)-1;
+    const ventana={sp:7,s2:14,mp:30,t3:91}[base];
+    const a=ventana?b-ventana+1:0;
     const freq=new Map();
     for(let j=Math.max(a,0);j<=b;++j) for(const [,n] of diasConDatos[j]||[]) freq.set(n,(freq.get(n)||0)+1);
-    return [...freq.keys()].sort((x,y)=>freq.get(y)-freq.get(x)||x.localeCompare(y)).slice(0,20);
+    return [...freq.keys()].sort((x,y)=>freq.get(y)-freq.get(x)||x.localeCompare(y)).slice(0,25);
   }
   function resumen({i=max,top=10,base="m",monto=5,grupo="todas",seleccion,tarifas={}}={}) {
     const w=semanasUI[i];
     if(!w) return null;
-    const lista=serie(i,base).slice(0,top===20?20:10), elegidos=lista.filter(n=>!seleccion||seleccion.includes(n));
+    const lista=serie(i,base).slice(0,tops.includes(top)?top:10), elegidos=lista.filter(n=>!seleccion||seleccion.includes(n));
     const valor=centavos(monto), valido=valor>0, qs=orden.map(k=>incluye(k,grupo));
     const tot={sorteos:0,veces:0,gasto:0,premios:0,balance:0};
     const filas=dias.map((nombre,j)=>{
@@ -178,26 +226,29 @@ function detalleDia(f,s) {
   const detalle=[1,2,3].map(p=>{
     const grupo=f.hits.filter(h=>h.pos===p);
     return `<div class="qa-prizes"><h4>${pastilla(p)} ${["Primer","Segundo","Tercer"][p-1]} premio <small>${grupo.length}</small></h4>
-    ${grupo.map(h=>`<div class="qa-hit">${btn("ver-"+h.n,h.n,"Buscar el número "+h.n,"qa-mini")}<span>${esc(h.quiniela)}</span><b>${s.valido?dinero(h.premio):"—"}</b></div>`).join("")||'<span class="qa-note">Sin apariciones</span>'}</div>`;
+    ${grupo.map(h=>`<div class="qa-hit">${btn("ver-"+h.n,h.n,"Buscar el número "+h.n,"qa-mini")}<span>${esc(rotulo(h.quiniela))}</span><b>${s.valido?dinero(h.premio):"—"}</b></div>`).join("")||'<span class="qa-note">Sin apariciones</span>'}</div>`;
   }).join("");
+  if(f.pendientes===f.sorteos)return '<p class="qa-note">Pendiente de resultados confirmados.</p>';
   return `<div class="qa-mobile-sums">${[["Gasto",f.gasto],["Premios",f.premios],["Acumulado",f.acumulado]].map(([t,v])=>`<span>${t}<b>${s.valido?dinero(v):"—"}</b></span>`).join("")}</div>`+
+   (f.pendientes?'<p class="qa-note">Quedan jugadas pendientes de liquidar.</p>':"")+
    (f.hits.length?`<div class="qa-groups">${detalle}</div>`:`<p class="qa-note">${s.elegidos.length?"Ningún número seleccionado salió este día.":"Selecciona al menos un número."}</p>`);
 }
 function tablaSemanal(s) {
   const peak=Math.max(1,...s.filas.map(f=>f.veces));
   const montos=(f,activo)=>{
-    const cell=(x,cl="",signo=false)=>`<span class="${cl}">${activo&&s.valido?dinero(x,signo):"—"}</span>`;
+    const cell=(x,cl="",signo=false)=>`<span class="${cl}">${activo&&s.valido&&f.sorteos!==f.pendientes?dinero(x,signo):"—"}</span>`;
     return cell(f.gasto,"qa-wide")+cell(f.premios,"qa-wide")+cell(f.balance,"qa-balance "+tipo(f.balance),true)+cell(f.acumulado,"qa-wide qa-acum "+tipo(f.acumulado),true);
   };
   const rows=s.filas.map(f=>{
     const activo=f.sorteos>0;
-    const cifras=`<span class="qa-first">${f.nombre} ${fecha(f.dia)}<small class="qa-small">${activo?f.sorteos+" sorteos":f.futuros?"Pendiente":"Sin datos"}</small></span>
+    const estadoDia=f.futuros?"Pendiente":s.jugadas?"Sin jugadas":"Sin datos";
+    const cifras=`<span class="qa-first">${f.nombre} ${fecha(f.dia)}<small class="qa-small">${activo?f.sorteos+(f.sorteos===1?" sorteo":" sorteos"):estadoDia}</small></span>
       <span class="qa-wide">${activo?f.sorteos:"—"}</span>
       <span class="qa-meter"><b>${activo?f.veces:"—"}</b><i class="qa-wide"><i style="width:${100*f.veces/peak}%"></i></i></span>
       ${montos(f,activo)}${activo?flecha:"<span></span>"}`;
     const id="qa-day-"+f.dia;
     return activo?`<div class="qa-entry">${btn("",cifras,null,"qa-row qa-days",'data-fila="'+id+'" aria-expanded="false" aria-controls="'+id+'"')}<div class="qa-sub" id="${id}" hidden>${detalleDia(f,s)}</div></div>`:
-      `<div class="qa-entry"><div class="qa-row qa-days qa-pending">${cifras}<small class="qa-status">${f.futuros?"Pendiente":"Sin datos"}</small></div></div>`;
+      `<div class="qa-entry"><div class="qa-row qa-days qa-pending">${cifras}<small class="qa-status">${estadoDia}</small></div></div>`;
   }).join("");
   const t=s.tot;
   return `<div class="qa-row qa-days qa-hd"><span>Día</span><span class="qa-wide">Sorteos</span><span>Apariciones</span><span class="qa-wide">Gasto</span><span class="qa-wide">Premios</span><span>Balance</span><span class="qa-wide">Acumulado</span><span></span></div>
@@ -211,7 +262,7 @@ function montarSemana(root,modelo,cfg={}) {
   let i=cfg.inicial??max, top=10, seleccionActual;
   const origenPorSemana=new Map();
   root.classList.add("qa");
-  root.innerHTML=`<div class="qa-heading"><div class="qa-title"><h2>Top de la semana</h2><div class="qa-seg" role="group" aria-label="Cantidad de números">${[10,20].map(n=>btn("top"+n,"Top "+n,"", "",'aria-pressed="'+(top===n)+'"')).join("")}</div></div>
+  root.innerHTML=`<div class="qa-heading"><div class="qa-title"><h2>Top de la semana</h2><div class="qa-seg" role="group" aria-label="Cantidad de números">${tops.map(n=>btn("top"+n,"Top "+n,"", "",'aria-pressed="'+(top===n)+'"')).join("")}</div></div>
     <div class="qa-weeknav">${btn("prev",icon("atras"),"Semana anterior","qa-square")}
     <span class="qa-picker qa-week">${icon("fecha")}<select id="swk" aria-label="Elegir semana">${semanas.map((w,j)=>option(w.inicio,w.nombre+(j===max?" · actual":""))).reverse().join("")}</select>${icon("abajo",15)}</span>
     ${btn("next",icon("adelante"),"Semana siguiente","qa-square")}</div></div>
@@ -228,6 +279,7 @@ function montarSemana(root,modelo,cfg={}) {
   monto.min="0.01";monto.step="0.01";monto.max="10000000";monto.inputMode="decimal";
   $(".qa-place").replaceWith(monto);
   const sw=$("#swk"),sb=$("#sb"),grupo=$("#qa-group");
+  if(Object.hasOwn(grupos,cfg.grupo))grupo.value=cfg.grupo;
   const metodo=j=>origenPorSemana.get(j)||"m";
   const clave=j=>[j,top,metodo(j)].join("|");
   if(cfg.incluir) memoria.set(clave(max),cfg.incluir.slice());
@@ -235,29 +287,40 @@ function montarSemana(root,modelo,cfg={}) {
     return modelo.resumen({i:j,top,base:metodo(j),monto:monto.value,grupo:grupo.value,seleccion:memoria.get(clave(j)),tarifas:cfg.tarifas});
   }
   function render(motivo) {
-    const s=leer(i), {lista,elegidos,w,tot:t}=s;
+    const base=leer(i);
+    const s=cfg.tablero?aplicarJugadas(base,cfg.tablero()):base;
+    const {lista,elegidos,w,tot:t}=s;
     seleccionActual=s;sw.value=w.inicio;sb.value=s.base;
     $('[data-qa="prev"]').disabled=i===0;$('[data-qa="next"]').disabled=i===max;
-    for(const n of [10,20]) $('[data-qa="top'+n+'"]').setAttribute("aria-pressed",String(top===n));
+    for(const n of tops) $('[data-qa="top'+n+'"]').setAttribute("aria-pressed",String(top===n));
     $(".qa-count").textContent=elegidos.length+" de "+lista.length;
     const bolas=$(".qa-numbers");
+    bolas.dataset.top=String(top);
     if(bolas.dataset.lista!==lista.join("")){
       bolas.dataset.lista=lista.join("");
       bolas.innerHTML=lista.map(n=>btn("num"+n,n,"Número "+n,"qa-ball")).join("")||'<span class="qa-tip">Sin datos para este origen.</span>';
     }
-    bolas.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(elegidos.includes(b.textContent))));
-    const calculable=s.valido&&t.sorteos>0;
+    bolas.querySelectorAll("button").forEach((b,j)=>{
+      b.style.setProperty("--turno",j);
+      b.setAttribute("aria-pressed",String(elegidos.includes(b.textContent)));
+    });
+    bolas.setAttribute("aria-label",s.jugadas?"Números incluidos en las jugadas":"Números incluidos en la simulación");
+    const calculable=s.valido&&t.sorteos>(t.pendientes||0);
     monto.setAttribute("aria-invalid",String(!s.valido));
-    const aviso=!s.valido?"Escribe un monto positivo de hasta RD$10,000,000.":!lista.length?"No hay historial para ese período. Elige otro origen de la lista.":!elegidos.length?"Selecciona al menos un número para simular la semana.":lista.length<top?"Solo hay "+lista.length+" números distintos para este origen.":"";
+    const aviso=!s.valido?"Escribe un monto positivo de hasta RD$10,000,000.":!lista.length?"No hay historial para ese período. Elige otro origen de la lista.":!elegidos.length?"Selecciona al menos un número.":lista.length<top?"Solo hay "+lista.length+" números distintos para este origen.":"";
     $(".qa-summary").innerHTML=(aviso?`<div class="qa-msg" role="status">${aviso}</div>`:"")+`<div class="qa-stats">
-      ${kpi("lista","Sorteos",num(t.sorteos),s.nq+" quinielas incluidas")}
-      ${kpi("billetera","Gasto simulado",calculable?dinero(t.gasto):"—",elegidos.length+" números × "+(s.valido?dinero(s.valor):"—"))}
-      ${kpi("premio","Premios simulados",calculable?dinero(t.premios):"—",t.veces+(t.veces===1?" aparición":" apariciones"))}
-      ${kpi("grafico","Balance simulado",calculable?dinero(t.balance,true):"—",i===max?"Semana en curso":"Semana cerrada",tipo(t.balance))}
+      ${kpi("lista","Sorteos",num(t.sorteos),s.nq+(s.nq===1?" quiniela incluida":" quinielas incluidas"))}
+      ${kpi("billetera",s.jugadas?"Gasto":"Gasto simulado",calculable?dinero(t.gasto):"—",elegidos.length+(elegidos.length===1?" número":" números")+(s.jugadas&&s.tablero.multiplicador>1?" · inicial ":" × ")+(s.valido?dinero(s.valor):"—"))}
+      ${kpi("premio",s.jugadas?"Premios":"Premios simulados",calculable?dinero(t.premios):"—",t.veces+(t.veces===1?" aparición":" apariciones"))}
+      ${kpi("grafico",s.jugadas?"Balance":"Balance simulado",calculable?dinero(t.balance,true):"—",t.pendientes?t.pendientes+(t.pendientes===1?" pendiente":" pendientes"):i===max?"Semana en curso":"Semana cerrada",tipo(t.balance))}
     </div>`;
     $(".qa-daily").innerHTML=tablaSemanal(s);
-    const fuente=s.base==="m"?(w.tipo==="R"?"Top 10 archivado.":"Top 10 reconstruido.")+(top===20?" Los números adicionales se reconstruyeron con el historial previo.":""):bases[s.base]+".";
-    $(".qa-foot").textContent=fuente+" Fecha de referencia "+corta(w.fecha)+". Simulación con resultados confirmados. No se registran jugadas al cambiar la selección ni se predicen resultados.";
+    const fuente=bases[s.base]+"."+(s.base==="m"?
+      (w.tipo==="R"?" Top 10 archivado.":" Top 10 reconstruido.")+
+      (top>10?" Los números adicionales se reconstruyeron con el historial previo.":""):"");
+    $(".qa-foot").textContent=fuente+" Fecha de referencia "+corta(w.fecha)+". "+(s.jugadas
+      ?"Solo se suman las jugadas marcadas con resultados confirmados. Se aplica el multiplicador ×"+s.tablero.multiplicador+" del tablero."
+      :"Simulación con resultados confirmados. No se registran jugadas al cambiar la selección ni se predicen resultados.");
     ab.actualizar();cfg.cambio?.(s,motivo);
   }
   const cambiar=j=>{i=Math.min(max,Math.max(0,j));ab.borrar();render("semana");};
@@ -272,7 +335,7 @@ function montarSemana(root,modelo,cfg={}) {
       cambiar(i+(accion==="prev"?-1:1));if(b.disabled)sw.focus();return;
     }
     if(accion.startsWith("ver-")){cfg.abrirNumero?.(accion.slice(4));return;}
-    if(accion==="top10"||accion==="top20") {top=+accion.slice(3);ab.borrar();}
+    if(tops.some(n=>accion==="top"+n)) {top=+accion.slice(3);ab.borrar();}
     if(accion==="reset") memoria.delete(clave(i));
     if(accion.startsWith("num")) {
       const n=accion.slice(3),arr=seleccionActual.elegidos;
@@ -292,7 +355,7 @@ const ordenes={reciente:"Más recientes",frecuencia:"Más apariciones en el per�
 const plazos={7:"Últimos 7 días",30:"Últimos 30 días",90:"Últimos 90 días",365:"Últimos 365 días",0:"Todo el historial"};
 function resumenBusqueda(s) {
   const ult=s.ultima, fechaUlt=ult?fecha(ult.ultimo.dia,true):"Sin registro";
-  const leyenda=ult?esc(ult.nombre)+" · "+ult.ultimo.pos.map(j=>j+".º").join(" y "):"Sin apariciones en el historial";
+  const leyenda=ult?esc(rotulo(ult.nombre))+" · "+ult.ultimo.pos.map(j=>j+".º").join(" y "):"Sin apariciones en el historial";
   return `<div class="qa-stats qa-found">
     ${kpi("numero","Total histórico",num(s.total),num(s.sorteos)+" sorteos consultados")}
     ${kpi("fecha","En el período",num(s.veces),periodo(s.desde,s.hasta))}
@@ -304,7 +367,7 @@ function filaBusqueda(f,s) {
   const id="qa-find-"+f.k;
   const ultima=f.ultimo?`<span>${fecha(f.ultimo.dia,f.ultimo.dia.slice(0,4)!==s.hasta.slice(0,4))}</span> ${f.ultimo.pos.map(pastilla).join(" ")}`:"—";
   const gap=f.sin==null?"—":f.sin===0?"Último sorteo":num(f.sin);
-  const cifras=`<span class="qa-first">${esc(f.nombre)}<small class="qa-small">${num(f.veces)} históricas</small></span>
+  const cifras=`<span class="qa-first">${esc(rotulo(f.nombre))}<small class="qa-small">${num(f.veces)} históricas</small></span>
     <span class="qa-wide">${num(f.veces)}</span>
     <span><b class="qa-hits${f.historial.length?"":" qa-zero"}">${num(f.historial.length)}</b></span>
     <span class="qa-wide qa-pos">${f.pos.map((x,j)=>`<span class="${x?"qa-c"+(j+1):""}">${x||"–"}</span>`).join("")}</span>
@@ -382,7 +445,7 @@ function montarBusqueda(root,modelo,cfg={}) {
   return {actual:()=>resultado,fecha:d=>{if(d!==corte){corte=d;render();}},ver:(n,d=modelo.fin)=>{limpiar();input.value=n;corte=d;render();}};
 }
 
-const api={empaquetar,modelo,montarSemana,montarBusqueda,periodo,bases,grupos,icon,incluye};
+const api={empaquetar,modelo,aplicarJugadas,montarSemana,montarBusqueda,periodo,bases,grupos,icon,incluye};
 if(typeof module!=="undefined"&&module.exports) module.exports=api;
 else root.QHLNAnalisis=Object.freeze(api);
 })(globalThis);

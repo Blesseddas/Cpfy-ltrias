@@ -1,7 +1,7 @@
 // La caché sólo contiene los archivos de esta instalación. Los parámetros
 // de tiempo de la actualización no deben crear copias ilimitadas.
 const PREFIX = "qhln:" + self.registration.scope + ":";
-const CACHE = PREFIX + "10";
+const CACHE = PREFIX + "12";
 const BASE = ["pie.js","pie.css","cuadre.js","resumen.js","cuadre.css","horarios.js","horarios.css","informes.js","vendor/jspdf.umd.min.js","corte-local.js",
   "./","index.html","app.html","dashboard.html","terminos.html","privacidad.html",
   "fuentes.css","qhln.css","interior.css","portada.css","portada.js","consulta.js","horas.js","vivo.js","avisos.js","centro.css","centro.js","soporte.js","bandeja.js",
@@ -141,7 +141,7 @@ self.QHLNAvisosSW = (() => {
     });
     return { c, p, h };
   }
-  const nota = (t, body, tag, url, extra) => ({ k: tag, t, o: Object.assign({ body, tag, icon: ICONO, lang: "es-DO", data: { url } }, extra || {}) });
+  const nota = (t, body, tag, url, extra) => ({ k: tag, t: HR?.rotulo?.(t) ?? t, o: Object.assign({ body, tag, icon: ICONO, lang: "es-DO", data: { url } }, extra || {}) });
   const quiereLista = (E, V, n) => !!(E && E.prefs && E.prefs.lista && E.prefs.lista.activo && !V.has("l|" + n.d) && hm(E.prefs.lista.hora) >= 0 && n.m >= hm(E.prefs.lista.hora));
 
   // Decide qué avisos mostrar. E: copia de la página; V: claves ya vistas; n: hora RD; R: resultados de hoy; LJ: lista.json

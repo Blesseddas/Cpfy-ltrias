@@ -109,7 +109,7 @@
   }
   function fila(x) {
     const linea=nodo("div","qc-resultado"), izq=nodo("div","qc-dato");
-    izq.append(nodo("b","",x.q));
+    izq.append(nodo("b","",H.rotulo(x.q)));
     const [hh,mm]=x.hora.split(":");
     const reloj=(+hh%12||12)+":"+mm+(+hh<12?" a. m.":" p. m.")+" RD";
     if(x.r) {
@@ -144,7 +144,7 @@
     $("inicio").hidden=true; $("borrar").hidden=false;
     const yo=nodo("p","qc-yo",pregunta), respuesta=nodo("div","qc-respuesta");
     const autor=nodo("b","qc-autor"); autor.innerHTML=ico("ia",15)+"QHLN IA";
-    respuesta.append(autor,nodo("p","",r.texto));
+    respuesta.append(autor,nodo("p","",H.rotulo(r.texto)));
     if(r.lista.length) {
       const grupo=nodo("div","qc-grupo");
       r.lista.slice(0,3).forEach(x=>grupo.append(fila(x)));
@@ -218,7 +218,7 @@
       b.dataset.entrada=x.clave; b.type="button";
       const nuevo=!leidos.has(x.clave);
       b.classList.toggle("qc-nuevo",nuevo);b.setAttribute("aria-pressed",String(!nuevo));
-      b.setAttribute("aria-label",x.q+" "+x.r.join(", ")+(nuevo?". Marcar leído":". Marcar sin leer"));
+      b.setAttribute("aria-label",H.rotulo(x.q)+" "+x.r.join(", ")+(nuevo?". Marcar leído":". Marcar sin leer"));
       b.append(fila(x));
       b.onclick=()=>{const l=new Set(lista(claves.leidos));if(nuevo)l.add(x.clave);else l.delete(x.clave);guardar(claves.leidos,[...l].slice(-180));pintar();};
       feed.append(b);
@@ -281,7 +281,7 @@
       const nuevas=visibles(filas).filter(x=>!avisados.has(x.clave));
       if(!nuevas.length)return;
       const x=nuevas[0], varios=nuevas.length>1;
-      await reg.showNotification(varios?nuevas.length+" nuevos resultados · QHLN":x.q+" · QHLN",{
+      await reg.showNotification(varios?nuevas.length+" nuevos resultados · QHLN":H.rotulo(x.q)+" · QHLN",{
         body:varios?"Abre la campana para consultar los premios confirmados.":x.r.join("  ·  ")+"  —  Resultado confirmado",
         tag:"qhln-resultado-"+x.clave,icon:"icono-192.png",lang:"es-DO",data:{url:"index.html#notificaciones"}
       });
@@ -302,7 +302,7 @@
     if(!altas.length || sinRed)return;
     if(!panel.open && !document.hidden && !cabecera.closest("[inert]")) {
       esconder();
-      toast.textContent=altas.length===1?altas[0].q+" · "+altas[0].r.join("  "):altas.length+" resultados nuevos";
+      toast.textContent=altas.length===1?H.rotulo(altas[0].q)+" · "+altas[0].r.join("  "):altas.length+" resultados nuevos";
       toast.insertAdjacentHTML("afterbegin",ico("campana",19));toast.hidden=false;
       temporizador=setTimeout(esconder,6500);
     }

@@ -248,3 +248,29 @@ body.interior{background:var(--paper);color:var(--text);padding:0;margin:0;font:
  #sw7 .detalle-dias+table[hidden],#br table[hidden]{display:table!important}
  #br tr[hidden]{display:table-row!important}
 }
+
+/* El resumen permanece visible al desplazar la tabla de cada día. */
+.interior #swg .swt-cabecera{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin:0 0 8px}
+.interior #swg .swt-cabecera h3{margin:0;font-size:clamp(16px,1.7vw,20px);line-height:1.2;color:#10213e}
+#swg .swt-totales{display:flex;justify-content:flex-end;align-items:stretch;max-width:100%;margin:0;font-variant-numeric:tabular-nums}
+#swg .swt-totales>div{min-width:0;padding:0 clamp(10px,2vw,28px);text-align:center;overflow-wrap:anywhere}
+#swg .swt-totales>div+div{border-left:1px solid var(--bd)}
+#swg .swt-totales dt{color:#405474;font-size:13px;line-height:1.22;font-weight:530}
+#swg .swt-totales dd{margin:2px 0 0;color:#10213e;font-size:clamp(15px,1.6vw,18px);font-weight:760;line-height:1.15}
+#swg .swt-totales .positivo{color:#086947}
+#swg .swt-totales .negativo{color:#b52740}
+#swg .swt-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
+#swg .swt-scroll table{min-width:760px;font-variant-numeric:tabular-nums}
+#swg .swt-resultados{white-space:nowrap}
+#swg .swt-resultados>:not(.mu){display:inline-block;min-width:2em;line-height:1.28;text-align:center}
+#swg .swt-acierto{background:#fff2bf;box-shadow:0 0 0 1px #e8c04d;color:#593301;font-weight:700;border-radius:6px;padding:1px 3px}
+@media(max-width:910px){
+ #swg .swt-totales{width:100%;justify-content:stretch}
+ #swg .swt-totales>div{flex:1 1 0%;padding:0 4px}
+}
+@media(max-width:550px){
+ #swg .swt-totales{align-items:stretch}
+ #swg .swt-totales>div{display:flex;flex-direction:column;justify-content:space-between}
+ #swg .swt-totales dt{font-size:12px}
+ #swg .swt-totales dd{font-size:clamp(12px,3.5vw,15px)}
+}

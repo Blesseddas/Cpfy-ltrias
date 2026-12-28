@@ -151,7 +151,7 @@ ${caja("avR", "Resultados al salir", "Los tres números de cada quiniela cuando 
 ${caja("avJ", "Mis jugadas", "Si acertaste o no con lo que registraste hoy en las herramientas. Si marcas solo esta, te avisamos solo de las quinielas que jugaste.")}
 ${caja("avC", "Antes del cierre", "Un recordatorio antes del sorteo de las quinielas que marques.")}
 <fieldset class="avx" id="avCx"><legend class="sr">Opciones de «Antes del cierre»</legend><div class="avn"><label for="avM">Minutos antes del sorteo</label><input id="avM" type="number" min="1" max="120" step="1" inputmode="numeric"></div>
-<fieldset class="avq"><legend>Quinielas</legend><div class="avg">${ORD.map(q => `<label><input type="checkbox" name="avq" value="${q}">${q}</label>`).join("")}</div></fieldset></fieldset>
+<fieldset class="avq"><legend>Quinielas</legend><div class="avg">${ORD.map(q => `<label><input type="checkbox" name="avq" value="${q}">${HR.rotulo(q)}</label>`).join("")}</div></fieldset></fieldset>
 ${caja("avL", "Lista del día", "Los números de la lista que elegiste en Herramientas &gt; Lista.")}
 <fieldset class="avx" id="avLx"><legend class="sr">Opciones de «Lista del día»</legend><div class="avn"><label for="avH">Hora del aviso</label><input id="avH" type="time"></div></fieldset>
 </fieldset>

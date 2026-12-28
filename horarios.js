@@ -50,7 +50,7 @@
       }
       if(!next)return;
       set($("hr-title"),tomorrow?"Primer sorteo de mañana":"Próximo sorteo");
-      set($("nxn"),next.name);
+      set($("nxn"),w.QHLNHoras.rotulo(next.name));
       set($("hr-hour"),(tomorrow?"Mañana":"Hoy")+" a las "+fh(next.hour)+" · RD");
       set($("hr-close"),next.sale);
       $("hr-close").hidden=!next.sale;
@@ -63,7 +63,7 @@
       const b=document.createElement("button");
       b.type="button";b.className="hr-card";b.setAttribute("aria-haspopup","dialog");
       b.innerHTML='<span class="hr-name"></span><span class="hr-time"></span><span class="hr-counter" role="timer" aria-live="off"></span><span class="hr-status"></span>';
-      set(b.children[0],name);
+      set(b.children[0],w.QHLNHoras.rotulo(name));
       b.addEventListener("click",()=>{
         modal=name;lastFocus=b;tick();$("pop").hidden=false;$("px").focus();
       });
@@ -96,7 +96,7 @@
       });
     }
     function popFill(r){
-      set($("pn"),r.name);set($("ph"),"Sorteo a las "+fh(r.hour)+" · RD");
+      set($("pn"),w.QHLNHoras.rotulo(r.name));set($("ph"),"Sorteo a las "+fh(r.hour)+" · RD");
       set($("pt2"),r.done?"Ya sorteó":clock(r.left));
       $("pm").parentNode.hidden=true;
       set($("ps"),[r.done?"Ya pasó la hora programada.":r.sale||"Tiempo hasta el sorteo.",r.mine?"Tienes una jugada registrada hoy.":""].filter(Boolean).join(" "));

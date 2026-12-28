@@ -33,5 +33,10 @@ var QHLNHoras = (function () {
     f = f || hoy(); var g = f < "2026-12-27" ? "2026-12-26" : f;
     return ks.slice().sort(function (a, b) { return min(a, g) - min(b, g) || (POR[a] ? POR[a].i : 99) - (POR[b] ? POR[b].i : 99) });
   }
-  return { SCH: SCH, hora: hora, min: min, orden: orden, verano: verano, hoy: hoy };
+  // La clave original identifica resultados, preferencias y jugadas archivadas.
+  // Acortar únicamente el nombre que se muestra en pantalla y en los informes.
+  function rotulo(texto) {
+    return String(texto).replace(/Anguila 10 AM Mañanero/g, "Anguila 10 AM");
+  }
+  return { SCH: SCH, rotulo: rotulo, hora: hora, min: min, orden: orden, verano: verano, hoy: hoy };
 })();

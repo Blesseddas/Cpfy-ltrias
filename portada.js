@@ -200,7 +200,7 @@
     const result = resultados(rango)[destacado];
     $('feature-meta').textContent = !result ? 'Sin resultados' : provisional(destacado) ? 'Resultado preliminar' :
       destacado === lista[0] ? 'Último resultado disponible' : 'Resultado del sorteo';
-    $('featured').textContent = destacado || 'Pendiente de resultados';
+    $('featured').textContent = (destacado && horas.rotulo(destacado)) || 'Pendiente de resultados';
     $('featured').href = destacado ? 'app.html#quiniela=' + encodeURIComponent(destacado) : '#sorteos';
     $('stamp').textContent = fecha(rango) + (destacado ? ' · ' + hora(destacado,rango) + ' RD' : '');
     $('prizes').querySelectorAll('b').forEach((b,j)=>{
@@ -224,7 +224,7 @@
     const r = resultados(rango)[q], [_,id,color] = marcas.find(a=>q.startsWith(a[0])) || ['',q[0],'#263354'];
     get('.seal').textContent = id;
     get('.seal').style.setProperty('--seal',color);
-    get('h3').textContent = q;
+    get('h3').textContent = horas.rotulo(q);
     get('.meta').textContent = hora(q,rango) + ' RD';
     if (provisional(q) || !r) {
       const info = document.createElement('i');
@@ -233,7 +233,7 @@
     }
     const star = get('.fav');
     star.dataset.name = q;
-    star.setAttribute('aria-label','Favorito · '+q);
+    star.setAttribute('aria-label','Favorito · '+horas.rotulo(q));
     star.setAttribute('aria-pressed',String(fav.has(q)));
     star.title = fav.has(q) ? 'Quitar de favoritos' : 'Añadir a favoritos';
     ['Primero','Segundo','Tercero'].forEach((pos,j)=>{
@@ -246,7 +246,7 @@
     });
     const link = get('a');
     link.href = 'app.html#quiniela=' + encodeURIComponent(q);
-    link.setAttribute('aria-label','Ver estadísticas de '+q);
+    link.setAttribute('aria-label','Ver estadísticas de '+horas.rotulo(q));
     return card;
   }
   function dibujar() {

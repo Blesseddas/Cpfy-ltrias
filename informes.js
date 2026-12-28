@@ -3,7 +3,8 @@
   "use strict";
   const tinta = "#112B48", azul = "#22476B", oro = "#F5C151", gris = "#475F76";
   const claro = "#EDF3F8", papel = "#FFFFFF", linea = "#D3DEE8", verde = "#086A56";
-  const limpiar = x => String(x ?? "").replace(/\s+/g, " ").trim();
+  const rotulo = root.QHLNHoras?.rotulo ?? String;
+  const limpiar = x => rotulo(String(x ?? "")).replace(/\s+/g, " ").trim();
   const fecha = d => /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split("-").reverse().join("/") : limpiar(d);
   const fmt = new Intl.NumberFormat("es-DO", {maximumFractionDigits: 2});
   const importe = n => n == null || n === "" || !Number.isFinite(+n) ? "—" : fmt.format(+n);
@@ -31,7 +32,7 @@
     function poner(s, x, base, tam = 10, color = tinta, negrita = false, align = "left") {
       fuente(tam, negrita);
       doc.setTextColor(color);
-      doc.text(String(s), x, base, {align});
+      doc.text(rotulo(String(s)), x, base, {align});
     }
     function partir(s, w, tam, negrita) {
       fuente(tam, negrita);
@@ -233,14 +234,16 @@
     if (view==="sem") {
       const s=el.qhlnDatos, t=s.tot;
       const mon=c=>s.valido?dinero(c/100):"—";
+      const liquidado=t.sorteos!==t.pendientes;
+      const total=c=>liquidado?mon(c):"—";
       p.nota(opcion(el,"#sb")+"   /   "+opcion(el,"#qa-group")+"   /   "+mon(s.valor)+" por número");
       p.bolas(s.elegidos);
       p.nota(texto(q(".qa-foot")));
-      p.indicadores([["Sorteos",String(t.sorteos)],["Gasto simulado",mon(t.gasto)],["Premios simulados",mon(t.premios)],["Balance simulado",mon(t.balance)]]);
-      p.tabla("Simulación diaria",["Día","Sorteos","Salidas","Gasto","Premios","Balance","Acumulado"],
+      p.indicadores([["Sorteos",String(t.sorteos)],[s.jugadas?"Gasto":"Gasto simulado",total(t.gasto)],[s.jugadas?"Premios":"Premios simulados",total(t.premios)],[s.jugadas?"Balance":"Balance simulado",total(t.balance)]]);
+      p.tabla(s.jugadas?"Resumen diario":"Simulación diaria",["Día","Sorteos","Salidas","Gasto","Premios","Balance","Acumulado"],
         [13,-10,-10,-15,-16,-17,-19],s.filas.map(f=>[f.nombre+" "+f.dia.slice(8),...(!f.sorteos?
-          ["—","—","—","—","—","—"]:[String(f.sorteos),String(f.veces),mon(f.gasto),mon(f.premios),mon(f.balance),mon(f.acumulado)])]));
-      p.tabla("Apariciones de la selección   /   "+t.veces,["Fecha","Número","Quiniela","Posición","Premio simulado"],[18,12,33,13,-24],
+          ["—","—","—","—","—","—"]:f.pendientes===f.sorteos?[String(f.sorteos),"—","—","—","—","—"]:[String(f.sorteos),String(f.veces),mon(f.gasto),mon(f.premios),mon(f.balance),mon(f.acumulado)])]));
+      p.tabla("Apariciones de la selección   /   "+t.veces,["Fecha","Número","Quiniela","Posición",s.jugadas?"Premio":"Premio simulado"],[18,12,33,13,-24],
         s.filas.flatMap(f=>f.hits.map(h=>[fecha(f.dia),h.n,h.quiniela,h.pos+".º",mon(h.premio)])));
     }
     if (view==="sem" && q("#swg .swc")) {

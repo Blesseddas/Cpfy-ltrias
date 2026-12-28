@@ -289,8 +289,9 @@ def ranking_semanal(q, inicio):
 
 
 def ampliar_top(ranking, originales):
-    """Extensión retrospectiva. El Top 10 archivado siempre tiene prioridad."""
-    return "".join([n for n in ranking if n not in originales][:10])
+    """Extiende hasta 25 sin alterar el orden de los primeros 20 números."""
+    restantes = max(0, 25 - len(originales))
+    return "".join([n for n in ranking if n not in originales][:restantes])
 
 
 def historial_semanas(q, sem):

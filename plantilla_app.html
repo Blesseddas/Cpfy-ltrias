@@ -4,7 +4,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1022">
 <meta property="og:type" content="website"><meta property="og:site_name" content="QHLN"><meta property="og:locale" content="es_DO">
 <meta property="og:title" content="Herramientas · QHLN">
-<meta property="og:description" content="Plan del día, lista de números comunes, generador de palé y tripleta, aciertos recientes y Top 10 o Top 20 de la semana. Sin predicciones. Solo para mayores de 18 años.">
+<meta property="og:description" content="Plan del día, lista de números comunes, generador de palé y tripleta, aciertos recientes y Top 10, Top 20 o Top 25 de la semana. Sin predicciones. Solo para mayores de 18 años.">
 <meta property="og:url" content="https://blesseddas.github.io/Cpfy-ltrias/app.html">
 <meta property="og:image" content="https://blesseddas.github.io/Cpfy-ltrias/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="QHLN: Las quinielas del día, explicadas con datos reales. Los números no mienten, pero tampoco adivinan. +18">
@@ -281,8 +281,8 @@ html,body{overflow-x:clip}
 <div id="sem" hidden><div id="qa-semana"><input id="sm" type="number" min="0.01" step="0.01" value="5" aria-label="Monto por número en pesos dominicanos"></div>
 <div class="acts"><label class="regck"><input type="checkbox" id="rg-sem" onchange="regSet('sem',this.checked)">Guardar en mi panel</label><a class="dl" href="dashboard.html">Ver mi panel</a><button class="dl pdfb" onclick="dlMenu('sem',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
 <p class="mu" id="sregn" style="margin-top:-4px"></p>
-<label class="qa-boardfilter">Quinielas del tablero<select id="sf" onchange="swSet()"><option value="ang">Solo Anguilas</option><option value="sin">Sin Anguilas</option><option value="todas">Todas</option></select></label><div class="card" id="swg"></div>
-<div class="warn">Es una comparación histórica. El Top se renueva los domingos con resultados hasta el sábado anterior. Ampliar la selección aumenta el gasto simulado. Los resultados pasados no cambian la probabilidad de cada número.</div>
+<label class="qa-boardfilter">Quinielas del tablero<select id="sf" onchange="swSet()"><option value="ang">Solo Anguilas</option><option value="sin">Sin Anguilas</option><option value="todas">Todas</option><option value="rd">República Dominicana</option><option value="us">Estados Unidos</option></select></label><div class="card" id="swg"></div>
+<div class="warn">Es una comparación histórica. El Top se renueva los domingos con resultados hasta el sábado anterior. Ampliar la selección aumenta el <span id="sw-tipo">gasto simulado</span>. Los resultados pasados no cambian la probabilidad de cada número.</div>
 <details class="card"><summary>Comparación histórica exclusiva del Top 10 (primer premio)</summary><p class="mu">Probado semana a semana con datos que cada opción no había visto: 10.400 resultados en 1.ª desde el 01/12/2025. Con 10 números el azar da 10 %.</p><table><tr><th>Opción</th><th>% en 1.ª</th><th>Azar</th><th>¿Supera al azar?</th></tr><tr><td>Semana pasada</td><td>9,96 %</td><td>10 %</td><td>No</td></tr><tr><td>Últimas 2 semanas</td><td>10,38 %</td><td>10 %</td><td>No</td></tr><tr><td>Mes pasado</td><td>10,02 %</td><td>10 %</td><td>No</td></tr><tr><td>Últimos 3 meses</td><td>9,94 %</td><td>10 %</td><td>No</td></tr><tr><td>Mismo mes del año pasado</td><td>9,49 %</td><td>10 %</td><td>No</td></tr><tr><td>Misma semana del año pasado</td><td>9,55 %</td><td>10 %</td><td>No</td></tr><tr><td>Todo el historial</td><td>10,28 %</td><td>10 %</td><td>No</td></tr><tr><td>Números al azar</td><td>10,27 %</td><td>10 %</td><td>(referencia)</td></tr></table><p class="mu">Ninguna opción supera al azar de forma comprobable: son formas distintas de elegir, no de acertar más.</p></details></div>
 <div id="bus" hidden><div id="qa-busqueda"></div>
 <div class="acts"><a class="dl" href="dashboard.html">Ver mi panel</a><button class="dl pdfb" onclick="dlMenu('bus',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
@@ -337,6 +337,8 @@ const ORD=["Anguila 8 AM", "Anguila 9 AM", "Anguila 10 AM Mañanero", "Anguila 1
 const anH=k=>{const m=/^Anguila (\d+) (AM|PM)/.exec(k);return m?(+m[1]%12)*60+(m[2]==="PM"?720:0):null};
 // Menú «Quinielas» de la Lista: todas, solo Anguila, sin Anguila, y dos grupos (A y B) donde ninguna quiniela del mismo grupo sortea a la misma hora.
 // Las horas salen de horas.js. Los grupos son fijos y sirven todos los días: también los domingos y con el horario de verano de Estados Unidos.
+// Los nombres abreviados solo se usan al mostrar la información.
+const rotuloQ=QHLNHoras.rotulo;
 const QHM=(k,d)=>QHLNHoras.min(k,d||DATE()),QANG=k=>k.startsWith("Anguila");
 const QGB=["Anguila 9 AM","Anguila 11 AM","Anguila 12 PM","Real Día","Loteka Día","Nacional Gana Más","Anguila 3 PM","Anguila 4 PM","La Suerte Tarde","La Primera Noche","Loteka Noche","Nacional Noche","Anguila 10 PM","Americanas Florida Noche"];
 const QG={A:ORD.filter(k=>!QGB.includes(k)),B:ORD.filter(k=>QGB.includes(k))};
@@ -349,18 +351,18 @@ Array.from(document.getElementById("lq").options).forEach(o=>{o.textContent=QN[o
 const PG={},ON={},NV={};ORD.forEach(k=>{PG[k]=[60,8,4];ON[k]=true});
 const NV2=D.nv||{},NQ=ORD.filter(k=>D.s[k]).length,NUEVAS=ORD.filter(k=>!D.s[k]),NT=ORD.filter(k=>D.s[k]||NV2[k]).length;
 // Menú Por quiniela con los 29, en orden de hora; las nuevas muestran sus datos pero todavía no tienen números sugeridos
-ORD.filter(k=>D.s[k]||NV2[k]).forEach(k=>sel.add(new Option(D.s[k]&&!D.s[k].corto?k:k+" · historial corto",k)));
-const corto=k=>{const s=D.s[k];return s&&s.corto?`Ojo: ${k} empezó el ${FD(s.desde)} y lleva solo ${s.n} sorteos (historial corto). Con tan pocos datos, sus «más vistos» son casi puro azar.`:""};
-const nvMsg=k=>{const s=NV2[k];return `<p class="mu" style="margin:0">${k} empezó el ${FD(s.desde)} y lleva <b>${s.n} sorteos</b>. El método necesita al menos 120 para sugerir números: le faltan ${s.falta}, unos ${s.falta} días. Mientras tanto puedes ver su mapa de frecuencia y sus resultados.</p>`};
+ORD.filter(k=>D.s[k]||NV2[k]).forEach(k=>sel.add(new Option(rotuloQ(k)+(D.s[k]&&!D.s[k].corto?"":" · historial corto"),k)));
+const corto=k=>{const s=D.s[k];return s&&s.corto?`Ojo: ${rotuloQ(k)} empezó el ${FD(s.desde)} y lleva solo ${s.n} sorteos (historial corto). Con tan pocos datos, sus «más vistos» son casi puro azar.`:""};
+const nvMsg=k=>{const s=NV2[k];return `<p class="mu" style="margin:0">${rotuloQ(k)} empezó el ${FD(s.desde)} y lleva <b>${s.n} sorteos</b>. El método necesita al menos 120 para sugerir números: le faltan ${s.falta}, unos ${s.falta} días. Mientras tanto puedes ver su mapa de frecuencia y sus resultados.</p>`};
 const R=n=>(n<0?"−":"")+"RD$"+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2});
-function initPg(){$("pg").innerHTML=ORD.filter(k=>D.s[k]).map(k=>`<div class="kp" style="margin:6px 0"><b style="align-self:center">${k}</b>${[0,1,2].map(j=>`<label>${j+1}.º<input type="number" min="0" value="${PG[k][j]}" oninput="PG['${k}'][${j}]=Math.max(0,+this.value||0);plan()"></label>`).join("")}</div>`).join("")}
+function initPg(){$("pg").innerHTML=ORD.filter(k=>D.s[k]).map(k=>`<div class="kp" style="margin:6px 0"><b style="align-self:center">${rotuloQ(k)}</b>${[0,1,2].map(j=>`<label>${j+1}.º<input type="number" min="0" value="${PG[k][j]}" oninput="PG['${k}'][${j}]=Math.max(0,+this.value||0);plan()"></label>`).join("")}</div>`).join("")}
 function plan(){const mo=Math.max(0,+$("mo").value||0),cn=Math.min(5,Math.max(1,Math.round(+$("cn").value)||1)),tp=+$("tp").value||0;
 let ac=0,inc=0,per=0,pr=0,gr=0,nr=0,rows="";const LQ={},d=DATE(),TP=TOPS(d).T;
-QHLNHoras.orden(ORD,d).forEach(k=>{if(!D.s[k]){if(NV2[k])rows+=`<tr style="opacity:.55"><td></td><td>${k}</td><td colspan="4">Todavía sin números: lleva ${NV2[k].n} de los 120 sorteos que pide el método.</td></tr>`;return}const c=mo*cn,g=PG[k],on=ON[k],fu=on&&tp>0&&ac+c>tp,act=on&&!fu,nums=TP[k].slice(0,cn),r=resultadoParaPago(d,k),J=jug(r,nums,mo,g);
+QHLNHoras.orden(ORD,d).forEach(k=>{if(!D.s[k]){if(NV2[k])rows+=`<tr style="opacity:.55"><td></td><td>${rotuloQ(k)}</td><td colspan="4">Todavía sin números: lleva ${NV2[k].n} de los 120 sorteos que pide el método.</td></tr>`;return}const c=mo*cn,g=PG[k],on=ON[k],fu=on&&tp>0&&ac+c>tp,act=on&&!fu,nums=TP[k].slice(0,cn),r=resultadoParaPago(d,k),J=jug(r,nums,mo,g);
 if(act){ac+=c;inc++;per+=c*(1-(g[0]+g[1]+g[2])/100);if(J.e!=="pend"){pr+=J.p;gr+=c;nr++}if(mo)LQ[k]=J}
 // Los números que ya salieron se marcan con fondo y con la posición en que salieron
 const nh=nums.map(n=>{const ps=[0,1,2].filter(j=>r[j]===n).map(j=>(j+1)+".º").join(" y ");return ps?`<span class="pn hit">${n}<small>${ps}</small></span>`:n}).join(" · ");
-rows+=`<tr style="${act?"":"opacity:.45"}"><td><input type="checkbox" ${on?"checked":""} onchange="ON['${k}']=this.checked;plan()" style="width:auto" aria-label="Incluir ${k}"></td><td>${k}${D.s[k].corto?' <small class="mu">(historial corto)</small>':""}</td><td><b>${nh}</b></td><td>${R(mo*g[0])} / ${R(mo*g[1])} / ${R(mo*g[2])}</td><td>${R(c)}</td><td>${fu?"fuera del tope":on?R(ac):"no incluida"}</td></tr>`});
+rows+=`<tr style="${act?"":"opacity:.45"}"><td><input type="checkbox" ${on?"checked":""} onchange="ON['${k}']=this.checked;plan()" style="width:auto" aria-label="Incluir ${rotuloQ(k)}"></td><td>${rotuloQ(k)}${D.s[k].corto?' <small class="mu">(historial corto)</small>':""}</td><td><b>${nh}</b></td><td>${R(mo*g[0])} / ${R(mo*g[1])} / ${R(mo*g[2])}</td><td>${R(c)}</td><td>${fu?"fuera del tope":on?R(ac):"no incluida"}</td></tr>`});
 const ret=ac?1-per/ac:0;
 $("pl").innerHTML=`<table><tr><th></th><th>Quiniela (orden aproximado)</th><th>Números</th><th>Premio por número 1.º / 2.º / 3.º</th><th>Costo</th><th>Acumulado</th></tr>${rows}</table>
 <div class="kp" style="margin-top:12px"><div><b>${R(ac)}</b>gasto del día (${inc} quinielas)</div><div><b>${R(pr)}</b>premios de quinielas con resultado (${nr} de ${inc})</div><div><b>${R(pr-gr)}</b>balance neto (solo quinielas con resultado)</div><div><b>${R(per)}</b>pérdida promedio por día (retorno ${ret.toFixed(2)} por RD$1)</div></div><div class="mu" style="margin-top:6px">El retorno es el promedio teórico de premios por cada RD$1 jugado a largo plazo, con los pagos de la tabla de arriba (60/8/4 si no los cambiaste; Resolución DM-782-2018). No es una devolución garantizada: en un día o un mes puedes perder todo, y no incluye retenciones. Todos los números tienen la misma probabilidad de salir.</div>
@@ -393,7 +395,7 @@ const o=(a,b)=>rk[a]-rk[b]||ap[b]-ap[a]||(a<b?-1:1),t=Object.keys(ap).sort(o),u=
 return LSC[ck]={u,r,t,um:[...u,...r].slice(0,NU),ap,falta,rank:true}}
 // Lo que eliges en la Lista y en los generadores se guarda por día, así cambiar de día no borra lo de otro
 // SELL guarda de qué lista salió la selección de cada día: si en la Lista hay otra elegida, ese día toma los números de la lista elegida
-let SELD={},SELL={},GSD={},PKD="",SWJ={},SWM=1,SWF="sin";
+let SELD={},SELL={},GSD={},PKD="",SWJ={},SWM=1,SWF="todas";
 const selFor=d=>SELD[d]&&SELL[d]===LKEY()?SELD[d]:defSel(d);
 function pick(){const d=DATE();if(PKD===d)return;PKD=d;SEL=selFor(d).slice().sort();GS=(GSD[d]||[]).slice()}
 // "Ganadores de 1ra de ayer": el número que salió en 1.º en cada quiniela el día anterior al mostrado, y su volteado (12 → 21).
@@ -549,7 +551,7 @@ function regSet(s,on){
 }
 function resOf(d,k){return [0,1,2].map(j=>((RD()[k]||[])[j])||((RES(d,k)||[])[j])||"")}
 function jug(r,nums,mo,pg){const full=r.every(x=>/^\d{2}$/.test(x)),h=full?r.map(x=>nums.includes(x)?1:0):[0,0,0];let p=0;h.forEach((v,j)=>{if(v)p+=mo*pg[j]});return {c:mo*nums.length,p:full?p:0,e:full?(p>0?"ac":"sin"):"pend",h,n:nums.slice(),r:full?r.slice():null,m:mo}}
-function load(){try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){const p=JSON.parse(localStorage.getItem(OLD)||"null");if(p){p.RS={[HOY]:p.RS||{}};p.MN={[HOY]:p.MN||{}};o=p}}if(o){SEL=o.SEL||[];RS=o.RS||{};MN=o.MN||{};GS=o.GS||[];PY=o.PY||{};SS=o.SS||null;SSW=o.SSW||"";SELD=o.SELD||(SEL.length?{[HOY]:SEL}:{});GSD=o.GSD||(GS.length?{[HOY]:GS}:{});SELL=o.SELL||{};SWJ=o.SWJ||{};SWM=+o.SWM||1;SWF=o.SWF||"sin";Object.keys(SWJ).forEach(k=>{if(k.slice(0,10)<dayDate(120))delete SWJ[k]});if(!o.a3)Object.keys(SELD).forEach(d=>{if(SELL[d]==="ay3")delete SELD[d]});
+function load(){try{let o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o){const p=JSON.parse(localStorage.getItem(OLD)||"null");if(p){p.RS={[HOY]:p.RS||{}};p.MN={[HOY]:p.MN||{}};o=p}}if(o){SEL=o.SEL||[];RS=o.RS||{};MN=o.MN||{};GS=o.GS||[];PY=o.PY||{};SS=o.SS||null;SSW=o.SSW||"";SELD=o.SELD||(SEL.length?{[HOY]:SEL}:{});GSD=o.GSD||(GS.length?{[HOY]:GS}:{});SELL=o.SELL||{};SWJ=o.SWJ||{};SWM=+o.SWM||1;SWF=o.SWF||"todas";Object.keys(SWJ).forEach(k=>{if(k.slice(0,10)<dayDate(120))delete SWJ[k]});if(!o.a3)Object.keys(SELD).forEach(d=>{if(SELL[d]==="ay3")delete SELD[d]});
 // Lo de cada día se guarda mientras ese día se pueda elegir en el calendario (nunca menos de 31 días); al abrir se quitan los días
 // vacíos y lo que solo se crea al mirar un día: quinielas de palé/tripleta sin tocar y, en días de hace más de 31, Por quiniela sin tocar
 const lim=CAL0<dayDate(31)?CAL0:dayDate(31),d31=dayDate(31),vac=v=>v&&typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length;
@@ -561,14 +563,14 @@ function rs(k,j,v){v=v.replace(/\D/g,"").slice(0,2);if(v.length==1)v="0"+v;const
 function mu(k,v){MD()[k]=+v||0;cm()}
 function pj(k,on){MD()["j:"+k]=on?1:0;cm()}
 function cm(){pick();const b=+$("b0").value||0,tc=+$("tc").value||0,n=SEL.length,L=lsFor(DATE()),lv=$("ls").value,ls=listOf(DATE(),lv),fl=L.falta.length;
-const rp=Object.keys(L.ap).filter(x=>L.ap[x]>1).map(x=>x+"×"+L.ap[x]).join(", ");$("lnl").hidden=lv==="ay";const qv=QV(),qk=QKS();$("lqn").innerHTML=qv==="todas"?`Quinielas: las ${qk.length}.`:qv==="A"||qv==="B"?`<b>Grupo ${qv} (${qk.length} quinielas, ninguna comparte hora):</b> ${QHLNHoras.orden(qk,DATE()).map(k=>`${k} ${qhor(QHM(k))}`).join(" · ")}. Las otras ${ORD.length-qk.length} están en el grupo ${qv==="A"?"B":"A"}; si dos quinielas sortean a la misma hora, una va en cada grupo.`:`<b>${QN[qv]} (${qk.length} quinielas):</b> ${qk.join(" · ")}.`;
-if(lv==="ay"){const p=prevDay(DATE()),P=primeras(p);$("lm").innerHTML=P.length?`Salieron en 1ra el ${fdm(p)} (el día anterior al mostrado), con su volteado: ${P.map(([k,x])=>`<b>${x}</b>${vol(x)!==x?" y "+vol(x):""} (${k})`).join(" · ")}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayerL,"los ganadores de 1ra del día anterior y sus volteados")}else if(lv==="ay3"){const p=prevDay(DATE()),P=ayer3(p),fq={};P.forEach(([k,r])=>r.forEach(x=>fq[x]=(fq[x]||0)+1));const rp3=Object.keys(fq).filter(x=>fq[x]>1).map(x=>x+"×"+fq[x]).join(", "),fal=QKS().filter(k=>!P.some(([q])=>q===k));
-$("lm").innerHTML=P.length?`Salieron el ${fdm(p)} (el día anterior al mostrado): ${P.length} quiniela${P.length>1?"s":""} × 3 premios = ${P.length*3} números, <b>${ls.length} distintos</b>${rp3?` (se repitieron ${rp3})`:""}. ${P.map(([k,r])=>`${k}: ${r.join(" · ")}`).join(" | ")}.${fal.length?` Sin resultado de ${fal.join(", ")}.`:""} Van ordenados del mejor al peor puntaje del método${ls.length>(+$("ln").value||0)?`; se marcan los ${+$("ln").value||1} primeros (cámbialo en «Cuántos usar»)`:""}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayer3L,"los ganadores de 1ra, 2da y 3ra del día anterior")}else{$("ayc").innerHTML="";
-$("lm").innerHTML=`Lista del ${fdm(DATE())}: ${L.t.length} números distintos entre ${qv==="todas"?"las quinielas":"las "+qk.length+" quinielas elegidas"} · ${L.u.length} aparecen una sola vez · ${L.r.length} se repiten.<details><summary>Ver los números repetidos</summary>${rp}</details>${L.u.length<NU?` Hay menos de ${NU} únicos: ${NU-L.u.length} se completan con ${L.rank?"los que se repiten":"los siguientes mejor puntuados"}.`:""} Son los números que el método sugería para ese día, con los datos hasta el día anterior; el puntaje no es probabilidad.${fl?` De ${fl} quiniela${fl>1?"s":""} no hay registro de ese día (${L.falta.join(", ")}): para ${fl>1?"esas":"esa"} se usan los números actuales.`:""}`}
+const rp=Object.keys(L.ap).filter(x=>L.ap[x]>1).map(x=>x+"×"+L.ap[x]).join(", ");$("lnl").hidden=lv==="ay";const qv=QV(),qk=QKS();$("lqn").innerHTML=qv==="todas"?`Quinielas: las ${qk.length}.`:qv==="A"||qv==="B"?`<b>Grupo ${qv} (${qk.length} quinielas, ninguna comparte hora):</b> ${QHLNHoras.orden(qk,DATE()).map(k=>`${rotuloQ(k)} ${qhor(QHM(k))}`).join(" · ")}. Las otras ${ORD.length-qk.length} están en el grupo ${qv==="A"?"B":"A"}; si dos quinielas sortean a la misma hora, una va en cada grupo.`:`<b>${QN[qv]} (${qk.length} quinielas):</b> ${qk.map(rotuloQ).join(" · ")}.`;
+if(lv==="ay"){const p=prevDay(DATE()),P=primeras(p);$("lm").innerHTML=P.length?`Salieron en 1ra el ${fdm(p)} (el día anterior al mostrado), con su volteado: ${P.map(([k,x])=>`<b>${x}</b>${vol(x)!==x?" y "+vol(x):""} (${rotuloQ(k)})`).join(" · ")}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayerL,"los ganadores de 1ra del día anterior y sus volteados")}else if(lv==="ay3"){const p=prevDay(DATE()),P=ayer3(p),fq={};P.forEach(([k,r])=>r.forEach(x=>fq[x]=(fq[x]||0)+1));const rp3=Object.keys(fq).filter(x=>fq[x]>1).map(x=>x+"×"+fq[x]).join(", "),fal=QKS().filter(k=>!P.some(([q])=>q===k));
+$("lm").innerHTML=P.length?`Salieron el ${fdm(p)} (el día anterior al mostrado): ${P.length} quiniela${P.length>1?"s":""} × 3 premios = ${P.length*3} números, <b>${ls.length} distintos</b>${rp3?` (se repitieron ${rp3})`:""}. ${P.map(([k,r])=>`${rotuloQ(k)}: ${r.join(" · ")}`).join(" | ")}.${fal.length?` Sin resultado de ${fal.map(rotuloQ).join(", ")}.`:""} Van ordenados del mejor al peor puntaje del método${ls.length>(+$("ln").value||0)?`; se marcan los ${+$("ln").value||1} primeros (cámbialo en «Cuántos usar»)`:""}. Es una costumbre de muchos jugadores; no es una predicción.`:`Todavía no hay resultados del ${fdm(p)}.`;ayCmp(ayer3L,"los ganadores de 1ra, 2da y 3ra del día anterior")}else{$("ayc").innerHTML="";
+$("lm").innerHTML=`Lista del ${fdm(DATE())}: ${L.t.length} números distintos entre ${qv==="todas"?"las quinielas":"las "+qk.length+" quinielas elegidas"} · ${L.u.length} aparecen una sola vez · ${L.r.length} se repiten.<details><summary>Ver los números repetidos</summary>${rp}</details>${L.u.length<NU?` Hay menos de ${NU} únicos: ${NU-L.u.length} se completan con ${L.rank?"los que se repiten":"los siguientes mejor puntuados"}.`:""} Son los números que el método sugería para ese día, con los datos hasta el día anterior; el puntaje no es probabilidad.${fl?` De ${fl} quiniela${fl>1?"s":""} no hay registro de ese día (${L.falta.map(rotuloQ).join(", ")}): para ${fl>1?"esas":"esa"} se usan los números actuales.`:""}`}
 $("ch").innerHTML=ls.map(x=>`<span class="ball" role="button" tabindex="0" style="width:46px;height:46px;font-size:1.1rem;cursor:pointer;opacity:${SEL.includes(x)?1:.3}" onclick="tg('${x}')">${x}</span>`).join("");
 const incl=QHLNHoras.orden(ORDX.filter(k=>inQ(k)&&(D.s[k]?ON[k]:NV[k])),DATE());
 // Las quinielas nuevas se pueden jugar con tu lista (vienen apagadas); solo les faltan sorteos para tener estadísticas
-$("nvq").innerHTML=NUEVASX.length?`Quinielas nuevas (Anguila y Americanas incluidas), solo resultados, apagadas por defecto: ${NUEVASX.map(k=>`<label class="nvl"><input type="checkbox" ${NV[k]?"checked":""} onchange="NV['${k}']=this.checked;save();cm()"> ${k}</label>`).join(" ")}`:"";
+$("nvq").innerHTML=NUEVASX.length?`Quinielas nuevas (Anguila y Americanas incluidas), solo resultados, apagadas por defecto: ${NUEVASX.map(k=>`<label class="nvl"><input type="checkbox" ${NV[k]?"checked":""} onchange="NV['${k}']=this.checked;save();cm()"> ${rotuloQ(k)}</label>`).join(" ")}`:"";
 cerrarLista(incl,b,tc)}
 // Editar un importe real permite registrar sorteos posteriores aunque falte otra fila.
 let cuadreActual=null;
@@ -655,12 +657,12 @@ async function dl(view,btn){
  finally{b.disabled=false;tx.textContent=old}
 }
 function note(){const d=DATE(),a=AUTOF&&AUTOF.fecha===d,rec=REC[d]||HD.has(d),b=`Día mostrado: ${d.slice(8)}/${d.slice(5,7)}${d.slice(0,4)===HOY.slice(0,4)?"":"/"+d.slice(0,4)}${DAY?` (${DAY} ${DAY>1?"días":"día"} antes)`:" (hoy)"}. Se usan los números de la lista de ese día.`;
-$("au").textContent=b+(a?`Resultados autocompletados de ${AUTOF.fuente} (a las ${AUTOF.actualizado}, hora RD). ${(p=>p.length?`Preliminares, sin confirmar todavía por EnLotería: ${p.join(", ")}. `:"")(ORD.filter(k=>PRE(d,k)))}Confírmalos en tu banca antes de decidir. Escribe sobre un cuadro para corregirlo.`:rec?"Resultados tomados de la base histórica. Escribe sobre un cuadro para corregirlo.":"Todavía no hay resultados para este día.")}
+$("au").textContent=b+(a?`Resultados autocompletados de ${AUTOF.fuente} (a las ${AUTOF.actualizado}, hora RD). ${(p=>p.length?`Preliminares, sin confirmar todavía por EnLotería: ${p.map(rotuloQ).join(", ")}. `:"")(ORD.filter(k=>PRE(d,k)))}Confírmalos en tu banca antes de decidir. Escribe sobre un cuadro para corregirlo.`:rec?"Resultados tomados de la base histórica. Escribe sobre un cuadro para corregirlo.":"Todavía no hay resultados para este día.")}
 function gt(n){pick();if(GS.includes(n))GS=GS.filter(x=>x!==n);else if(GS.length<NU)GS=[...GS,n];else{$("gh").textContent=`Máximo ${NU} números: quita uno para elegir otro.`;return}GSD[DATE()]=GS;save();gen()}
 function vAci(){const A=D.aci||{dias:[],tot:{}},fs=[...new Set(A.dias.map(x=>x[0]))].sort(),use=fs.slice(-RG),rows=A.dias.filter(x=>use.includes(x[0]));
 const nom=RG==30?"mes completo (30 días)":"últimos "+RG+" días";$("atit").textContent="Aciertos recientes: "+nom;
 const falta=(fs.length<RG?`<p class="mu" style="margin:0 0 8px">Por ahora solo hay ${fs.length} día${fs.length==1?"":"s"} con datos guardados; se completan solos con cada actualización.</p>`:"")+(NUEVAS.length?`<p class="mu" style="margin:0 0 8px">${NUEVAS.join(", ")} aparecerán aquí cuando lleguen a 120 sorteos y el método empiece a sugerirles números.</p>`:"");
-$("ad").innerHTML=rows.length?falta+`<table><tr><th>Fecha</th><th>Quiniela</th><th>Números dados</th><th>Salió 1.º · 2.º · 3.º</th><th>Tipo</th></tr>${[...rows].sort((a,b)=>b[0].localeCompare(a[0])||ORD.indexOf(a[1])-ORD.indexOf(b[1])).map(([f,s,n,r,h,o])=>`<tr><td>${f.slice(8)}/${f.slice(5,7)}</td><td>${s}</td><td>${n.join(" ")}</td><td>${r.map((x,j)=>h[j]?`<span class="bola">${x}</span>`:x).join(" · ")}</td><td>${o}</td></tr>`).join("")}</table>`:"Todavía no hay datos.";
+$("ad").innerHTML=rows.length?falta+`<table><tr><th>Fecha</th><th>Quiniela</th><th>Números dados</th><th>Salió 1.º · 2.º · 3.º</th><th>Tipo</th></tr>${[...rows].sort((a,b)=>b[0].localeCompare(a[0])||ORD.indexOf(a[1])-ORD.indexOf(b[1])).map(([f,s,n,r,h,o])=>`<tr><td>${f.slice(8)}/${f.slice(5,7)}</td><td>${rotuloQ(s)}</td><td>${n.join(" ")}</td><td>${r.map((x,j)=>h[j]?`<span class="bola">${x}</span>`:x).join(" · ")}</td><td>${o}</td></tr>`).join("")}</table>`:"Todavía no hay datos.";
 const T={};rows.forEach(x=>{const t=T[x[5]]||(T[x[5]]={n:0,h:[0,0,0]});t.n++;x[4].forEach((v,j)=>t.h[j]+=v)});
 $("at").innerHTML=Object.keys(T).length?`<p class="mu" style="margin:0 0 6px">Totales del mismo rango que la tabla: ${fs.length?use[0].slice(8)+"/"+use[0].slice(5,7)+" al "+use[use.length-1].slice(8)+"/"+use[use.length-1].slice(5,7):""}.</p>`+Object.entries(T).map(([o,t])=>`<p style="margin:8px 0 4px"><b>${o}</b> · ${t.n} sorteos evaluados</p><div class="kp"><div><b>${t.h[0]}</b>aciertos en 1.º (azar esperado ${(t.n*.05).toFixed(1)})</div><div><b>${t.h[1]}</b>aciertos en 2.º (azar esperado ${(t.n*.05).toFixed(1)})</div><div><b>${t.h[2]}</b>aciertos en 3.º (azar esperado ${(t.n*.05).toFixed(1)})</div></div>`).join(""):"Todavía no hay datos.";}
 function vSem(){
@@ -668,7 +670,7 @@ function vSem(){
  if(!semanaQ){
    semanaQ=QHLNAnalisis.montarSemana($("qa-semana"),analisis(),{
     incluir:SSW===D.sem.inicio&&Array.isArray(SS)?SS:null,
-    tarifas:PG,abrirNumero,cambio:actualizaSemana
+    tarifas:PG,abrirNumero,grupo:SWF,tablero:swDatos,cambio:actualizaSemana
    });
  }else semanaQ.render("vista");
 }
@@ -680,7 +682,10 @@ function actualizaSemana(s,motivo){
   SS=sel.slice();SSW=s.w.inicio;
   if(motivo==="reset"||motivo?.startsWith("num"))save();
  }
- swGrid(s.w,sel,k,past,mo);
+ SWF=s.grupo;
+ if(motivo==="grupo")save();
+ swGrid(s);
+ $("sw-tipo").textContent=s.jugadas?"gasto":"gasto simulado";
  const aviso=$("sregn"),control=document.querySelector("#sem .regck");
  document.querySelector("#sem .pdfb").disabled=!s.valido;
  const fecha=DATE(),enSemana=!past&&fecha>=s.w.inicio&&fecha<=s.w.fin;
@@ -696,7 +701,7 @@ function actualizaSemana(s,motivo){
    ledQ(fecha,"sem",registro&&k&&mo?datos:null);
  }
  $("rg-sem").disabled=!registro&&(!k||!mo);
- aviso.textContent="Al guardar en el panel se registran "+k+" números a "+R(mo)+" en "+permitidas.length+" quinielas del "+fdm(fecha)+". El tablero de abajo se controla por separado.";
+ aviso.textContent="Al guardar en el panel se registran "+k+" números a "+R(mo)+" en "+permitidas.length+" quinielas del "+fdm(fecha)+". Marcar casillas en el tablero no guarda jugadas en el panel.";
  regUI();
 }
 function combos(a,k){const r=[];(function f(i,c){if(c.length==k){r.push(c.join("-"));return}for(let j=i;j<a.length;j++){c.push(a[j]);f(j+1,c);c.pop()}})(0,[]);return r}
@@ -711,7 +716,7 @@ $("gtit").textContent=pal?"Generador de palé":"Generador de tripleta";
 $("gh").textContent=`Elegidos: ${base.length} de ${NU} como máximo. Toca un número para quitarlo o ponerlo.`;
 $("gc").innerHTML=HOT.slice(0,12).map(x=>fb(x,GS.includes(x))).join("");
 $("gc2").innerHTML=HOT.slice(12).map(x=>`<span class="ball" role="button" tabindex="0" style="width:40px;height:40px;font-size:.95rem;cursor:pointer;opacity:${GS.includes(x)?1:.3}" onclick="gt('${x}')">${x}</span>`).join("");
-$("gq").innerHTML=ORDX.map(k=>{const y=gy(k);return `<div class="pi${y.on?" on":""}"><label class="ck"><input type="checkbox" ${y.on?"checked":""} onchange="pq('${k}',this.checked)" aria-label="Jugué ${k}"><span>${k}</span></label><input class="pm" type="number" min="0" value="${y.m}" oninput="pm('${k}',this.value)" aria-label="Monto en ${k}"></div>`}).join("");
+$("gq").innerHTML=ORDX.map(k=>{const y=gy(k);return `<div class="pi${y.on?" on":""}"><label class="ck"><input type="checkbox" ${y.on?"checked":""} onchange="pq('${k}',this.checked)" aria-label="Jugué ${rotuloQ(k)}"><span>${rotuloQ(k)}</span></label><input class="pm" type="number" min="0" value="${y.m}" oninput="pm('${k}',this.value)" aria-label="Monto en ${rotuloQ(k)}"></div>`}).join("");
 gres()}
 function gres(){const HOT=lsFor(DATE()).um,base=HOT.filter(n=>GS.includes(n)),pal=GM=="p",kk=pal?2:3;
 if(base.length<kk){if(registrando===GM){if(isReg(GM)){MD()[RGK[GM]]=0;save()}else ledSet(DATE(),GM,null)}regUI();$("gn").innerHTML=`<div class="card">Elige al menos ${kk} números.</div>`;return}
@@ -735,7 +740,7 @@ const un=p=>"1 entre "+Math.round(1/p).toLocaleString("es-DO");
 const G=[],gi={};H.forEach(h=>{const key=h.k+"|"+h.hp.map(a=>a[0]).join("-");let g=gi[key];if(!g){g=gi[key]={k:h.k,hp:h.hp,n:h.n,pay:h.pay,on:h.on,m:h.m,ot:[],cnt:0};G.push(g)}g.cnt++;g.ot.push(...h.ot)});
 const pk=g=>g.hp.map(a=>a[1]).join("");G.sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k)||b.n-a.n||(pk(a)<pk(b)?-1:pk(a)>pk(b)?1:0));
 const bp=a=>`<span class="bw"><span class="bola">${a[0]}</span><small>${a[1]+1}.º</small></span>`,yn=g=>g.hp.map(a=>a[0]).join(" y ");
-const lst=G.length?G.map(g=>`<div class="hr${g.on?"":" off"}"><span class="gb" style="min-width:${pal?76:114}px">${g.hp.map(bp).join("")}</span><div class="nm"><b>${g.k}</b><br><small>${pal?`Palé: salieron los dos · paga ${g.pay.toLocaleString("es-DO")} por RD$1`:g.n==3?"Tripleta: 3 aciertos":`2 aciertos en ${g.cnt} tripleta${g.cnt>1?"s":""}: ${yn(g)} con ${g.cnt>1?"cada uno de estos números":"el"}`}</small>${!pal&&g.n==2?`<div class="ot">${g.ot.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`:""}</div><div class="pz">${g.on?R2(g.cnt*g.m*g.pay)+(g.cnt>1?`<br><small>${g.cnt} × ${R2(g.m*g.pay)}</small>`:""):"<small>no jugada</small>"}</div></div>`).join(""):`<div class="mu">Ninguna combinación ha salido todavía este día.</div>`;
+const lst=G.length?G.map(g=>`<div class="hr${g.on?"":" off"}"><span class="gb" style="min-width:${pal?76:114}px">${g.hp.map(bp).join("")}</span><div class="nm"><b>${rotuloQ(g.k)}</b><br><small>${pal?`Palé: salieron los dos · paga ${g.pay.toLocaleString("es-DO")} por RD$1`:g.n==3?"Tripleta: 3 aciertos":`2 aciertos en ${g.cnt} tripleta${g.cnt>1?"s":""}: ${yn(g)} con ${g.cnt>1?"cada uno de estos números":"el"}`}</small>${!pal&&g.n==2?`<div class="ot">${g.ot.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`:""}</div><div class="pz">${g.on?R2(g.cnt*g.m*g.pay)+(g.cnt>1?`<br><small>${g.cnt} × ${R2(g.m*g.pay)}</small>`:""):"<small>no jugada</small>"}</div></div>`).join(""):`<div class="mu">Ninguna combinación ha salido todavía este día.</div>`;
 if(registrando===GM)ledSet(d,GM,isReg(GM)&&cost>0?{c:costR,p:prize,pend:cost-costR,n:base.slice(),k:N,abiertas,tarifas:pal?q:{t2,t3}}:null);regUI();
 $("gn").innerHTML=`<div class="card"><div class="kp"><div><b>${seen.size}/${N}</b>${sub}</div><div><b>${R2(cost)}</b>costo total (quinielas marcadas)</div><div><b>${R2(prize)}</b>total de ganancia</div><div><b>${R2(prize-costR)}</b>ganancia neta${pend?` (sin contar ${pend} quiniela${pend>1?"s":""} pendiente${pend>1?"s":""})`:""}</div></div>
 ${pal?"":`<div class="mu" style="margin-top:8px">3 aciertos: ${s3.size} · 2 aciertos: ${s2.size}</div>`}</div>
@@ -786,7 +791,7 @@ const e=(s.n*3/100).toFixed(1);
 $("kp").innerHTML=`<div><b>${s.n}</b>sorteos analizados</div><div><b>${e}</b>veces que se espera que salga cada número</div><div><b>${mn} a ${mx}</b>veces que salió el menos visto y el más visto</div><div><b>${s.p>0.05?"Lo normal":"Revisar"}</b>${s.p>0.05?"esas diferencias son las que da el azar":"diferencias mayores de lo esperado por azar"}<small>Prueba de uniformidad: p = ${s.p}</small></div>`;uno(v,nums,d)}
 // "Por quiniela": registrar lo que jugaste de esta quiniela en el día elegido (números, monto y Jugué / No jugué)
 function uno(k,nums,d){const ac=document.querySelector("#uno .acts");if(ac)ac.hidden=!nums.length;if(!nums.length){$("mj").innerHTML="";return}const st=MD()["u:"+k]||(MD()["u:"+k]={on:false,m:5,n:nums.slice()});st.n=st.n.filter(x=>nums.includes(x));const rk="regU:"+k;
-$("mj").innerHTML=`<label class="sw"><input type="checkbox" ${st.on?"checked":""} onchange="uset('${k}','on',this.checked)" aria-label="Jugué ${k}"><span class="tr"><i></i></span><b>${st.on?"Jugué":"No jugué"}</b></label>
+$("mj").innerHTML=`<label class="sw"><input type="checkbox" ${st.on?"checked":""} onchange="uset('${k}','on',this.checked)" aria-label="Jugué ${rotuloQ(k)}"><span class="tr"><i></i></span><b>${st.on?"Jugué":"No jugué"}</b></label>
 <label class="mo">Monto por número (RD$)<input type="number" min="1" value="${st.m}" onchange="uset('${k}','m',this.value)"></label>
 <span class="nums" role="group" aria-label="Números que jugué">${nums.map(x=>`<label><input type="checkbox" ${st.n.includes(x)?"checked":""} onchange="unum('${k}','${x}',this.checked)">${x}</label>`).join("")}</span>
 <span>Costo: <b>${R(st.on?st.m*st.n.length:0)}</b></span>`;
@@ -858,7 +863,7 @@ const ORQ=ORD.filter(k=>INFF.ks.has(k)),FNOM=INFF.nom==="Todas"?"":" · "+INFF.n
 const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"pt",format:"a4",compress:true}),W=595.28,H=841.89,M=36,CW=W-2*M,
  ROJO=[35,70,161],AZUL=[205,226,255],AZT=[11,49,99],NEG=[15,26,55],AM=[255,204,65],GR=[75,89,114],CL=[233,239,250];
 const fc=c=>pdf.setFillColor(c[0],c[1],c[2]),dc=c=>pdf.setDrawColor(c[0],c[1],c[2]),tc=c=>pdf.setTextColor(c[0],c[1],c[2]);
-const tx=(s,x,y,sz,bold,col,al)=>{pdf.setFont("helvetica",bold?"bold":"normal");pdf.setFontSize(sz);tc(col||NEG);pdf.text(String(s),x,y,{align:al||"left"})};
+const tx=(s,x,y,sz,bold,col,al)=>{pdf.setFont("helvetica",bold?"bold":"normal");pdf.setFontSize(sz);tc(col||NEG);pdf.text(rotuloQ(String(s)),x,y,{align:al||"left"})};
 function bola(x,y,s,pos,hit,r){r=r||8.5;if(hit){dc(NEG);pdf.setLineWidth(1.5);pdf.circle(x,y,r+1.6,"S")}
  fc(pos===0?ROJO:AZUL);pdf.circle(x,y,r,"F");tx(s,x,y+3.2,pos===0?9:8.5,pos===0,pos===0?[255,255,255]:AZT,"center")}
 function donut(cx,cy,R,f,col){fc([232,229,220]);pdf.circle(cx,cy,R,"F");
@@ -918,7 +923,7 @@ if(o.tipo==="mes"||o.tipo==="mesant"){const [cy,cmo]=[+P.slug.slice(0,4),+P.slug
 pdf.addPage([W,H],"portrait");y=M+8;tx("Resultados día por día",M,y,13,true);y+=16;
 bola(M+8,y-3,"1",0,false,6);tx("1ra (negrita)",M+18,y,8.5,true);bola(M+98,y-3,"2",1,false,6);tx("2da y 3ra",M+108,y,8.5);
 bola(M+170,y-3,"7",1,true,6);tx("con aro: estaba entre "+NM,M+184,y,8.5);y+=14;
-const cw3=CW/3,rh=21,corto=k=>k.replace("Anguila ","Ang. ").replace("Americanas ","").replace("Mañanero","Mañan."),
+const cw3=CW/3,rh=21,corto=k=>rotuloQ(k).replace("Anguila ","Ang. ").replace("Americanas ",""),
  fila=(x,k,i,y0,esAm)=>{const cx=M+(i%3)*cw3,cy=y0+Math.floor(i/3)*rh,r=(x.rs.find(z=>z[0]===k)||[])[1],s=x.sg[k];tx(corto(k),cx+5,cy+14,7.8);
   if(!r){tx("sin resultado",cx+94,cy+14,7.5,false,GR);return}
   r.forEach((v,j)=>{if(/^\d{2}$/.test(v))bola(cx+102+j*24,cy+10.5,v,j,!!(s&&s.includes(v)),8)})};
@@ -952,27 +957,68 @@ const SWCOL=(()=>{const o={},g={};ORDX.forEach(k=>{const f=SWF_H.find(x=>k.start
  const per=anH(k)!==null?(anH(k)<=720?0:1):(/Tarde|Noche|Quiniela/.test(k)?1:0);(g[f[0]+per]=g[f[0]+per]||[]).push(k);o[k]={h:f[1+per],per,f:f[0]}});
  Object.values(g).forEach(a=>{a.sort((x,y)=>swMin(x)-swMin(y));a.forEach((k,i)=>{const L=a.length>1?80-35*i/(a.length-1):62;o[k].L=Math.round(L);o[k].bg=`hsl(${o[k].h} 70% ${o[k].L}%)`;o[k].fg=L>=58?"#171717":"#fff"})});return o})();
 // Quinielas del filtro en el orden en que sortean ese día (los domingos cambia)
-const swQ=(f,d)=>QHLNHoras.orden(ORDX,d).filter(k=>f==="todas"||(f==="ang"?k.startsWith("Anguila"):!k.startsWith("Anguila")));
-function swSet(){SWF=$("sf").value;SWM=+$("swm").value||1;save();vSem()}
-function swT(key){if(SWJ[key])delete SWJ[key];else SWJ[key]=1;save();vSem()}
-function swGrid(S,sel,k,past,mo){const box=$("swg");if(!box)return;$("sf").value=SWF;
- const mul=SWM,days=[...Array(7)].map((_,i)=>dAdd(S.inicio,i));let a=mo,pend=false,pj=0,pc=0,pp=0;const I={},DT={};
- days.forEach(d=>{const t=DT[d]={j:0,c:0,p:0};swQ(SWF,d).forEach(q=>{const key=S.inicio+"|"+d+"|"+q;if(!SWJ[key])return;const r=d>HOY?null:RES(d,q),full=r&&r.length===3&&r.every(x=>/^\d{2}$/.test(x)),c=a*k;t.j++;
-  if(pend){I[key]={st:"pen",amt:null};return}
-  if(!full){I[key]={st:"pen",amt:a};pend=true;return}
-  const hit=r.map(x=>sel.includes(x));const prem=a*hit.reduce((s,h,j)=>s+(h?(PG[q]||[60,8,4])[j]:0),0);
-  I[key]={st:hit[0]?"gan":"per",amt:a,c:c,p:prem,r:r,hit:hit.map((h,j)=>h?(j+1)+"º":"").filter(Boolean).join(" ")};t.c+=c;t.p+=prem;a=hit[0]?mo:a*mul});pj+=t.j;pc+=t.c;pp+=t.p});
- const R2=n=>R(n),fd=d=>{const t=du2(d);return cap(DSEM[t.getUTCDay()])+" "+t.getUTCDate()};
- const cols=days.map(d=>{const t=DT[d],fut=d>HOY;return `<div class="swc${d===HOY?" hoyc":""}"><h3>${fd(d)}${d===HOY?' <span class="chip">hoy</span>':""}</h3><div class="swb">${swQ(SWF,d).map(q=>{const key=S.inicio+"|"+d+"|"+q,j=!!SWJ[key],i=I[key],c=SWCOL[q],r1=fut?null:RES(d,q),h1=!!(r1&&/^\d{2}$/.test(r1[0])&&sel.includes(r1[0]));
-   const cl=(!j?"pas":i.st==="gan"?"jug gan":i.st==="per"?"jug per":"jug")+(h1?" hit1":""),lab=`${q}, ${fLarga(d)}${h1?" (la 1ra fue uno de tus números)":""}: ${j?"jugué"+(i.amt!==null?" a "+R(i.amt)+" por número":"")+(i.st==="gan"?", acerté en 1ra":i.st==="per"?(i.hit?", salió "+i.hit+" pero no 1ra":", sin acierto"):", resultado pendiente"):"dejé pasar"}`;
-   return `<button type="button" class="swk ${cl}" style="background:${c.bg};color:${c.fg}" ${fut?"disabled ":""}aria-pressed="${j}" aria-label="${lab}" title="${lab}" onclick="swT('${key}')">${swSig(q)}${j&&i.amt!==null?`<small>${R(i.amt).replace("RD$","")}</small>`:""}${j&&i.hit?`<small>${i.hit}</small>`:""}</button>`}).join("")}</div>
-  <div class="swf">${t.j?`<b>${t.j}</b> jugada${t.j==1?"":"s"}<br>Costo ${R2(t.c)}<br>Premio ${R2(t.p)}<br><b>${R2(t.p-t.c)}</b>`:"Sin jugadas"}</div>${t.j?`<button type="button" class="swo" aria-expanded="${!!SWO[d]}" onclick="swO('${d}')">${SWO[d]?"&gt;&gt;":"&lt;&lt;"} Tabla del día</button>`:""}</div>`}).join("");
- let tabs="";days.forEach(d=>{if(!SWO[d]||!DT[d].j)return;let ac=0;const fil=swQ(SWF,d).filter(q=>I[S.inicio+"|"+d+"|"+q]).map(q=>{const i=I[S.inicio+"|"+d+"|"+q],ok=i.c!==undefined;if(ok)ac+=i.c;
-  return `<tr><td>${q}</td><td>${ok?i.r.join(" · "):'<span class="mu">pendiente</span>'}</td><td>${i.amt!==null?R(i.amt):"—"}</td><td>${ok?R(i.c):"—"}</td><td>${ok?R(ac):"—"}</td><td>${ok?R(i.p):"—"}</td><td>${ok?R(i.p-i.c):"—"}</td></tr>`}).join("");
-  tabs+=`<div class="swt"><h3>${fd(d)} · ${fLarga(d)}</h3><table><tr><th>Quiniela</th><th>Resultado 1.ª 2.ª 3.ª</th><th>Monto por número</th><th>Costo</th><th>Acumulado</th><th>Premio</th><th>Balance</th></tr>${fil}</table></div>`});
- const nx=pend?"esperando el resultado de la última jugada":R(a),legend=`<div class="swl"><span><i style="background:#eee;border-style:dashed;opacity:.5"></i>Dejé pasar</span><span><i style="background:#eee"></i>Jugué</span><span><i style="background:#eee;box-shadow:0 0 0 2px #1fa24a"></i>Salió en 1ra (vuelve al monto inicial)</span><span><i style="background:#eee;box-shadow:0 0 0 2px #555"></i>No salió en 1ra (sube)</span><span><i style="background:#eee;outline:3px solid #e60000;outline-offset:-1px"></i>La 1ra del día fue uno de tus números</span></div>`;
+const swQ=(f,d)=>QHLNHoras.orden(ORDX,d).filter(k=>QHLNAnalisis.incluye(k,f));
+function swDatos(){
+ return {marcas:SWJ,multiplicador:SWM,quinielas:swQ,tarifas:PG,
+  resultado:(d,q)=>d>HOY||PRE(d,q)?null:RES(d,q)};
+}
+function swSet(){
+ $("qa-group").value=$("sf").value;
+ SWM=+$("swm").value||1;
+ vSem();save();
+}
+function swT(key){
+ const sc=$("swg").querySelector(".sc"),x=sc.scrollLeft;
+ if(SWJ[key])delete SWJ[key];else SWJ[key]=1;
+ save();vSem();
+ const nueva=$("swg").querySelector(".sc");
+ nueva.scrollLeft=x;
+ nueva.querySelector('[data-jugada="'+CSS.escape(key)+'"]')?.focus({preventScroll:true});
+}
+function swGrid(s){const box=$("swg");if(!box)return;
+ const {w:S,elegidos:sel,tablero}=s,k=sel.length,mo=s.valor;
+ $("sf").value=SWF;
+ const {multiplicador:mul,celdas:I,siguiente:a,tot,filas}=tablero;
+ const days=filas.map(f=>f.dia),DT=Object.fromEntries(filas.map(f=>[f.dia,f]));
+ const pend=tot.pendientes>0,pj=tot.sorteos,pc=tot.gasto,pp=tot.premios;
+ const moneda=n=>s.valido?R(n/100):"—";
+ const suma=(f,n)=>f.pendientes&&f.pendientes===f.sorteos?"—":moneda(n);
+ const R2=n=>suma(tot,n),fd=d=>{const t=du2(d);return cap(DSEM[t.getUTCDay()])+" "+t.getUTCDate()};
+ const cols=days.map(d=>{const t=DT[d],fut=d>HOY;return `<div class="swc${d===HOY?" hoyc":""}"><h3>${fd(d)}${d===HOY?' <span class="chip">hoy</span>':""}</h3><div class="swb">${swQ(SWF,d).map(q=>{const key=S.inicio+"|"+d+"|"+q,j=!!SWJ[key],i=I[key],c=SWCOL[q],r1=fut||PRE(d,q)?null:RES(d,q),h1=!!(r1&&/^\d{2}$/.test(r1[0])&&sel.includes(r1[0]));
+   const cl=(!j?"pas":i.st==="gan"?"jug gan":i.st==="per"?"jug per":"jug")+(h1?" hit1":""),lab=`${rotuloQ(q)}, ${fLarga(d)}${h1?" (la 1ra fue uno de tus números)":""}: ${j?"jugué"+(i.amt!==null?" a "+moneda(i.amt)+" por número":"")+(i.st==="gan"?", acerté en 1ra":i.st==="per"?(i.hit?", salió "+i.hit+" pero no 1ra":", sin acierto"):", resultado pendiente"):"dejé pasar"}`;
+   return `<button type="button" class="swk ${cl}" style="background:${c.bg};color:${c.fg}" ${fut?"disabled ":""}aria-pressed="${j}" aria-label="${lab}" title="${lab}" data-jugada="${key}" onclick="swT('${key}')">${swSig(q)}${j&&i.amt!==null?`<small>${moneda(i.amt).replace("RD$","")}</small>`:""}${j&&i.hit?`<small>${i.hit}</small>`:""}</button>`}).join("")}</div>
+  <div class="swf">${t.sorteos?`<b>${t.sorteos}</b> jugada${t.sorteos==1?"":"s"}<br>Costo ${suma(t,t.gasto)}<br>Premio ${suma(t,t.premios)}<br><b>${suma(t,t.balance)}</b>`:"Sin jugadas"}</div>${t.sorteos?`<button type="button" class="swo" aria-expanded="${!!SWO[d]}" onclick="swO('${d}')">${SWO[d]?"&gt;&gt;":"&lt;&lt;"} Tabla del día</button>`:""}</div>`}).join("");
+ let tabs="";
+ days.forEach(d=>{
+  const tot=DT[d];
+  if(!SWO[d]||!tot.sorteos)return;
+  let ac=0;
+  const fil=swQ(SWF,d).filter(q=>I[S.inicio+"|"+d+"|"+q]).map(q=>{
+   const i=I[S.inicio+"|"+d+"|"+q],ok=i.c!==undefined;
+   if(ok)ac+=i.c;
+   const resultado=ok?i.r.map(n=>sel.includes(n)
+     ? `<mark class="swt-acierto">${n}</mark>` : `<span>${n}</span>`).join(" · ")
+     : '<span class="mu">pendiente</span>';
+   return `<tr><td>${rotuloQ(q)}</td><td class="swt-resultados">${resultado}</td><td>${i.amt!==null?moneda(i.amt):"—"}</td><td>${ok?moneda(i.c):"—"}</td><td>${ok?moneda(ac):"—"}</td><td>${ok?moneda(i.p):"—"}</td><td>${ok?moneda(i.p-i.c):"—"}</td></tr>`;
+  }).join("");
+  const neto=tot.balance;
+  tabs+=`<div class="swt">
+   <div class="swt-cabecera">
+    <h3 id="swt-${d}">${cap(fLarga(d))}</h3>
+    <dl class="swt-totales">
+     <div><dt>Total acumulado</dt><dd>${suma(tot,tot.gasto)}</dd></div>
+     <div><dt>Total de premios</dt><dd>${suma(tot,tot.premios)}</dd></div>
+     <div><dt>Balance</dt><dd class="${neto>0?"positivo":neto<0?"negativo":""}">${suma(tot,neto)}</dd></div>
+    </dl>
+   </div>
+   <div class="swt-scroll" role="region" aria-labelledby="swt-${d}" tabindex="0">
+    <table aria-labelledby="swt-${d}"><tr><th>Quiniela</th><th>Resultado 1.ª 2.ª 3.ª</th><th>Monto por número</th><th>Costo</th><th>Acumulado</th><th>Premio</th><th>Balance</th></tr>${fil}</table>
+   </div>
+  </div>`;
+ });
+ const nx=pend?"pendiente de resultados":moneda(a),legend=`<div class="swl"><span><i style="background:#eee;border-style:dashed;opacity:.5"></i>Dejé pasar</span><span><i style="background:#eee"></i>Jugué</span><span><i style="background:#eee;box-shadow:0 0 0 2px #1fa24a"></i>Salió en 1ra (vuelve al monto inicial)</span><span><i style="background:#eee;box-shadow:0 0 0 2px #555"></i>No salió en 1ra (sube)</span><span><i style="background:#eee;outline:3px solid #e60000;outline-offset:-1px"></i>La 1ra del día fue uno de tus números</span></div>`;
  box.innerHTML=`<h2 style="margin:0 0 4px">Mi jugada de la semana</h2><p class="mu" style="margin:0 0 8px">Toca una casilla para marcar que la jugaste; vuelve a tocarla para dejarla pasar. El monto sube en fila mientras no salga ninguno de tus ${k} número${k==1?"":"s"} en 1ra, y vuelve al inicial cuando sale.</p>
- <div class="kp" style="margin:0 0 10px"><div><label style="display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--tx)">Multiplicador<select id="swm" onchange="swSet()" style="max-width:120px">${Array.from({length:99},(_,q)=>q+1).map(x=>`<option value="${x}"${mul===x?" selected":""}>×${x}</option>`).join("")}</select></label><b>${nx}</b>monto por número actual (inicial ${R(mo)})</div><div><b>${pj}</b>jugadas marcadas</div><div><b>${R2(pc)}</b>costo</div><div><b>${R2(pp)}</b>premios</div><div><b>${R2(pp-pc)}</b>balance</div></div>
+ <div class="kp" style="margin:0 0 10px"><div><label style="display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--tx)">Multiplicador<select id="swm" onchange="swSet()" style="max-width:120px">${Array.from({length:99},(_,q)=>q+1).map(x=>`<option value="${x}"${mul===x?" selected":""}>×${x}</option>`).join("")}</select></label><b>${nx}</b>monto por número actual (inicial ${moneda(mo)})</div><div><b>${pj}</b>jugadas marcadas</div><div><b>${R2(pc)}</b>costo</div><div><b>${R2(pp)}</b>premios</div><div><b>${R2(pp-pc)}</b>balance</div></div>
  ${legend}<div class="sc"><div class="swg">${cols}</div></div>${tabs}`}
 let SWO={};function swO(d){if(SWO[d])delete SWO[d];else SWO[d]=1;vSem()}
 const du2=x=>new Date(x+"T12:00:00Z");

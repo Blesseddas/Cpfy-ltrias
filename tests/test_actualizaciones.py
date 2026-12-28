@@ -179,6 +179,16 @@ class Actualizaciones(unittest.TestCase):
             self.assertEqual(copia[DIA], esperado)
             self.assertEqual(rec[DIA], {a: ["02", "01", "00"]})
 
+    def test_top25_conserva_el_orden_y_los_numeros_archivados(self):
+        ranking = [f"{i:02d}" for i in range(100)]
+        archivo = ["98", "02", "54", "87", "09", "00", "31", "49", "01", "06"]
+        esperado = [x for x in ranking if x not in archivo]
+        extra = U.ampliar_top(ranking, archivo)
+        self.assertEqual(extra[:20], "".join(esperado[:10]))
+        self.assertEqual(extra, "".join(esperado[:15]))
+        self.assertEqual(U.ampliar_top(ranking, archivo + esperado[:10]), "".join(esperado[10:15]))
+        self.assertEqual(U.ampliar_top(ranking[:3], archivo), "")
+
     def test_ampliar_catalogo_no_cambia_semanas_y_una_colision_detiene_el_lote(self):
         antigua = dict(inicio="2025-03-23", fijado="2025-03-22", nq="13-hist",
                        numeros=[f"{i:02d}" for i in range(10)])
