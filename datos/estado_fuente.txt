@@ -1,6 +1,6 @@
-2026-12-29T18:58:07+00:00
+2026-12-30T11:10:13+00:00
 fuente: CSV
-filas: 14162
+filas: 14231
 fechas: 2024-04-02 a 2026-12-29
-loterias: {'anguila': 3184, 'florida': 1816, 'king-lottery': 1649, 'real': 1479, 'nueva-york': 1050, 'americanas': 984, 'leidsa': 902, 'la-primera': 838, 'loteka': 752, 'lotedom': 680, 'nacional': 494, 'la-suerte': 334}
-Anguila y Americanas a escribir: 122
+loterias: {'anguila': 3197, 'florida': 1825, 'king-lottery': 1659, 'real': 1489, 'nueva-york': 1056, 'americanas': 988, 'leidsa': 907, 'la-primera': 841, 'loteka': 756, 'lotedom': 680, 'nacional': 497, 'la-suerte': 336}
+Anguila y Americanas a escribir: 117
