@@ -1,0 +1,15 @@
+{
+ "mes": "2026-12",
+ "hasta": "2026-12-31",
+ "sorteos_por_dia": 29,
+ "dias_revisados": 90,
+ "dias_incompletos": {
+  "2026-12-24": 26,
+  "2026-12-25": 6,
+  "2026-12-31": 26
+ },
+ "repetidos": 0,
+ "numeros_invalidos": 0,
+ "discrepancias": 0,
+ "total_sorteos": 21622
+}
