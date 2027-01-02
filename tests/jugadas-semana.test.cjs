@@ -29,6 +29,21 @@ test("La primera marca sustituye la simulación y la última la restaura",()=>{
  delete m[k(a)];
  assert.deepEqual(vista(m).tot,sim.tot);
 });
+
+test("La vista histórica respeta los días sin resultados y las semanas ya cubiertas",()=>{
+ const cfg={historial:true},semana=Object.fromEntries(modelo.resumen({i:0}).filas.map(f=>[k(a,f.dia),1]));
+ assert.equal(vista(semana,{},cfg).jugadas,true);
+ assert.equal(vista(semana,{},cfg).tablero.ocultaDias,false);
+ assert.equal(vista({[k(a)]:1},{i:1},cfg).tablero.ocultaDias,false);
+ const parcial=A.modelo({q:[a],orden:[a],desde:d,fin:"2026-12-26",r:"040904"+"------".repeat(5)+"010203",
+  semanas:[[d,"04092023343536405058","","R"]]}).resumen({i:0});
+ const h=A.aplicarJugadas(parcial,{historial:true,marcas:{[k(a)]:1},multiplicador:2,
+   quinielas:()=>[a],resultado:()=>["04","09","04"]});
+ assert.deepEqual(h.filas.map(f=>f.sorteos),[1,0,0,0,0,0,1]);
+ assert.equal(h.tot.sorteos,2);
+ assert.equal(h.tablero.tot.sorteos,1);
+ assert.equal(Object.keys(h.tablero.celdas).length,1);
+});
 test("El multiplicador pasa de un día al siguiente, respeta cada posición y se reinicia por la primera",()=>{
  const lunes="2026-12-21",martes="2026-12-22";
  const s=vista({[k(a)]:1,[k(b,lunes)]:1,[k(a,martes)]:1},{top:20});

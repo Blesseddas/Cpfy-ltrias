@@ -15,12 +15,12 @@
   const opcion = (el, sel) => texto(el.querySelector(sel)?.selectedOptions?.[0]);
   const seleccion = el => todos(el, ".fb").filter(e => e.style.opacity === "1").map(texto);
 
-  function documento(titulo, periodo, privado = false) {
+  function documento(titulo, periodo, privado = false, filtro = '') {
     const doc = new root.jspdf.jsPDF({unit:"pt", format:"a4", compress:true, putOnlyUsedFonts:true});
     const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
     const m = 32, ancho = W - 2*m, fin = H - 49;
     let y;
-    doc.setProperties({title:titulo, subject:periodo, author:"", creator:privado ? "Registro" : "QHLN"});
+    doc.setProperties({title:titulo, subject:[periodo,filtro].filter(Boolean).join(" / "), author:"", creator:privado ? "Registro" : "QHLN"});
     function caja(x, top, w, h, color) {
       doc.setFillColor(color);
       doc.rect(x, top, w, h, "F");
@@ -162,8 +162,8 @@
       for(let i=1;i<=n;i++) {
         doc.setPage(i);
         caja(m,H-36,ancho,.65,linea);
-        poner(privado?"Registro personal   /   Importes según las jugadas registradas":
-          "QHLN    /    +18    ·    Juega con responsabilidad. El historial no predice resultados.",m,H-20,8.3,gris);
+        poner(filtro|| (privado?"Registro personal   /   Importes según las jugadas registradas":
+          "QHLN    /    +18    ·    Juega con responsabilidad. El historial no predice resultados."),m,H-20,8.3,gris);
         poner(i+"   /   "+n,W-m,H-20,9,tinta,true,"right");
       }
       return doc;
@@ -191,9 +191,11 @@
     p.nota("Aumentar el monto tras una pérdida eleva el gasto y no cambia la probabilidad de acertar.");
   }
 
-  function vista({view,el,tit,d,cuadre}) {
+  function vista({view,el,tit,d,cuadre,datos}) {
     const periodo=view==="sem" ? opcion(el,"#swk") : fecha(cuadre?.fecha||d);
-    const p=documento(tit,periodo);
+    const info=datos||el.qhlnDatos;
+    const filtro=view==="sem"?[opcion(el,"#sb"),"Top "+info.top,opcion(el,"#qa-group"),info.jugadas?"Mis jugadas":"Simulación"].join("   /   "):"";
+    const p=documento(tit,periodo,false,filtro);
     const q=sel=>el.querySelector(sel), valor=sel=>q(sel)?.value;
     function kpis(sel, etiquetas) {
       const valores=todos(el,sel+" .kp > div > b").map(texto);
@@ -215,7 +217,7 @@
         }));
     }
     if (view==="bus") {
-      const s=el.qhlnDatos;
+      const s=info;
       if (!s) throw new Error("Selecciona un número.");
       p.nota("Número "+s.n+"   /   "+fecha(s.desde)+" a "+fecha(s.hasta)+"   /   "+
         opcion(el,"#qa-lottery")+"   /   "+(s.pos?s.pos+".º premio":"Todas las posiciones")+
@@ -232,11 +234,12 @@
       p.nota("Los resultados anteriores no predicen el próximo sorteo.");
     }
     if (view==="sem") {
-      const s=el.qhlnDatos, t=s.tot;
+      const s=info, t=s.tot;
       const mon=c=>s.valido?dinero(c/100):"—";
-      const liquidado=t.sorteos!==t.pendientes;
+      const liquidado=t.sorteos>(t.pendientes||0);
       const total=c=>liquidado?mon(c):"—";
-      p.nota(opcion(el,"#sb")+"   /   "+opcion(el,"#qa-group")+"   /   "+mon(s.valor)+" por número");
+      p.nota(filtro);
+      p.nota(s.elegidos.length+" números seleccionados   /   "+mon(s.valor)+" por número"+(s.jugadas?"   /   Multiplicador ×"+s.tablero.multiplicador:"   /   Importe fijo"));
       p.bolas(s.elegidos);
       p.nota(texto(q(".qa-foot")));
       p.indicadores([["Sorteos",String(t.sorteos)],[s.jugadas?"Gasto":"Gasto simulado",total(t.gasto)],[s.jugadas?"Premios":"Premios simulados",total(t.premios)],[s.jugadas?"Balance":"Balance simulado",total(t.balance)]]);
@@ -247,7 +250,7 @@
         s.filas.flatMap(f=>f.hits.map(h=>[fecha(f.dia),h.n,h.quiniela,h.pos+".º",mon(h.premio)])));
     }
     if (view==="sem" && q("#swg .swc")) {
-      p.nota("Tablero   /   "+opcion(el,"#sf")+"   /   Multiplicador   "+opcion(el,"#swm"));
+      p.nota("Tablero de marcas separado del resumen   /   "+opcion(el,"#sf")+"   /   Multiplicador   "+opcion(el,"#swm"));
       const k=todos(el,"#swg .kp > div > b").map(texto);
       if (k.length) p.indicadores([["Marcadas",k[1]],["Costo",k[2]],["Premios",k[3]],["Balance",k[4]]]);
       const jugadas=todos(el,"#swg .swc").flatMap(c=>todos(c,".swk.jug").map(b=>{

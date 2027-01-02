@@ -1,8 +1,8 @@
 // La caché sólo contiene los archivos de esta instalación. Los parámetros
 // de tiempo de la actualización no deben crear copias ilimitadas.
 const PREFIX = "qhln:" + self.registration.scope + ":";
-const CACHE = PREFIX + "12";
-const BASE = ["pie.js","pie.css","cuadre.js","resumen.js","cuadre.css","horarios.js","horarios.css","informes.js","vendor/jspdf.umd.min.js","corte-local.js",
+const CACHE = PREFIX + "13";
+const BASE = ["recorrido.js","analisis.js","analisis.css","listas.js","listas.css","pie.js","pie.css","cuadre.js","resumen.js","cuadre.css","horarios.js","horarios.css","informes.js","vendor/jspdf.umd.min.js","corte-local.js",
   "./","index.html","app.html","dashboard.html","terminos.html","privacidad.html",
   "fuentes.css","qhln.css","interior.css","portada.css","portada.js","consulta.js","horas.js","vivo.js","avisos.js","centro.css","centro.js","soporte.js","bandeja.js",
   "fuentes/geomini-var.woff2","fuentes/bungee-400.woff2","fuentes/anton-400.woff2",

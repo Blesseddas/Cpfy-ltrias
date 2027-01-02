@@ -195,11 +195,12 @@ table td{border-bottom:1px dashed var(--ln)}
 #calp .dl{display:flex;width:100%;justify-content:center;min-height:44px;margin-top:12px}#calp .dl[hidden]{display:none}#calp .cl{margin:8px 0 0;font-size:.8rem}
 .swg{display:grid;grid-template-columns:repeat(7,minmax(132px,1fr));gap:8px;min-width:960px}.swc{border:2px solid var(--bd);background:var(--sf);padding:6px;min-width:0}.swc.hoyc{outline:3px solid var(--hl)}.swc h3{margin:0 0 6px;font-size:.82rem;text-align:center;text-transform:none}
 .swb{display:flex;flex-wrap:wrap;gap:4px}.swk{flex:1 0 40px;min-width:40px;height:42px;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2px dashed var(--bd);box-shadow:none;font:800 .72rem/1 "Geomini",system-ui,sans-serif;text-transform:none;letter-spacing:0;position:relative}.swk:active{transform:none;box-shadow:none}
-.swk small{font:600 .58rem/1 "Geomini",system-ui,sans-serif;color:inherit;display:block}.swk.pas{opacity:.4}.swk.jug{border:2px solid #171717;opacity:1}.swk.gan{box-shadow:0 0 0 3px #1fa24a}.swk.per{box-shadow:0 0 0 3px #555}
-.swk.hit1{outline:3px solid #e60000;outline-offset:1px;z-index:1;position:relative}
-.swk.hit1:not(.gan){box-shadow:0 0 10px 3px rgba(230,0,0,.85)}
+.swk small{font:650 .58rem/1 "Geomini",system-ui,sans-serif;color:inherit;display:block}
+.swk.pas{opacity:1}.swk.jug{opacity:1}
+
+
 .swo{margin-top:6px;width:100%;padding:4px 2px;font:700 .72rem/1.2 "Geomini",system-ui,sans-serif;text-transform:none;border:2px solid var(--bd);background:var(--sf);color:var(--tx);box-shadow:none;cursor:pointer}
-.swt{margin-top:12px;border:2px solid var(--bd);background:var(--sf);padding:8px;overflow-x:auto}.swt h3{margin:0 0 6px;font-size:.9rem;text-transform:none}.swk:disabled{opacity:.25;cursor:default}
+.swt{margin-top:12px;border:2px solid var(--bd);background:var(--sf);padding:8px;overflow-x:auto}.swt h3{margin:0 0 6px;font-size:.9rem;text-transform:none}.swk:disabled{cursor:default}
 .swf{margin-top:6px;font-size:.72rem;line-height:1.35;color:var(--mu)}.swf b{color:var(--tx)}.swl{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0;font-size:.75rem;align-items:center}.swl i{display:inline-block;width:14px;height:14px;border:2px solid #171717;vertical-align:-3px;margin-right:4px}
 #dlm{position:fixed;z-index:60;min-width:230px;padding:8px;background:var(--sf);color:var(--tx);border:3px solid var(--bd);box-shadow:5px 5px 0 var(--sh);display:flex;flex-direction:column;gap:6px}#dlm[hidden]{display:none}#dlm button{min-height:44px;text-align:left;justify-content:flex-start;text-transform:none;letter-spacing:0}#dlm input{width:100%}
 #calMenu{display:flex;flex-direction:column;gap:8px;margin-top:8px}#calMenu[hidden]{display:none}#calMenu button{min-height:44px;padding:6px 10px;text-align:left;justify-content:flex-start;text-transform:none;letter-spacing:0}#calMenu button:disabled{opacity:.5}#calMenu .cl{margin:0}
@@ -222,6 +223,7 @@ html,body{overflow-x:clip}
 <link rel="stylesheet" href="pie.css">
 <link rel="stylesheet" href="centro.css">
 <link rel="stylesheet" href="analisis.css">
+<script src="recorrido.js" defer></script>
 </head><body class="interior plantilla_app">
 <a class="skip" href="#main">Ir al contenido</a>
 
@@ -281,7 +283,7 @@ html,body{overflow-x:clip}
 <div id="sem" hidden><div id="qa-semana"><input id="sm" type="number" min="0.01" step="0.01" value="5" aria-label="Monto por número en pesos dominicanos"></div>
 <div class="acts"><label class="regck"><input type="checkbox" id="rg-sem" onchange="regSet('sem',this.checked)">Guardar en mi panel</label><a class="dl" href="dashboard.html">Ver mi panel</a><button class="dl pdfb" onclick="dlMenu('sem',this)" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Descargar PDF</span></button></div>
 <p class="mu" id="sregn" style="margin-top:-4px"></p>
-<label class="qa-boardfilter">Quinielas del tablero<select id="sf" onchange="swSet()"><option value="ang">Solo Anguilas</option><option value="sin">Sin Anguilas</option><option value="todas">Todas</option><option value="rd">República Dominicana</option><option value="us">Estados Unidos</option></select></label><div class="card" id="swg"></div>
+<label class="qa-boardfilter">Quinielas del tablero<select id="sf" onchange="swSet()"><option value="ang">Solo Anguila</option><option value="sin">Sin Anguila</option><option value="todas">Todas las quinielas</option><option value="rd">República Dominicana</option><option value="us">Estados Unidos</option></select></label><div class="card" id="swg"></div>
 <div class="warn">Es una comparación histórica. El Top se renueva los domingos con resultados hasta el sábado anterior. Ampliar la selección aumenta el <span id="sw-tipo">gasto simulado</span>. Los resultados pasados no cambian la probabilidad de cada número.</div>
 <details class="card"><summary>Comparación histórica exclusiva del Top 10 (primer premio)</summary><p class="mu">Probado semana a semana con datos que cada opción no había visto: 10.400 resultados en 1.ª desde el 01/12/2025. Con 10 números el azar da 10 %.</p><table><tr><th>Opción</th><th>% en 1.ª</th><th>Azar</th><th>¿Supera al azar?</th></tr><tr><td>Semana pasada</td><td>9,96 %</td><td>10 %</td><td>No</td></tr><tr><td>Últimas 2 semanas</td><td>10,38 %</td><td>10 %</td><td>No</td></tr><tr><td>Mes pasado</td><td>10,02 %</td><td>10 %</td><td>No</td></tr><tr><td>Últimos 3 meses</td><td>9,94 %</td><td>10 %</td><td>No</td></tr><tr><td>Mismo mes del año pasado</td><td>9,49 %</td><td>10 %</td><td>No</td></tr><tr><td>Misma semana del año pasado</td><td>9,55 %</td><td>10 %</td><td>No</td></tr><tr><td>Todo el historial</td><td>10,28 %</td><td>10 %</td><td>No</td></tr><tr><td>Números al azar</td><td>10,27 %</td><td>10 %</td><td>(referencia)</td></tr></table><p class="mu">Ninguna opción supera al azar de forma comprobable: son formas distintas de elegir, no de acertar más.</p></details></div>
 <div id="bus" hidden><div id="qa-busqueda"></div>
@@ -330,7 +332,7 @@ if(PZ>Date.now()){const f=new Date(PZ);document.body.insertAdjacentHTML("afterbe
 if(e18ok()||$("pz"))e18hide();else fondo();setInterval(()=>{if(!$("pz")&&$("ov").hidden&&!e18ok())e18show()},60000);
 $("tot").textContent=D.total.toLocaleString("es-DO");const FD=x=>x?x.slice(8,10)+"/"+x.slice(5,7)+"/"+x.slice(0,4):"";$("rng").innerHTML="Historial: <b>"+FD(D.desde||D.actualizado)+"</b> a <b>"+FD(D.actualizado)+"</b>";
 const sel=$("sel"),sel2=$("sel2"),dy=$("dy"),tbq=$("tbq"),tbt=$("tbt");let MODE="q",DAY=0;
-[["Plan del día","__todas__"],["Lista de números comunes","__comun__"],["Generador de palé","__pale__"],["Generador de tripleta","__trip__"],["Aciertos recientes","__aci__"],["Top semanal · 10 o 20","__sem__"],["Buscar un número","__bus__"]].forEach(([t,v])=>sel2.add(new Option(t,v)));
+[["Plan del día","__todas__"],["Lista de números comunes","__comun__"],["Generador de palé","__pale__"],["Generador de tripleta","__trip__"],["Aciertos recientes","__aci__"],["Top semanal · 10, 20 o 25","__sem__"],["Buscar un número","__bus__"]].forEach(([t,v])=>sel2.add(new Option(t,v)));
 // Los 29 sorteos (10 dominicanas, 15 de Anguila y 4 de Americanas), en orden de hora. Las que todavía no tienen 120 sorteos (D.s sin ellas)
 // no salen en las herramientas de estadística; entran solas cuando el robot llega a ese mínimo.
 const ORD=["Anguila 8 AM", "Anguila 9 AM", "Anguila 10 AM Mañanero", "Anguila 11 AM", "La Primera Día", "Anguila 12 PM", "La Suerte Día", "Real Día", "Anguila 1 PM", "Loteka Día", "Anguila 2 PM", "Nacional Gana Más", "Americanas Florida Tarde", "Anguila 3 PM", "Americanas New York Tarde", "Anguila 4 PM", "Anguila 5 PM", "La Suerte Tarde", "Anguila 6 PM", "La Primera Noche", "Anguila 7 PM", "Loteka Noche", "Anguila 8 PM", "Nacional Noche", "Leidsa Quiniela", "Anguila 9 PM", "Anguila 10 PM", "Americanas Florida Noche", "Americanas New York Noche"];
@@ -648,9 +650,9 @@ async function dl(view,btn){
    const [id,tit0,slug]=PDFV[view],tit=tit0||(GM==="t"?"Generador de tripleta":"Generador de palé"),d=DATE();
    if(view==="comun"&&!cuadreActual?.numeros.length){alert("Elige al menos un número para descargar el cuadre.");return}
    const args={view,el:$(id),tit,d,slug,cuadre:view==="comun"?cuadreActual:null};
-   const nombre=view==="comb"?(GM==="t"?"tripleta":"pale"):slug;const fechaPdf=view==="sem"?$("sem").qhlnDatos.w.inicio:d;
+   const captura=$(id).qhlnDatos, filtro=view==="sem"?semanaQ.filtroPDF():null;const nombre=filtro?filtro.slug:view==="comb"?(GM==="t"?"tripleta":"pale"):slug;const fechaPdf=view==="sem"?$("sem").qhlnDatos.w.inicio:d;
    await QHLNInformes.preparar();
-   if(d!==DATE()||args.el.closest("[hidden]"))throw Error("Vista modificada");
+   if(d!==DATE()||captura!==$(id).qhlnDatos||args.el.closest("[hidden]"))throw Error("Vista modificada");
    QHLNInformes.vista(args).save("qhln-"+nombre+"-"+fechaPdf+".pdf");
    QL(o=>{o.uso.pdf=(o.uso.pdf||0)+1});
  }catch(e){console.error(e);alert("No se pudo preparar el PDF. Vuelve a abrir la vista y revisa los archivos de la aplicación.")}
@@ -677,6 +679,7 @@ function vSem(){
 function actualizaSemana(s,motivo){
  const past=s.w.inicio!==D.sem.inicio,sel=s.elegidos,k=sel.length,mo=s.valor/100;
  $("sem").qhlnDatos=s;
+ $("sem").querySelector(".pdfb").setAttribute("aria-label","Descargar PDF · "+QHLNAnalisis.bases[s.base]+" · Top "+s.top+" · "+QHLNAnalisis.grupos[s.grupo]);
  PDFV.sem=["sem","Top "+s.top+" de la semana","top-"+s.top+"-semana"];
  if(!past&&s.top===10&&s.base==="m"){
   SS=sel.slice();SSW=s.w.inicio;
@@ -687,7 +690,7 @@ function actualizaSemana(s,motivo){
  swGrid(s);
  $("sw-tipo").textContent=s.jugadas?"gasto":"gasto simulado";
  const aviso=$("sregn"),control=document.querySelector("#sem .regck");
- document.querySelector("#sem .pdfb").disabled=!s.valido;
+ document.querySelector("#sem .pdfb").disabled=!s.valido||!s.elegidos.length;
  const fecha=DATE(),enSemana=!past&&fecha>=s.w.inicio&&fecha<=s.w.fin;
  control.style.display=enSemana?"":"none";
  if(!enSemana){
@@ -815,7 +818,8 @@ g.innerHTML=("<tr>"+h+"</tr>").replace("<tr></tr>","");$("calh").textContent=cap
 $("calA").disabled=CALM<=CAL0.slice(0,7);$("calS").disabled=CALM>=HOY.slice(0,7);$("calY").disabled=dAdd(HOY,-1)<CAL0;
 const pf=$("calPdf");pf.hidden=typeof window.qhlnInforme!=="function";
 const pm=mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7),mb=$("calMenu").querySelectorAll("button");
-mb[0].textContent="Este día · "+fdm(d0);mb[1].textContent="7 días (hasta el "+fdm(d0)+")";mb[2].textContent="Mes anterior completo · "+MESL[+pm.slice(5)-1]+(pm.slice(0,4)===HOY.slice(0,4)?"":" "+pm.slice(0,4));mb[3].textContent="Elegir un mes · "+MESL[m-1]+" de "+y;
+mb[0].textContent="Este día · "+fdm(d0);mb[1].textContent="7 días (hasta el "+fdm(d0)+")";if(MODE==="t"&&sel2.value==="__sem__"&&semanaQ){const s=semanaQ.actual();mb[1].textContent="Semana · "+fdm(s.w.inicio)+" al "+fdm(s.w.fin)+" · "+QHLNAnalisis.bases[s.base];}
+mb[2].textContent="Mes anterior completo · "+MESL[+pm.slice(5)-1]+(pm.slice(0,4)===HOY.slice(0,4)?"":" "+pm.slice(0,4));mb[3].textContent="Elegir un mes · "+MESL[m-1]+" de "+y;
 mb[2].disabled=infFin(pm)<CAL0;mb[3].disabled=infFin(CALM)<CAL0||CALM+"-01">HOY;
 // Un solo día entra con Tab (el elegido, o hoy, o el primero que se pueda): de ahí se mueve con las flechas
 const t=g.querySelector(`[data-d="${fo||d0}"]:not(:disabled)`)||g.querySelector(".hoy:not(:disabled)")||g.querySelector("button:not(:disabled)");if(t){t.tabIndex=0;if(fo)t.focus()}}
@@ -832,7 +836,7 @@ $("calA").onclick=()=>calMes(-1);$("calS").onclick=()=>calMes(1);$("calH").oncli
 // Lo arma qhlnInforme (el botón sale solo si está cargado). Cualquier otro botón de descarga puede llamar a qhlnInforme({tipo,fecha,mes}).
 $("calPdf").onclick=()=>{const m=$("calMenu");m.hidden=!m.hidden;$("calPdf").setAttribute("aria-expanded",String(!m.hidden))};
 $("calPdf").setAttribute("aria-expanded","false");$("calPdf").setAttribute("aria-controls","calMenu");
-$("calMenu").onclick=e=>{const b=e.target.closest("button[data-t]");if(b&&!b.disabled)qhlnInforme({tipo:b.dataset.t,fecha:DATE(),mes:CALM},b)};
+$("calMenu").onclick=e=>{const b=e.target.closest("button[data-t]");if(b&&!b.disabled)qhlnInforme({tipo:b.dataset.t==="7"&&infFiltro().sem?"semana":b.dataset.t,fecha:DATE(),mes:CALM},b)};
 $("calg").onclick=e=>{const b=e.target.closest("button[data-d]");if(b&&!b.disabled)calPick(b.dataset.d)};
 $("calg").onkeydown=e=>{const b=e.target.closest("button[data-d]");if(!b)return;const d=b.dataset.d,w=(dow(d)+6)%7,t={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-w,End:6-w}[e.key];
 if(t!==undefined)calGo(dAdd(d,t));else if(e.key==="PageUp"||e.key==="PageDown")calGo(mAdd(d,(e.key==="PageUp"?-1:1)*(e.shiftKey?12:1)));else return;e.preventDefault()};
@@ -842,24 +846,57 @@ document.addEventListener("pointerdown",e=>{if(!$("calw").contains(e.target))cal
 // Bolita ROJA y número en negrita = 1ra; bolita AZUL clara y número fino = 2da y 3ra. Un aro oscuro marca los que estaban entre los 5 números del método.
 // «Jugada posible» = una quiniela de un día jugando sus 5 números del método (SG). Solo cuentan las jugadas con resultado y con números del método.
 // El informe sigue el filtro de «Quinielas» que se ve en la pantalla (Lista, Plan, Palé…; en el Top semanal, el grupo de la simulación)
-let INFF={ks:new Set(),nom:"Todas",n:0};
-function infFiltro(){const t=MODE==="t"?sel2.value:"";let ks,nom;if(t==="__sem__"){const f=semanaQ?.actual().grupo||"todas";ks=ORD.filter(k=>QHLNAnalisis.incluye(k,f));nom=QHLNAnalisis.grupos[f]}else if(MODE==="t"){ks=QKS();nom=QN[QV()]||"Todas"}else{ks=ORDX.slice();nom="Todas"}
- if(ks.length>=ORDX.length)nom="Todas";
- let modo="metodo",lnom="";if(t==="__comun__"&&MODE==="t"){modo="lista";const o=$("ls").selectedOptions[0],v=$("ls").value;lnom=(o?o.textContent:"Lista")+(v==="ay"||v==="ay3"?"":" · "+(+$("ln").value||1)+" números por día")}else if(t==="__sem__"&&MODE==="t")modo="sem";
- return{ks:new Set(ks),nom,n:ks.length,modo,lnom}}
-// El informe mensual respeta la selección de cada semana y el tamaño de la lista activa.
-function semNums(d){return semanaQ?.numeros(d)||null}
-function SGX(d,k){if(INFF.modo==="lista"){try{const l=selFor(d);if(l&&l.length)return l}catch(e){}return null}if(INFF.modo==="sem"){try{return semNums(d)}catch(e){return null}}return SG(d,k)}
+// Cada exportación conserva los filtros elegidos antes de cargar el generador.
+function infFiltro(){
+ const t=MODE==="t"?sel2.value:"";
+ if(t==="__sem__" && semanaQ){
+   const sem=semanaQ.filtroPDF(), ks=ORD.filter(k=>QHLNAnalisis.incluye(k,sem.grupo));
+   return {ks:new Set(ks),nom:sem.filtro,n:ks.length,modo:"sem",sem,lnom:sem.etiqueta};
+ }
+ if(t==="__bus__" && buscadorQ?.actual()){
+   const b=buscadorQ.actual();
+   return {modo:"bus",bus:b,nom:QHLNAnalisis.grupos[b.grupo],lnom:"Número "+b.n};
+ }
+ const lista=t==="__comun__", ks=lista?QKS():ORDX.slice();
+ const nom=lista?QN[QV()]||"Todas":"Todas";
+ const v=$("ls").value, lnom=lista?($("ls").selectedOptions[0]?.textContent||"Lista")+
+   (v==="ay"||v==="ay3"?"":" · "+(+$("ln").value||1)+" números por día"):"";
+ return {ks:new Set(ks),nom,n:ks.length,modo:lista?"lista":"metodo",lnom};
+}
+function SGX(d,k,filtro){
+ if(filtro.sem)return filtro.sem.numeros(d);
+ if(filtro.modo==="lista"){const l=selFor(d);return l?.length?l:null}
+ return SG(d,k);
+}
 const infFin=m=>m+"-"+pad(new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate());
-function infPeriodo(o){let a,b,tit,slug;
-if(o.tipo==="dia"){a=b=o.fecha||DATE();tit=cap(fLarga(a));slug=a}
-else if(o.tipo==="7"){b=o.fecha||DATE();a=dAdd(b,-6);tit="7 días: del "+fdm(a)+" al "+fdm(b);slug="7-dias-hasta-"+b}
-else{const m=o.tipo==="mesant"?mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7):(o.mes||HOY.slice(0,7));a=m+"-01";b=infFin(m);tit=cap(MESL[+m.slice(5)-1])+" de "+m.slice(0,4)+(o.tipo==="mesant"?" (mes anterior completo)":"");slug=m}
-if(a<CAL0)a=CAL0;if(b>HOY)b=HOY;
-const days=[];for(let d=a;d<=b;d=dAdd(d,1)){const rs=ORDX.filter(k=>INFF.ks.has(k)&&!PRE(d,k)).map(k=>[k,RES(d,k)]).filter(x=>x[1]&&x[1].length);if(rs.length)days.push({d,rs})}
-return {days,tit,slug}}
-function infArma(o){const P=infPeriodo(o);if(!P.days.length)return null;
-const ORQ=ORD.filter(k=>INFF.ks.has(k)),FNOM=INFF.nom==="Todas"?"":" · "+INFF.nom+" ("+INFF.n+" quinielas)";
+function infFechas(o,filtro){
+ const sem=filtro.sem, desde=sem?.desde||(filtro.bus?analisis().desde:CAL0);
+ let a,b,tit,slug;
+ if(o.tipo==="dia"){
+   a=b=o.fecha||DATE();tit=cap(fLarga(a));slug=a;
+ }else if(o.tipo==="semana" && sem){
+   a=sem.inicio;b=sem.fin;tit="Semana del "+a.split("-").reverse().join("/")+" al "+b.split("-").reverse().join("/");slug="semana-"+a;
+ }else if(o.tipo==="7"){
+   b=o.fecha||DATE();a=dAdd(b,-6);tit="7 días del "+fdm(a)+" al "+fdm(b);slug="7-dias-hasta-"+b;
+ }else{
+   const m=o.tipo==="mesant"?mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7):(o.mes||HOY.slice(0,7));
+   a=m+"-01";b=infFin(m);tit=cap(MESL[+m.slice(5)-1])+" de "+m.slice(0,4);slug=m;
+ }
+ const hasta=filtro.bus?analisis().fin:HOY;
+ if(a<desde)a=desde;if(b>hasta)b=hasta;
+ return {a,b,tit,slug};
+}
+function infPeriodo(o,filtro){
+ const rango=infFechas(o,filtro), days=[];
+ for(let d=rango.a;d<=rango.b;d=dAdd(d,1)){
+   const rs=ORDX.filter(k=>filtro.ks.has(k)&&!PRE(d,k)).map(k=>[k,filtro.sem?resultadoSemanal(d,k):RES(d,k)])
+     .filter(([,r])=>r?.length===3&&r.every(n=>/^\d{2}$/.test(n)));
+   if(rs.length)days.push({d,rs});
+ }
+ return {...rango,days};
+}
+function infArma(o,INFF=infFiltro()){const P=infPeriodo(o,INFF);if(!P.days.length)return null;
+const ORQ=ORD.filter(k=>INFF.ks.has(k)),FNOM=INFF.sem?"":" · "+INFF.nom+" ("+INFF.n+" quinielas)";
 const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"pt",format:"a4",compress:true}),W=595.28,H=841.89,M=36,CW=W-2*M,
  ROJO=[35,70,161],AZUL=[205,226,255],AZT=[11,49,99],NEG=[15,26,55],AM=[255,204,65],GR=[75,89,114],CL=[233,239,250];
 const fc=c=>pdf.setFillColor(c[0],c[1],c[2]),dc=c=>pdf.setDrawColor(c[0],c[1],c[2]),tc=c=>pdf.setTextColor(c[0],c[1],c[2]);
@@ -874,19 +911,26 @@ function donut(cx,cy,R,f,col){fc([232,229,220]);pdf.circle(cx,cy,R,"F");
 // Cuentas: Y jugadas posibles; en cada posición cuántas veces salió uno de los 5 del método
 const NM=INFF.modo==="lista"?"los números de la lista elegida":INFF.modo==="sem"?"los números del Top semanal elegido":"los 5 números del método";
 const Y={n:0,h:[0,0,0]},K={},DD={},nSort=P.days.reduce((a,x)=>a+x.rs.length,0);
-P.days.forEach(x=>{x.sg={};x.rs.forEach(([k,r])=>{const s=SGX(x.d,k);x.sg[k]=s;if(!s)return;Y.ln=(Y.ln||0)+s.length;const f=[0,1,2].map(j=>s.includes(r[j]));
+P.days.forEach(x=>{x.sg={};x.rs.forEach(([k,r])=>{const s=SGX(x.d,k,INFF);x.sg[k]=s;if(!s?.length)return;Y.ln=(Y.ln||0)+s.length;const f=[0,1,2].map(j=>s.includes(r[j]));
  Y.n++;f.forEach((v,j)=>{if(v)Y.h[j]++});const a=f[0]?1:0,b=!f[0]&&(f[1]||f[2])?1:0,q=K[k]||(K[k]={y:0,a:0,b:0}),z=DD[x.d]||(DD[x.d]={a:0,b:0});q.y++;q.a+=a;q.b+=b;z.a+=a;z.b+=b})});
 // Números del método que no se guardaron antes del sorteo sino que se reconstruyeron después (D.hist.rg = desde qué día se guardan)
 let nRec=0;P.days.forEach(x=>x.rs.forEach(([k])=>{const g=HIS&&HIS.rg&&k in HQ?HIS.rg[HQ[k]]:null;if(x.sg[k]&&g!==null&&(!g||x.d<g))nRec++}));
-const RECO=nRec?(nRec===Y.n?"Los":"Parte de los")+(INFF.modo==="metodo"?" números del método":" números de la lista")+" se "+(nRec===Y.n?"reconstruyeron":"reconstruyó")+" después, usando solo sorteos anteriores a cada día.":"";
+const RECO=INFF.sem?"":nRec?(nRec===Y.n?"Los":"Parte de los")+(INFF.modo==="metodo"?" números del método":" números de la lista")+" se "+(nRec===Y.n?"reconstruyeron":"reconstruyó")+" después, usando solo sorteos anteriores a cada día.":"";
 // Página 1: encabezado y gráficas
-fc(NEG);pdf.rect(0,0,W,74,"F");tx("QHLN · Que Hablen los Números",M,34,19,true,AM);tx("Informe: "+P.tit+FNOM,M,56,11.5,false,[255,255,255]);
+fc(NEG);pdf.rect(0,0,W,74,"F");tx("QHLN · Que Hablen los Números",M,29,18,true,AM);
+tx(P.tit+FNOM,M,INFF.sem?47:56,10.5,false,[255,255,255]);
+const filtroPDF=INFF.sem?.etiqueta||(INFF.modo==="lista"?INFF.lnom+" · "+INFF.nom:"");
+if(INFF.sem)tx(filtroPDF,M,63,10,true,[255,233,159]);
+pdf.setProperties({title:"QHLN · "+P.tit,subject:filtroPDF||INFF.nom,creator:"QHLN"});
 const hoyF=HOY.slice(8)+"/"+HOY.slice(5,7)+"/"+HOY.slice(0,4);
 if(RECO)tx(RECO,M,101,7.5,false,GR);
-tx(P.days.length+(P.days.length==1?" día":" días")+" con resultados · "+nSort+" sorteos · generado el "+hoyF,M,RECO?90:94,9,false,GR);
+tx(P.days.length+(P.days.length==1?" día":" días")+" con resultados · "+nSort+" sorteos · generado el "+hoyF,M,INFF.sem||RECO?89:94,9,false,GR);
 tx("¿Cuántas veces salieron "+(INFF.modo==="metodo"?"los números del método":"los números elegidos")+"?",M,122,13,true);
-if(INFF.modo==="lista")tx("Lista · «"+INFF.lnom+"».",M,110,7.8,true,GR);else if(INFF.modo==="sem")tx("Números usados: los seleccionados del Top semanal, en cada quiniela.",M,110,7.8,true,GR);
-tx("Jugada posible = una quiniela de un día jugando "+NM+". Al azar se esperan unas "+Math.round(Y.n?Y.ln/Y.n:5)+" de cada 100 en cada posición.",M,137,8.2,false,GR);
+if(INFF.modo==="lista")tx("Lista · «"+INFF.lnom+"».",M,110,7.8,true,GR);
+if(INFF.sem){
+  tx("Resultados del "+P.a.split("-").reverse().join("/")+" al "+P.b.split("-").reverse().join("/")+" · Solo se evalúan los números seleccionados en cada semana.",M,102,8.4,false,GR);
+  tx("Se compara cada sorteo con su lista semanal. Las marcas y el multiplicador se detallan en el PDF de la vista.",M,137,8.5,false,GR);
+}else tx("Jugada posible = una quiniela de un día jugando "+NM+". Al azar se esperan unas "+Math.round(Y.n?Y.ln/Y.n:5)+" de cada 100 en cada posición.",M,137,8.2,false,GR);
 const cols=[["1ra",ROJO],["2da",AZUL],["3ra",AZUL]],gw=CW/3;
 cols.forEach(([t,c],j)=>{const cx=M+gw*(j+.5),cy=205,f=Y.n?Y.h[j]/Y.n:0;
  donut(cx,cy,44,f,j?[90,160,230]:c);tx(Y.n?Math.round(f*100)+" %":"—",cx,cy+5,15,true,NEG,"center");
@@ -919,6 +963,25 @@ if(o.tipo==="mes"||o.tipo==="mesant"){const [cy,cmo]=[+P.slug.slice(0,4),+P.slug
   for(let j=0;j<sh;j++){const col=Math.floor(j/rws),ry=j%rws,ex=cx+5+col*cwd,ey=cy2+22+ry*8.6;fc(AZUL);pdf.circle(ex+4.8,ey-2.1,4.6,"F");tx(z.e[j].n,ex+4.8,ey-.2,5.6,true,AZT,"center");tx(hf(z.e[j].t,ncol===3),ex+11.5,ey,fz,false,AZT)}
   if(n>sh){const j=sh,col=Math.floor(j/rws),ry=j%rws;tx("+"+(n-sh)+" más",cx+5+col*cwd,cy2+22+ry*8.6,fz,true,GR)}
   tx(n+" en 1ra"+(d===HOY?" · hoy":""),cx+gw-4,cy2+rh-5,7.5,true,n?AZT:GR,"right")}}
+// Los números de referencia cambian el domingo, incluso si el mes empieza entre semana.
+if(INFF.sem){
+ pdf.addPage([W,H],"portrait");
+ fc(NEG);pdf.rect(0,0,W,76,"F");tx("Listas semanales utilizadas",M,33,18,true,AM);
+ tx(filtroPDF,M,56,11,true,[255,255,255]);
+ tx("Cada lista usa los resultados anteriores a su domingo. Las fechas indican los días incluidos en este informe.",M,99,9,false,GR);
+ let yL=125;
+ for(let inicio=P.a;inicio<=P.b;){
+   const finSemana=dAdd(inicio,6-dow(inicio)),fin=finSemana<P.b?finSemana:P.b;
+   const ns=INFF.sem.numeros(inicio)||[], corte=dAdd(inicio,-dow(inicio)-1);
+   const format=d=>d.split("-").reverse().join("/");
+   const rango=inicio===fin?format(inicio):format(inicio)+" al "+format(fin);
+   fc(CL);pdf.roundedRect(M,yL,CW,94,6,6,"F");
+   tx(rango,M+12,yL+18,10,true);tx(ns.length+" números  ·  Corte "+format(corte),W-M-12,yL+18,9,false,GR,"right");
+   if(!ns.length)tx("Sin números seleccionados para este tramo",M+12,yL+53,9,false,GR);
+   ns.forEach((n,j)=>{const x=M+25+j%13*39,cy=yL+42+Math.floor(j/13)*30;fc([255,228,146]);pdf.circle(x,cy,12,"F");tx(n,x,cy+3.4,10,true,NEG,"center")});
+   yL+=105;inicio=dAdd(fin,1);
+ }
+}
 // Resultados día por día
 pdf.addPage([W,H],"portrait");y=M+8;tx("Resultados día por día",M,y,13,true);y+=16;
 bola(M+8,y-3,"1",0,false,6);tx("1ra (negrita)",M+18,y,8.5,true);bola(M+98,y-3,"2",1,false,6);tx("2da y 3ra",M+108,y,8.5);
@@ -935,13 +998,31 @@ P.days.forEach(x=>{const ex=EXQ.filter(k=>x.rs.some(z=>z[0]===k)),bh=18+Math.cei
  y+=bh});
 // Pie de cada página
 const np=pdf.getNumberOfPages();for(let i=1;i<=np;i++){pdf.setPage(i);const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight();dc([200,196,186]);pdf.setLineWidth(.6);pdf.line(M,H-30,W-M,H-30);
- tx("QHLN  /  Estadísticas históricas · Se excluyen los resultados preliminares. Solo mayores de 18 años.",M,H-18,7.2,false,GR);tx(i+" / "+np,W-M,H-18,7.5,false,GR,"right")}
+ tx(filtroPDF?filtroPDF+"    /    +18 · Resultados históricos":"QHLN  /  Estadísticas históricas · Se excluyen los resultados preliminares. Solo mayores de 18 años.",M,H-18,7.5,false,GR);tx(i+" / "+np,W-M,H-18,7.5,false,GR,"right")}
 return {pdf,slug:P.slug}}
-async function qhlnInforme(o,btn){const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Generando…"}
-try{await QHLNInformes.preparar();
-INFF=infFiltro();const R=infArma(o);if(!R)alert("No hay resultados en ese periodo"+(INFF.nom==="Todas"?".":" para el filtro «"+INFF.nom+"».")); else{R.pdf.save("qhln-informe-"+R.slug+(INFF.nom==="Todas"?"":"-"+INFF.nom.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-+$/,""))+".pdf");QL(u=>{u.uso.pdf=(u.uso.pdf||0)+1})}}
-catch(e){console.error(e);alert("No se pudo preparar el informe. Revisa los archivos de la aplicación.")}
-if(btn){btn.disabled=false;btn.textContent=old}}
+async function qhlnInforme(o,btn){
+ const old=btn&&btn.textContent,filtro=infFiltro();
+ if(btn){btn.disabled=true;btn.textContent="Generando…"}
+ try{
+   await QHLNInformes.preparar();
+   if(filtro.bus){
+     const {a,b,slug}=infFechas(o,filtro);
+     if(a>b){alert("No hay resultados para ese período.");return}
+     const s=analisis().buscar({...filtro.bus,numero:filtro.bus.n,hasta:b,periodo:dDif(b,a)+1});
+     const el=$("bus");
+     if(buscadorQ.actual()!==filtro.bus||el.hidden)throw Error("Vista modificada");
+     QHLNInformes.vista({view:"bus",tit:"Historial del "+s.n,el,datos:s,d:b}).save("qhln-numero-"+s.n+"-"+slug+".pdf");
+   }else{
+     if(filtro.modo==="lista"&&infFiltro().lnom!==filtro.lnom)throw Error("Vista modificada");
+     const r=infArma(o,filtro);
+     if(!r){alert("No hay resultados confirmados para ese período y filtro.");return}
+     const nombre=filtro.sem?.slug||filtro.nom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
+     r.pdf.save("qhln-informe-"+r.slug+"-"+nombre+".pdf");
+   }
+   QL(u=>{u.uso.pdf=(u.uso.pdf||0)+1});
+ }catch(e){console.error(e);alert("No se pudo preparar el informe. Comprueba la vista e inténtalo de nuevo.")}
+ finally{if(btn){btn.disabled=false;btn.textContent=old}}
+}
 window.qhlnInforme=qhlnInforme;
 // ───── Mi jugada de la semana (Top semanal): una columna por día y una casilla por sorteo, con su sigla ─────
 // Cada casilla es un botón: «jugué» o «dejé pasar». El monto por número arranca en el inicial y, en fila, de una jugada a la siguiente
@@ -958,9 +1039,13 @@ const SWCOL=(()=>{const o={},g={};ORDX.forEach(k=>{const f=SWF_H.find(x=>k.start
  Object.values(g).forEach(a=>{a.sort((x,y)=>swMin(x)-swMin(y));a.forEach((k,i)=>{const L=a.length>1?80-35*i/(a.length-1):62;o[k].L=Math.round(L);o[k].bg=`hsl(${o[k].h} 70% ${o[k].L}%)`;o[k].fg=L>=58?"#171717":"#fff"})});return o})();
 // Quinielas del filtro en el orden en que sortean ese día (los domingos cambia)
 const swQ=(f,d)=>QHLNHoras.orden(ORDX,d).filter(k=>QHLNAnalisis.incluye(k,f));
+function resultadoSemanal(d,q){
+ if(d>HOY||PRE(d,q))return null;
+ return RES(d,q)||analisis().resultado(d,q);
+}
 function swDatos(){
  return {marcas:SWJ,multiplicador:SWM,quinielas:swQ,tarifas:PG,
-  resultado:(d,q)=>d>HOY||PRE(d,q)?null:RES(d,q)};
+  resultado:resultadoSemanal};
 }
 function swSet(){
  $("qa-group").value=$("sf").value;
@@ -984,9 +1069,9 @@ function swGrid(s){const box=$("swg");if(!box)return;
  const moneda=n=>s.valido?R(n/100):"—";
  const suma=(f,n)=>f.pendientes&&f.pendientes===f.sorteos?"—":moneda(n);
  const R2=n=>suma(tot,n),fd=d=>{const t=du2(d);return cap(DSEM[t.getUTCDay()])+" "+t.getUTCDate()};
- const cols=days.map(d=>{const t=DT[d],fut=d>HOY;return `<div class="swc${d===HOY?" hoyc":""}"><h3>${fd(d)}${d===HOY?' <span class="chip">hoy</span>':""}</h3><div class="swb">${swQ(SWF,d).map(q=>{const key=S.inicio+"|"+d+"|"+q,j=!!SWJ[key],i=I[key],c=SWCOL[q],r1=fut||PRE(d,q)?null:RES(d,q),h1=!!(r1&&/^\d{2}$/.test(r1[0])&&sel.includes(r1[0]));
+ const cols=days.map(d=>{const t=DT[d],fut=d>HOY;return `<div class="swc${d===HOY?" hoyc":""}"><h3>${fd(d)}${d===HOY?' <span class="chip">hoy</span>':""}</h3><div class="swb">${swQ(SWF,d).map(q=>{const key=S.inicio+"|"+d+"|"+q,j=!!SWJ[key],i=I[key],c=SWCOL[q],r1=resultadoSemanal(d,q),h1=!!(r1?.length===3&&r1.every(n=>/^\d{2}$/.test(n))&&sel.includes(r1[0]));
    const cl=(!j?"pas":i.st==="gan"?"jug gan":i.st==="per"?"jug per":"jug")+(h1?" hit1":""),lab=`${rotuloQ(q)}, ${fLarga(d)}${h1?" (la 1ra fue uno de tus números)":""}: ${j?"jugué"+(i.amt!==null?" a "+moneda(i.amt)+" por número":"")+(i.st==="gan"?", acerté en 1ra":i.st==="per"?(i.hit?", salió "+i.hit+" pero no 1ra":", sin acierto"):", resultado pendiente"):"dejé pasar"}`;
-   return `<button type="button" class="swk ${cl}" style="background:${c.bg};color:${c.fg}" ${fut?"disabled ":""}aria-pressed="${j}" aria-label="${lab}" title="${lab}" data-jugada="${key}" onclick="swT('${key}')">${swSig(q)}${j&&i.amt!==null?`<small>${moneda(i.amt).replace("RD$","")}</small>`:""}${j&&i.hit?`<small>${i.hit}</small>`:""}</button>`}).join("")}</div>
+   return `<button type="button" class="swk ${cl}" style="--fondo-casilla:${c.bg};--tinta-casilla:${c.fg}" ${fut?"disabled ":""}aria-pressed="${j}" aria-label="${lab}" title="${lab}" data-jugada="${key}" onclick="swT('${key}')">${swSig(q)}${j&&i.amt!==null?`<small>${moneda(i.amt).replace("RD$","")}</small>`:""}${j&&i.hit?`<small>${i.hit}</small>`:""}</button>`}).join("")}</div>
   <div class="swf">${t.sorteos?`<b>${t.sorteos}</b> jugada${t.sorteos==1?"":"s"}<br>Costo ${suma(t,t.gasto)}<br>Premio ${suma(t,t.premios)}<br><b>${suma(t,t.balance)}</b>`:"Sin jugadas"}</div>${t.sorteos?`<button type="button" class="swo" aria-expanded="${!!SWO[d]}" onclick="swO('${d}')">${SWO[d]?"&gt;&gt;":"&lt;&lt;"} Tabla del día</button>`:""}</div>`}).join("");
  let tabs="";
  days.forEach(d=>{
@@ -1016,8 +1101,8 @@ function swGrid(s){const box=$("swg");if(!box)return;
    </div>
   </div>`;
  });
- const nx=pend?"pendiente de resultados":moneda(a),legend=`<div class="swl"><span><i style="background:#eee;border-style:dashed;opacity:.5"></i>Dejé pasar</span><span><i style="background:#eee"></i>Jugué</span><span><i style="background:#eee;box-shadow:0 0 0 2px #1fa24a"></i>Salió en 1ra (vuelve al monto inicial)</span><span><i style="background:#eee;box-shadow:0 0 0 2px #555"></i>No salió en 1ra (sube)</span><span><i style="background:#eee;outline:3px solid #e60000;outline-offset:-1px"></i>La 1ra del día fue uno de tus números</span></div>`;
- box.innerHTML=`<h2 style="margin:0 0 4px">Mi jugada de la semana</h2><p class="mu" style="margin:0 0 8px">Toca una casilla para marcar que la jugaste; vuelve a tocarla para dejarla pasar. El monto sube en fila mientras no salga ninguno de tus ${k} número${k==1?"":"s"} en 1ra, y vuelve al inicial cuando sale.</p>
+ const nx=pend?"pendiente de resultados":moneda(a),legend=`<div class="swl"><span><i class="muestra-pas"></i>Dejé pasar</span><span><i class="muestra-jug"></i>Jugué</span><span><i class="muestra-oro"></i>Dorado · Salió en 1.ª</span><span>El borde indica si la marcaste.</span></div>`;
+ box.innerHTML=`<h2 style="margin:0 0 4px">Mi jugada de la semana</h2><p class="mu" style="margin:0 0 8px">Toca una casilla para marcarla o quitar la marca. Solo las jugadas marcadas cambian el monto. El monto sube en fila mientras no salga ninguno de tus ${k} número${k==1?"":"s"} en 1ra, y vuelve al inicial cuando sale.</p>
  <div class="kp" style="margin:0 0 10px"><div><label style="display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--tx)">Multiplicador<select id="swm" onchange="swSet()" style="max-width:120px">${Array.from({length:99},(_,q)=>q+1).map(x=>`<option value="${x}"${mul===x?" selected":""}>×${x}</option>`).join("")}</select></label><b>${nx}</b>monto por número actual (inicial ${moneda(mo)})</div><div><b>${pj}</b>jugadas marcadas</div><div><b>${R2(pc)}</b>costo</div><div><b>${R2(pp)}</b>premios</div><div><b>${R2(pp-pc)}</b>balance</div></div>
  ${legend}<div class="sc"><div class="swg">${cols}</div></div>${tabs}`}
 let SWO={};function swO(d){if(SWO[d])delete SWO[d];else SWO[d]=1;vSem()}
@@ -1034,13 +1119,27 @@ function posicionarPDF(m){
 function dlMenu(view,btn){let m=$("dlm");if(!m){m=document.createElement("div");m.id="dlm";m.setAttribute("role","menu");document.body.appendChild(m);
  document.addEventListener("pointerdown",e=>{if(!m.contains(e.target)&&!e.target.closest(".pdfb"))dlClose()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden){dlClose();if(m._b)m._b.focus()}});addEventListener("scroll",()=>{if(!m.hidden)posicionarPDF(m)},{passive:true});addEventListener("resize",()=>{if(!m.hidden)posicionarPDF(m)})}
  if(!m.hidden&&m._b===btn){dlClose();return}
- const d=DATE(),pm=mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7),mm=MESL[+pm.slice(5)-1];
- m.innerHTML=`<button type="button" role="menuitem" data-t="vista" class="dl">${view==="comun"?"Cuadre del día en PDF":"Descargar esta vista"}</button><button type="button" role="menuitem" data-t="dia" class="dl">Estadísticas del día · ${fdm(d)}</button><button type="button" role="menuitem" data-t="7" class="dl">7 días (hasta el ${fdm(d)})</button><button type="button" role="menuitem" data-t="mesant" class="dl"${infFin(pm)<CAL0?" disabled":""}>Mes anterior completo · ${mm}</button>
-<label style="margin:2px 0 0">Elegir un mes<input type="month" id="dlmes" min="${CAL0.slice(0,7)}" max="${HOY.slice(0,7)}" value="${HOY.slice(0,7)}"></label><button type="button" role="menuitem" data-t="mes" class="dl">Descargar el mes elegido</button>`;
+ const fpdf=infFiltro(),sem=fpdf.sem,estado=semanaQ?.actual();
+ const pm=mAdd(HOY.slice(0,7)+"-01",-1).slice(0,7),mm=MESL[+pm.slice(5)-1];
+ const min=sem?.desde||(fpdf.bus?analisis().desde:CAL0);
+ const diaBase=sem?([DATE()>=sem.inicio&&DATE()<=sem.fin?DATE():null, ...estado.filas.map(f=>f.dia).reverse()].find(d=>d&&d<=HOY&&d<=sem.hasta)||sem.inicio):fpdf.bus?.hasta||DATE();
+ const mes=diaBase.slice(0,7);
+ const titulo=sem?(estado.jugadas?"Mis jugadas":"Simulación")+" · "+estado.w.nombre:"";
+ const dias=sem?estado.filas.filter(f=>!f.futuros&&f.dia<=HOY).map(f=>`<option value="${f.dia}" ${f.dia===diaBase?"selected":""}>${f.nombre} ${fdm(f.dia).slice(0,5)}</option>`).join(""):"";
+ const vista=sem?"Descargar esta vista":view==="comun"?"Cuadre del día en PDF":"Descargar esta vista";
+ const leyenda=sem?`<div class="dl-filtro"><b>${sem.metodo} · Top ${sem.top}</b><span>${sem.filtro} · ${estado.elegidos.length} de ${estado.lista.length} números</span><small>${titulo}</small></div>`:"";
+ m.innerHTML=leyenda+`<button type="button" role="menuitem" data-t="vista" class="dl">${vista}</button>
+ ${sem?'<div class="dl-periodo">Estadísticas con este método</div><label class="dl-dia">Día de la semana<select id="dldia">'+dias+'</select></label>':""}
+ <button type="button" role="menuitem" data-t="dia" class="dl">${sem?"Descargar el día":"Estadísticas del día"} · ${fdm(diaBase)}</button>
+ <button type="button" role="menuitem" data-t="7" class="dl">${sem?"Semana · "+QHLNAnalisis.periodo(sem.inicio,sem.fin):"7 días (hasta el "+fdm(diaBase)+")"}</button>
+ <button type="button" role="menuitem" data-t="mesant" class="dl"${infFin(pm)<min?" disabled":""}>Mes anterior · ${mm} ${pm.slice(0,4)}</button>
+ <label style="margin:2px 0 0">Elegir un mes<input type="month" id="dlmes" min="${min.slice(0,7)}" max="${HOY.slice(0,7)}" value="${mes}"></label><button type="button" role="menuitem" data-t="mes" class="dl">Descargar el mes elegido</button>`;
+ if(sem)$("dldia").onchange=()=>{m.querySelector('[data-t="dia"]').textContent="Descargar el día · "+fdm($("dldia").value)};
+ m.scrollTop=0;
  m._b=btn;m._v=view;m.hidden=false;posicionarPDF(m);
  m.onclick=e=>{const b=e.target.closest("button[data-t]");if(!b||b.disabled)return;const t=b.dataset.t,v=m._v,bt=m._b;
   if(t==="vista"){dlClose();dl(v,bt);return}
-  const o={tipo:t,fecha:DATE()};if(t==="mes"){const x=($("dlmes").value||"");if(!/^\d{4}-\d{2}$/.test(x)){alert("Elige un mes.");return}o.mes=x}
+  const o={tipo:sem&&t==="7"?"semana":t,fecha:sem?$("dldia").value:diaBase};if(t==="mes"){const x=($("dlmes").value||"");if(!/^\d{4}-\d{2}$/.test(x)){alert("Elige un mes.");return}o.mes=x}
   dlClose();qhlnInforme(o,b)};
  const f=m.querySelector("button:not(:disabled)");if(f)f.focus({preventScroll:true})}
 const TOOLS={lista:"__comun__",plan:"__todas__",pale:"__pale__",tripleta:"__trip__",aciertos:"__aci__",semana:"__sem__",buscar:"__bus__",pdf:"__comun__"};
